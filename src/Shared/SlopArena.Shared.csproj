@@ -34,7 +34,9 @@
     <Error Condition="'@(UndocumentedSourceFields)' != ''" Text="Every source field must have a plain-language description: @(UndocumentedSourceFields)" />
   </Target>
 
-  <Target Name="CopyToUnity" AfterTargets="Build" Condition="'$(SkipUnityPluginCopy)' != 'true'">
+  <!-- Opt-in: a copy into Assets triggers an import in any Editor open on this
+       checkout, so only plugin refreshes and release builds pass CopyUnityPlugin. -->
+  <Target Name="CopyToUnity" AfterTargets="Build" Condition="'$(CopyUnityPlugin)' == 'true'">
     <!-- NuGet owns Unity's third-party assemblies; do not export that closure
          from Shared. This target never prunes a contributor's plugin folder. -->
     <Copy SourceFiles="$(TargetDir)$(TargetName).dll"

@@ -58,7 +58,7 @@ for name in Server arenas data content content-cooked; do
 done
 STAGE_READY=1
 echo "== Shared build =="
-dotnet build "$ROOT/src/Shared/" --nologo
+dotnet build "$ROOT/src/Shared/" --nologo -p:CopyUnityPlugin=true
 
 echo "== Tests =="
 dotnet test "$ROOT/tests/Shared.Tests/" --nologo

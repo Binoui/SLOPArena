@@ -8,9 +8,7 @@ RUN dotnet restore src/Server/SlopArena.Server.csproj -r linux-x64
 COPY src/Shared/ src/Shared/
 COPY src/Server/ src/Server/
 COPY content-cooked/ content-cooked/
-# Shared's normal build target copies its DLL to the Unity plugin path.
-RUN mkdir -p client/Unity/Assets/Plugins/SlopArena.Shared && \
-    dotnet publish src/Server/SlopArena.Server.csproj -c Release -r linux-x64 \
+RUN dotnet publish src/Server/SlopArena.Server.csproj -c Release -r linux-x64 \
       --self-contained false --no-restore -o /publish && \
     rm /publish/server.json
 

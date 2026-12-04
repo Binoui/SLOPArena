@@ -377,7 +377,8 @@ def run(args: argparse.Namespace) -> dict:
             shutil.copy2(source, baseline / source.name)
 
     shared_log = evidence / "shared-build.log"
-    run_logged(["dotnet", "build", "src/Shared/", "--configuration", "Release", "--nologo"], checkout,
+    run_logged(["dotnet", "build", "src/Shared/", "--configuration", "Release", "--nologo",
+                "-p:CopyUnityPlugin=true"], checkout,
                shared_log, "Building Shared and copying its plugin closure only into the isolated Unity project", timeline=timeline)
 
     producer = checkout / "scripts/ci/PlaytestReleaseBuilder.cs"
