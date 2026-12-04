@@ -500,9 +500,9 @@ It captures six deterministic global views—top, front, back, left, right, and 
 For every new stage and every gameplay change, run the applicable structural preflight before requesting purpose-appropriate human review:
 
 ```bash
-dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
-dotnet test tests/Shared.Tests/ --nologo -p:SkipUnityPluginCopy=true --filter FullyQualifiedName~ArenaShipping
-dotnet build src/Server/ --nologo -p:SkipUnityPluginCopy=true
+dotnet build src/Shared/ --nologo
+dotnet test tests/Shared.Tests/ --nologo --filter FullyQualifiedName~ArenaShipping
+dotnet build src/Server/ --nologo
 
 bun scripts/unity-editor-gateway.ts status --project-path client/Unity
 bun scripts/unity-editor-gateway.ts --project-path client/Unity -- recompile

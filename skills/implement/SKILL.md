@@ -29,9 +29,8 @@ combat/entity/netcode/stage guidance. Preserve unrelated working-tree changes.
 
 Use focused behavioral coverage where a plausible regression warrants it. Run the
 checks applicable to the changed surface in [docs/testing.md](../../docs/testing.md).
-Do not require a full suite for documentation edits or unrelated layers. Offline
-Shared tests/builds pass `-p:SkipUnityPluginCopy=true`; live Editor commands and
-plugin copies follow [Unity CLI](../../docs/contributing/unity-cli.md) and the
+Do not require a full suite for documentation edits or unrelated layers. Live Editor
+commands and plugin copies (`-p:CopyUnityPlugin=true`) follow [Unity CLI](../../docs/contributing/unity-cli.md) and the
 [coordination protocol](../../docs/contributing/unity-editor-coordination.md).
 Worktree agents may use their own gateway lease against an explicitly approved
 Editor; never substitute another target or ask an owner to insert routine checks.

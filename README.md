@@ -77,14 +77,14 @@ git clone https://github.com/Binoui/SLOPArena.git
 cd SLOPArena
 
 # Watch two CPU fighters brawl in your terminal (Ctrl+C to quit)
-dotnet run --project tools/SpectateView -p:SkipUnityPluginCopy=true -- --char manki
+dotnet run --project tools/SpectateView -- --char manki
 
 # Build everything and run the test suite
-dotnet build SlopArena.sln --nologo -p:SkipUnityPluginCopy=true
-dotnet test SlopArena.sln --no-build --nologo -p:SkipUnityPluginCopy=true
+dotnet build SlopArena.sln --nologo
+dotnet test SlopArena.sln --no-build --nologo
 ```
 
-That's the real game simulation running with no graphics attached. `-p:SkipUnityPluginCopy=true` keeps these commands from touching the Unity project. More things that work straight from a clone:
+That's the real game simulation running with no graphics attached. More things that work straight from a clone:
 
 - **Knockback viewer:** run `python3 tools/KnockbackVisuals/serve.py` and open http://localhost:8765/ to scrub through real launch trajectories for every fighter ([details](tools/KnockbackVisuals/README.md)).
 - **HUD preview:** run `python3 -m http.server 8000` from the repository root and open http://localhost:8000/tools/hud-preview/ to edit the in-game HUD stylesheet and see the result live. A few icons are missing from a clean clone.

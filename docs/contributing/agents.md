@@ -51,9 +51,8 @@ remains separate from automated results.
 
 ## Unity and offline checks
 
-For Shared/Server checks that do not need a plugin refresh, pass
-`-p:SkipUnityPluginCopy=true` to `dotnet build`/`dotnet test`. Focused tests do not
-need a separate Shared build: their project reference already builds the tested code.
+Shared builds leave the Unity project alone unless you pass `-p:CopyUnityPlugin=true`.
+Focused tests do not need a separate Shared build: their project reference already builds the tested code.
 
 Live Editor automation requires Bun, the installed Unity CLI and the embedded
 Pipeline package. Use the shipped `scripts/unity-editor-gateway.ts`, your own caller

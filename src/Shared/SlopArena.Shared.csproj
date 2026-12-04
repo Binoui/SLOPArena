@@ -41,10 +41,16 @@
          from Shared. This target never prunes a contributor's plugin folder. -->
     <Copy SourceFiles="$(TargetDir)$(TargetName).dll"
           DestinationFolder="$(MSBuildProjectDirectory)/../../client/Unity/Assets/Plugins/SlopArena.Shared"
-          SkipUnchangedFiles="true" />
+          SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="UnityPluginCopies" />
+    </Copy>
     <!-- Debug symbols for Shared only (deps' pdbs are noise in Unity). -->
     <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
           DestinationFolder="$(MSBuildProjectDirectory)/../../client/Unity/Assets/Plugins/SlopArena.Shared"
-          SkipUnchangedFiles="true" />
+          SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="UnityPluginCopies" />
+    </Copy>
+    <!-- Copy keeps the build's timestamp, which the Editor can take for an unchanged plugin. -->
+    <Touch Files="@(UnityPluginCopies)" Condition="'@(UnityPluginCopies)' != ''" />
   </Target>
 </Project>

@@ -66,7 +66,7 @@ existing private key file. No SSH command or new credential is needed.
 
 ```bash
 python3 tools/replay_pull.py
-dotnet run --project tools/ReplayReport -p:SkipUnityPluginCopy=true -- \
+dotnet run --project tools/ReplayReport -- \
   "${XDG_DATA_HOME:-$HOME/.local/share}/sloparena/replays" --out report.md
 ```
 

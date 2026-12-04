@@ -75,6 +75,6 @@ Before changing combat behavior:
 - preserve server/client Shared equivalence and immutable match content;
 - define interruption, natural completion, hit identity, and presentation event behavior;
 - add or update a behavioral Shared test when the observable contract is not already covered;
-- run `dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true` and the targeted tests.
+- run `dotnet build src/Shared/ --nologo` and the targeted tests.
 
 For new character content, follow [`sloparena-character-workflow`](../sloparena-character-workflow/SKILL.md) and [`docs/characters/adding-a-new-character.md`](../../docs/characters/adding-a-new-character.md). For universal mechanics, read [`docs/systems/combat-systems.md`](../../docs/systems/combat-systems.md) and [`docs/systems/ability-architecture.md`](../../docs/systems/ability-architecture.md).

@@ -203,7 +203,7 @@ smaller stage capsules. Missing legacy low poses remain upright and cannot earn 
 
 ### Measured flow report
 
-`dotnet run --project tools/AerialApproachReport -p:SkipUnityPluginCopy=true -- --slide-flow --slide-deceleration 2
+`dotnet run --project tools/AerialApproachReport -- --slide-flow --slide-deceleration 2
 --fall-profile current --brace-multiplier 0.9 --assert --out artifacts/slide-flow/combat`
 writes per-tick traces, aerial approaches, follow-ups and resolver target outcomes.
 Use `3` for the friction control, `previous` for historical fall speeds and `1` to disable

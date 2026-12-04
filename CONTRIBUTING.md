@@ -24,8 +24,8 @@ The root solution includes Shared, Server, their tests, and the maintained
 [C# tools](tools/README.md). Build and test from the repository root:
 
 ```bash
-dotnet build SlopArena.sln --nologo -p:SkipUnityPluginCopy=true
-dotnet test SlopArena.sln --no-build --nologo -p:SkipUnityPluginCopy=true
+dotnet build SlopArena.sln --nologo
+dotnet test SlopArena.sln --no-build --nologo
 ```
 
 These paths work without Unity or the ignored local art. The property prevents

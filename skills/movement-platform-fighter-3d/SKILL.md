@@ -52,8 +52,8 @@ Use pure Shared math for collision and displacement. Unity physics, animations, 
 5. Run:
 
 ```bash
-dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
-dotnet test tests/Shared.Tests/ --nologo -p:SkipUnityPluginCopy=true
+dotnet build src/Shared/ --nologo
+dotnet test tests/Shared.Tests/ --nologo
 ```
 
 For Unity-facing changes, use the Unity CLI recompile and console gate described in [`docs/contributing/unity-cli.md`](../../docs/contributing/unity-cli.md).

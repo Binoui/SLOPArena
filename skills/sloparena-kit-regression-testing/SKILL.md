@@ -38,7 +38,7 @@ Scenarios cover their selected states and inputs. They do not prove visual conta
 
 ## Verification
 
-1. Run `dotnet test tests/Shared.Tests/ -p:SkipUnityPluginCopy=true --filter "FullyQualifiedName~<ScenarioTestClass>" --nologo`. Confirm the intended cases execute.
+1. Run `dotnet test tests/Shared.Tests/ --filter "FullyQualifiedName~<ScenarioTestClass>" --nologo`. Confirm the intended cases execute.
 2. Inspect failures against the contract. Keep a meaningful newly failing assertion and diagnose it; do not replace it with a current value or unrelated final-state check.
 3. For a package integration scenario, observe the compiled or admitted package through the actual simulation. Reading expected damage from its definition and checking damage applied by the simulation verifies two separate stages.
 4. At delivery, run the applicable build, full-suite, and runtime checks from [Testing and verification](../../docs/testing.md). Do not build or cook for a skill-only or documentation-only edit.

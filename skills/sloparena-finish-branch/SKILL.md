@@ -19,7 +19,7 @@ without explicit authorization; use an approved feature branch for PR work.
 Inspect the actual branch diff and any in-scope working changes, not just its log.
 
 Choose checks from [docs/testing.md](../../docs/testing.md) for the changed surface.
-Offline Shared tests/builds use `-p:SkipUnityPluginCopy=true`. Relevant failures
+Relevant failures
 must be resolved or accurately reported before delivery; do not repeatedly run
 unrelated full suites. Include required human/Unity acceptance as pending when
 unavailable instead of substituting compilation evidence.

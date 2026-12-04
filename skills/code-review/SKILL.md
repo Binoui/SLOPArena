@@ -21,8 +21,7 @@ standards. Explain concrete defects with an affected path and observable consequ
 ## Verification and findings
 
 Use [docs/testing.md](../../docs/testing.md) for checks relevant to the diff. Report
-commands/results and known baseline failures; offline Shared checks pass
-`-p:SkipUnityPluginCopy=true`. A docs-only review does not need an Editor cook,
+commands/results and known baseline failures. A docs-only review does not need an Editor cook,
 a Shared suite or human gameplay acceptance. For gameplay changes, distinguish
 implementation, automated evidence and any required human/runtime acceptance.
 

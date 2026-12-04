@@ -77,14 +77,14 @@ Do not add client-only gameplay corrections, Unity physics authority, or a secon
 After Shared or packet changes:
 
 ```bash
-dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
-dotnet test tests/Shared.Tests/ --nologo -p:SkipUnityPluginCopy=true
+dotnet build src/Shared/ --nologo
+dotnet test tests/Shared.Tests/ --nologo
 ```
 
 After server changes:
 
 ```bash
-dotnet build src/Server/ --nologo -p:SkipUnityPluginCopy=true
+dotnet build src/Server/ --nologo
 ```
 
 `tests/Shared.Tests/NetplayPredictorTests.cs` (the `NetplayLab`: GameHost loop and predictors through the codecs, with delay, jitter, loss, stalls and cuts), `NetplaySessionTests` and `tests/Server.Tests/FullWorldNetplayTests.cs` (a real `MatchInstance` over UDP with two `NetplaySession` peers) cover the protocol without Unity.

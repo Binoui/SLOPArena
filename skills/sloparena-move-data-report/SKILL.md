@@ -55,7 +55,7 @@ scripts/move-data.sh <char> --truecombos --di --html report.html    # + true-com
 ### Beeline (homing dash) frame data (ADR-0042)
 
 ```bash
-dotnet run --project tools/MoveDataReport -p:SkipUnityPluginCopy=true -- --dash [character|all] [--out tmp/dash.md]
+dotnet run --project tools/MoveDataReport -- --dash [character|all] [--out tmp/dash.md]
 ```
 
 Mirror matches on flat ground, per fighter: press → arrival by distance, press → first contact for
@@ -67,7 +67,7 @@ presses each normal from standstill at the arrival spacing, so a dash-only whiff
 `HomingDashConfig` and rerun.
 
 ```bash
-dotnet run --project tools/MoveDataReport -p:SkipUnityPluginCopy=true -- --dash-pairs [--out tmp/dash-pairs.md] [--csv tmp/dash-pairs.csv]
+dotnet run --project tools/MoveDataReport -- --dash-pairs [--out tmp/dash-pairs.md] [--csv tmp/dash-pairs.csv]
 ```
 
 Every attacker × defender pair at 3–12 m: a grounded Beeline (target standing or jumping) into
@@ -194,7 +194,7 @@ interactive main session, explain the proposal and wait for approval before edit
    renderings are refreshed:
 
    ```bash
-   dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
+   dotnet build src/Shared/ --nologo
    scripts/move-data.sh <char> --pcts 0,30,60,90,120,150 --truecombos --di --reach \
      --out docs/generated/<char>-move-data.md
    scripts/move-data.sh <char> --pcts 0,30,60,90,120,150 --truecombos --di --reach \
@@ -285,7 +285,7 @@ roles deliberately do not promise automatic combos.
 
 ## Verify / flow
 
-1. After a Shared change, rebuild first: `dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true` (offline verification; refresh Unity separately under your own bounded lease).
-2. `dotnet build tools/MoveDataReport/ --nologo -p:SkipUnityPluginCopy=true`.
+1. After a Shared change, rebuild first: `dotnet build src/Shared/ --nologo` (offline verification; refresh Unity separately under your own bounded lease).
+2. `dotnet build tools/MoveDataReport/ --nologo`.
 3. Run, read the markdown, sanity-check numbers against `docs/characters/<char>.md` / the ability spec.
 4. Include regenerated `docs/generated/*.md` with the behavior change when requested as an artifact. Commit only with explicit user authorization.

@@ -389,7 +389,7 @@ One existing saved-content gameplay check is
 [`BonkKitTests.BonkAerialNormals_CookedSwordPathHitsBlocksAndMisses`](../../tests/Shared.Tests/BonkKitTests.cs):
 
 ```bash
-dotnet test tests/Shared.Tests/Shared.Tests.csproj -p:SkipUnityPluginCopy=true \
+dotnet test tests/Shared.Tests/Shared.Tests.csproj \
   --filter FullyQualifiedName~BonkKitTests.BonkAerialNormals_CookedSwordPathHitsBlocksAndMisses
 ```
 

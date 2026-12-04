@@ -15,10 +15,10 @@ and set command `cwd` there. A focused run does not need full session orientatio
 
 ```bash
 # Full suite; project references build the tested Shared code.
-dotnet test tests/Shared.Tests/ --nologo -v q -p:SkipUnityPluginCopy=true
+dotnet test tests/Shared.Tests/ --nologo -v q
 
 # Replace FILTER with the requested substring.
-dotnet test tests/Shared.Tests/ --nologo -v q -p:SkipUnityPluginCopy=true --filter "FullyQualifiedName~FILTER"
+dotnet test tests/Shared.Tests/ --nologo -v q --filter "FullyQualifiedName~FILTER"
 ```
 
 Retain output from the original run. Report executed test count and failures.

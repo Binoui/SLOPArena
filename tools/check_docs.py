@@ -73,6 +73,7 @@ FORBIDDEN_CURRENT_TERMS = (
     (re.compile(r"\bCharacterRegistry\b"), "global character registry workflow"),
     (re.compile(r"\bCharacterDefinition\.cs\b"), "legacy character-definition file workflow"),
     (re.compile(r"\bCharacterAnimationConfig\b"), "universal manual animation-config workflow"),
+    (re.compile(r"\bSkipUnityPluginCopy\b"), "plugin-copy opt-out; Shared copies only with -p:CopyUnityPlugin=true"),
 )
 
 # A forbidden term is acceptable when a living guide explicitly scopes it to the

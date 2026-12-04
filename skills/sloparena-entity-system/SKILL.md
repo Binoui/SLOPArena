@@ -54,8 +54,8 @@ When changing entity behavior, follow [`ServerSimulation.Tick`](../../src/Shared
 For Shared entity or collision changes:
 
 ```bash
-dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
-dotnet test tests/Shared.Tests/ --nologo -p:SkipUnityPluginCopy=true
+dotnet build src/Shared/ --nologo
+dotnet test tests/Shared.Tests/ --nologo
 ```
 
 For Unity-facing entity presentation, run the Unity CLI compile/console gate and exercise Training. For networked entity changes, build the GameServer and exercise local PvP. See [`docs/testing.md`](../../docs/testing.md).
