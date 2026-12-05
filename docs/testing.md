@@ -31,7 +31,7 @@ or linked artifacts.
 Offline `GrabAimTests`, `GrabBeelineTests`, `GrabHoldTests`, `GrabThrowTests`,
 `GrabThrowConformanceTests` and `GrabThrowMeasurementTests` cover startup aim,
 stationary input, queue arbitration, legal wall turns, real release reactions,
-rollback and roster aerial chases. Run with `-p:SkipUnityPluginCopy=true`.
+rollback and roster aerial chases.
 Measurement output uses `--logger "console;verbosity=detailed"` and records the
 stage, percent, weight, tuning and DI. It distinguishes state readiness from
 accepted jump and slot ticks.
@@ -59,18 +59,16 @@ preview is not persisted package verification.
 ## Integrated change
 
 Shared edits require focused behavioral coverage while iterating, then `dotnet build
-src/Shared/ --nologo -p:SkipUnityPluginCopy=true` and
-`dotnet test tests/Shared.Tests/ --nologo -p:SkipUnityPluginCopy=true` at delivery.
-When verification does not need the canonical Unity plugin copy, use
-`-p:SkipUnityPluginCopy=true`; this requires no Editor lease. Before a
-build that copies the Unity plugin, acquire your own bounded gateway hold; run the
+src/Shared/ --nologo` and `dotnet test tests/Shared.Tests/ --nologo` at delivery.
+These builds do not touch the Unity project and need no Editor lease. Before a
+build that copies the Unity plugin (`-p:CopyUnityPlugin=true`), acquire your own bounded gateway hold; run the
 build from a separate shell while held, wait for import and compile settlement, then
 end the hold. Honor explicit source freezes; coordinate only concrete overlapping
 writes or explicitly required stable-source verification under the shared protocol.
 No routine Editor-owner messages or blanket acknowledgments. Never copy without
 your own lease or nested-claim while holding. Server edits require
-`dotnet build src/Server/ --nologo -p:SkipUnityPluginCopy=true` and
-`dotnet test tests/Server.Tests/ --nologo -p:SkipUnityPluginCopy=true`. Unity-facing behavior needs the affected
+`dotnet build src/Server/ --nologo` and
+`dotnet test tests/Server.Tests/ --nologo`. Unity-facing behavior needs the affected
 runtime check and current compile/console evidence, not all unrelated scenes. Accepted
 character source/asset changes intended to ship cross the explicit cook/inspect/roster-
 refresh boundary before delivery. Documentation/tooling-only edits use the Python checks
@@ -166,8 +164,8 @@ Play Mode was not retried; controller/visual acceptance remains unverified.
 `src/Shared/` is pure C# `netstandard2.1`. Run after Shared changes:
 
 ```bash
-dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
-dotnet test tests/Shared.Tests/ --nologo -p:SkipUnityPluginCopy=true
+dotnet build src/Shared/ --nologo
+dotnet test tests/Shared.Tests/ --nologo
 ```
 
 Use a focused test filter while iterating, then run the full Shared suite before delivery. Tests should assert observable simulation behavior: state transitions, timing boundaries, collision, damage/Knockback, interruption, deterministic serialization, and catalog identity. Avoid assertions tied only to implementation details or volatile test totals.
@@ -208,7 +206,7 @@ The focused checks passed 73 tests with one skip; the full Shared suite passed 1
 tests with zero failures and two skips. A standalone saved-source simulation observed
 bot release at tick 13 and one projectile at tick 21 in both ground and airborne runs;
 the momentum probe rejected all 32 outward attacks and allowed 29 inward attacks.
-The Shared build passed with `SkipUnityPluginCopy=true`; this is source-only evidence,
+The Shared build passed without a plugin copy; this is source-only evidence,
 not plugin refresh, native cook freshness, packaged-player or multiplayer acceptance.
 
 Kit contact scenarios must run through their authored active windows, not a fixed
@@ -456,8 +454,8 @@ stale match content.
 When the change crosses networking or match composition:
 
 ```bash
-dotnet build src/Server/ --nologo -p:SkipUnityPluginCopy=true
-dotnet test tests/Server.Tests/ --nologo -p:SkipUnityPluginCopy=true
+dotnet build src/Server/ --nologo
+dotnet test tests/Server.Tests/ --nologo
 ```
 
 Exercise a local two-client match where practical. Verify that the GameServer admits the

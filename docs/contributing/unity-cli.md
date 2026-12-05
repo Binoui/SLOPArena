@@ -331,7 +331,7 @@ Check `persistenceStatus` and nullable `persisted`; a partial failure is not rol
 intentionally mutates an existing, unpaused Play-Mode Training match through Shared;
 it does not restore gameplay state. Each step has positive integer `ticks`, with
 at most 600 total simulation ticks and a 30-second deadline. `slot` accepts canonical
-labels `1/2/3/4/A/E/R/F`; slot and `*Pressed` inputs apply only on the first tick of
+labels `1/2/3/A/E/R/F`; slot and `*Pressed` inputs apply only on the first tick of
 each step, while held values apply throughout that step. Discover all supported
 fields via `--query sloparena.training.run --detail full`. Yaw/pitch input units are
 degrees × 100; aim distance is centimeters. IDs cross JSON as decimal strings.
@@ -633,7 +633,7 @@ covers the operation.
 ## Skill sources
 
 Maintained SLOPArena workflows live in repository `skills/`; generated `.agents/skills/`
-and `.omp/skills/` adapters expose the same source. See [agent setup](agents.md).
+and `.omp/skills/` adapters expose the same source.
 Load relevant project guidance instead of an operational generic Unity skill that
 expects a conflicting REST/MCP route. Optional local advisory skills are not public
 workflow dependencies. Do not rewrite user-level installations to fix repository

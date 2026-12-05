@@ -237,8 +237,7 @@ def cmd_record(args) -> None:
         else:
             # Build quietly first: `dotnet run` prints build output into the stdout this reads as JSON. Never let
             # the build copy the Shared plugin into the open Editor (that needs a lease).
-            subprocess.run(['dotnet', 'build', 'tools/ComboFinder', '-c', 'Release', '-p:SkipUnityPluginCopy=true',
-                            '-nologo', '-v', 'q'], cwd=ROOT, capture_output=True, check=True)
+            subprocess.run(['dotnet', 'build', 'tools/ComboFinder', '-c', 'Release', '-nologo', '-v', 'q'], cwd=ROOT, capture_output=True, check=True)
             result = subprocess.run(['dotnet', 'tools/ComboFinder/bin/Release/net8.0/ComboFinder.dll',
                                      'cameras', str(combo_path), '--orientation', orientation], cwd=ROOT,
                                     capture_output=True, text=True, check=True)

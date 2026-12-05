@@ -18,7 +18,7 @@ namespace SlopArena.CpuFeelBench;
 internal static partial class Program
 {
     private const string Usage = """
-        Usage: dotnet run --project tools/CpuFeelBench -p:SkipUnityPluginCopy=true -- [scenario ...] [--out report.md]
+        Usage: dotnet run --project tools/CpuFeelBench -- [scenario ...] [--out report.md]
 
         Scenarios: reach, edge, contact, moves, shieldwall, cost, costmap (every stage), all (default).
         Combat scenarios: plans, whiff, approaches, defend, tiers, pressure.

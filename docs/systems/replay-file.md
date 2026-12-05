@@ -1009,7 +1009,7 @@ suite. Keep every previous file. Exact compatibility is deliberately not require
 The first fixture is a 300-tick, two-fighter stock CPU-bot recording, seed 7. Its generator is:
 
 ```sh
-dotnet run -c Release --project tools/ReplayBudget -p:SkipUnityPluginCopy=true -- --ticks 300 --seed 7 --golden tests/Shared.Tests/Golden/Replays/<release>.slopreplay
+dotnet run -c Release --project tools/ReplayBudget -- --ticks 300 --seed 7 --golden tests/Shared.Tests/Golden/Replays/<release>.slopreplay
 ```
 
 The bounded generator ends Cancelled and carries no fabricated Match winner. It verifies all
@@ -1052,7 +1052,7 @@ Run with the local console running and its key in
 
 ```bash
 python3 tools/replay_pull.py
-dotnet run --project tools/ReplayReport -p:SkipUnityPluginCopy=true -- \
+dotnet run --project tools/ReplayReport -- \
   "${XDG_DATA_HOME:-$HOME/.local/share}/sloparena/replays" --out report.md --json report.json
 ```
 

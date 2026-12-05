@@ -50,7 +50,7 @@ Only the optional media export requires those dependencies. Opening or rebuildin
 Capture MoveDataReport JSON for each of `fightguy`, `manki`, `wibou`, and `bonk` before and after the change. Keep the move definitions and recording conditions identical on both sides:
 
 ```bash
-dotnet run --project tools/MoveDataReport -p:SkipUnityPluginCopy=true -- fightguy \
+dotnet run --project tools/MoveDataReport -- fightguy \
   --pcts 0,60,120,200 --out /tmp/fightguy-move-data.md \
   --json /tmp/knockback-before/fightguy.json
 ```
@@ -71,7 +71,7 @@ Rebuild that viewer later with `--comparison docs/generated/next-knockback/compa
 For a source-based comparison that includes specials, capture each character with:
 
 ```bash
-dotnet run --project tools/MoveDataReport -p:SkipUnityPluginCopy=true -- wibou \
+dotnet run --project tools/MoveDataReport -- wibou \
   --knockback-audit --pcts 0,60,120,200 --json /tmp/knockback-before/wibou.json
 ```
 

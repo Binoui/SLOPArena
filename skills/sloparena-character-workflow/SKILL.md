@@ -105,7 +105,7 @@ planning notes until the unbound actual-character animation is accepted.
 
 ### 1. Design the kit
 
-Define the fighter's role, counterplay, movement profile, eight normals, four specials, recovery choice, and presentation needs. Author timing in 60 Hz ticks. Prefer engine-owned deterministic primitives and fixed timelines over bespoke simulation code.
+Define the fighter's role, counterplay, movement profile, six normals (ground and air 1-3), four specials, recovery choice, and presentation needs. Author timing in 60 Hz ticks. Prefer engine-owned deterministic primitives and fixed timelines over bespoke simulation code.
 
 ### 2. Create source
 

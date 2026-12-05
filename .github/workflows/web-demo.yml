@@ -51,7 +51,7 @@ jobs:
       - name: Build the WASM sim
         run: client/Web/scripts/build.sh
       - name: Check Shared source resources and cooked loading
-        run: dotnet run --project tools/SharedSourceSmoke -p:SkipUnityPluginCopy=true -- .
+        run: dotnet run --project tools/SharedSourceSmoke -- .
       - name: Smoke-test a headless match
         run: node client/Web/scripts/smoke.mjs brawl after_hours fightguy,manki
       - name: Smoke-test the tutorial

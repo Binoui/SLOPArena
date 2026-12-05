@@ -1,0 +1,42 @@
+{
+ "GetComponent ?? AddComponent never adds in the Editor (fake null); use TryGetComponent": {
+  "client/Unity/Assets/AbilityLab/Runtime/AbilityLab.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaSanctuaryArtCommands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaSanctuaryHimalayaCommands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaStageArtCommands.cs": 2,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaStageReviewCommands.cs": 1,
+  "client/Unity/Assets/Scripts/Runtime/Combat/AimHandler.cs": 1,
+  "client/Unity/Assets/Scripts/Runtime/Combat/CombatFeedback.cs": 1,
+  "client/Unity/Assets/Scripts/Runtime/Entities/PlayerRenderer.cs": 2,
+  "client/Unity/Assets/Scripts/Runtime/UI/FrontendShellView.cs": 1,
+  "client/Unity/Assets/Scripts/Runtime/UI/MatchPauseMenu.cs": 1,
+  "client/Unity/Assets/Scripts/Runtime/Workshop/FighterModelSwap.cs": 1,
+  "client/Unity/Assets/Scripts/Runtime/World/ArcadeBallMatch.cs": 2,
+  "client/Unity/Assets/Scripts/Runtime/World/CharacterCourseMatch.cs": 2,
+  "client/Unity/Assets/Scripts/Runtime/World/MankiHostPresenter.cs": 1,
+  "client/Unity/Assets/Scripts/Runtime/World/MatchBase.cs": 3,
+  "client/Unity/Assets/Scripts/Runtime/World/PvPMatch.cs": 2,
+  "client/Unity/Assets/Scripts/Runtime/World/ReplayMatch.cs": 2,
+  "client/Unity/Assets/Scripts/Runtime/World/TrainingMatch.cs": 1,
+  "client/Unity/Assets/Scripts/Runtime/World/TutorialMatch.cs": 2
+ },
+ "AssetDatabase.SaveAssets flushes other threads' unsaved assets; save the asset you changed": {
+  "client/Unity/Assets/AbilityLab/Editor/AbilityLabFrontendSelfTest.cs": 2,
+  "client/Unity/Assets/Scripts/Editor/AssetCatalogInspectionSelfTest.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/FrontendSceneBuilder.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/GeneratePrototypeArenas.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/PresentationBuilderKit.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SetupArenaSkybox.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SetupCartoonMovementVfx.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaArcadePhase1Commands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaArcadePhase3Commands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaCharacterCourseCommands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaSanctuaryArtCommands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaSanctuaryHimalayaCommands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaSlopballCommands.cs": 2,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaSlopballNightCourtCommands.cs": 2,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaStageArtCommands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopArenaTutorialCommands.cs": 1,
+  "client/Unity/Assets/Scripts/Editor/SlopballClubPresentation.cs": 1
+ }
+}

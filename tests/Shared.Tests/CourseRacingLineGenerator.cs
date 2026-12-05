@@ -6,7 +6,7 @@ namespace SlopArena.Shared.Tests;
 
 public sealed class CourseRacingLineGenerator
 {
-    // SLOPARENA_GENERATE_RACING_LINES=1 dotnet test tests/Shared.Tests -p:SkipUnityPluginCopy=true --filter FullyQualifiedName~CourseRacingLineGenerator
+    // SLOPARENA_GENERATE_RACING_LINES=1 dotnet test tests/Shared.Tests --filter FullyQualifiedName~CourseRacingLineGenerator
     [Fact]
     public void GenerateFromVerifiedRoutesWhenRequested()
     {

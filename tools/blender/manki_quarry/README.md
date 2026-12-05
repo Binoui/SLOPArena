@@ -45,7 +45,7 @@ python3 tools/blender/manki_quarry/layout.py --unity-shell > /tmp/manki-quarry-s
 #   ["sloparena.stage.shell-apply", "--stage", "manki_quarry", "--from", "/tmp/manki-quarry-shell.json"]
 #   ["sloparena.stage.bake", "--stage", "manki_quarry"]
 python3 tools/blender/manki_quarry/layout.py          # strict: the bake matches SPEC
-dotnet test tests/Shared.Tests/ -p:SkipUnityPluginCopy=true --filter MankiQuarryRouteTests
+dotnet test tests/Shared.Tests/ --filter MankiQuarryRouteTests
 ```
 
 Then rebuild and apply the art:

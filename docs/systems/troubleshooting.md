@@ -81,7 +81,7 @@ a deployed GameHost update; editing this checkout does not repair a running VPS.
 When modifying the startup handler, run the focused regression/rejection checks:
 
 ```bash
-dotnet test tests/Server.Tests/Server.Tests.csproj --nologo -p:SkipUnityPluginCopy=true \
+dotnet test tests/Server.Tests/Server.Tests.csproj --nologo \
   --filter 'FullyQualifiedName~SteamBootstrapBeforeReady|FullyQualifiedName~SteamStartupControls|FullyQualifiedName~SteamReadyRetains'
 ```
 

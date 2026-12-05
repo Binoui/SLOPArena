@@ -57,7 +57,7 @@ For Unity-facing code or plugin changes:
 
    While the gateway hold remains open, run the copy-producing build in a separate shell:
    ```bash
-   dotnet build src/Shared/ --nologo
+   dotnet build src/Shared/ --nologo -p:CopyUnityPlugin=true
    ```
 
 2. Confirm the live Editor/Pipeline connection:

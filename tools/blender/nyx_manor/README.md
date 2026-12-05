@@ -14,10 +14,10 @@ lease under the [Editor protocol](../../../docs/contributing/unity-editor-coordi
 
 ```sh
 python3 tools/blender/nyx_manor/layout.py --unity-shell > tmp/nyx-manor-shell.json
-SLOPARENA_COURSE_SHELL=$PWD/tmp/nyx-manor-shell.json dotnet test tests/Shared.Tests -p:SkipUnityPluginCopy=true --filter FullyQualifiedName~NyxManorTests
+SLOPARENA_COURSE_SHELL=$PWD/tmp/nyx-manor-shell.json dotnet test tests/Shared.Tests --filter FullyQualifiedName~NyxManorTests
 bun scripts/unity-editor-gateway.ts --project-path client/Unity -- sloparena.stage.shell-apply --stage nyx_manor --from tmp/nyx-manor-shell.json --remove B2W,B2E,B3,CryptLedge
 bun scripts/unity-editor-gateway.ts --project-path client/Unity -- sloparena.stage.bake --stage nyx_manor
-SLOPARENA_GENERATE_RACING_LINES=1 SLOPARENA_RACING_LINE_STAGE=nyx_manor dotnet test tests/Shared.Tests -p:SkipUnityPluginCopy=true --filter FullyQualifiedName~CourseRacingLineGenerator.GenerateFromVerifiedRoutesWhenRequested
+SLOPARENA_GENERATE_RACING_LINES=1 SLOPARENA_RACING_LINE_STAGE=nyx_manor dotnet test tests/Shared.Tests --filter FullyQualifiedName~CourseRacingLineGenerator.GenerateFromVerifiedRoutesWhenRequested
 python3 tools/blender/nyx_manor/layout.py --unity-shell > tmp/nyx-manor-shell.json
 bun scripts/unity-editor-gateway.ts --project-path client/Unity -- sloparena.stage.shell-apply --stage nyx_manor --from tmp/nyx-manor-shell.json
 bun scripts/unity-editor-gateway.ts --project-path client/Unity -- sloparena.stage.bake --stage nyx_manor
@@ -61,8 +61,8 @@ example is `tmp/nyx-course/art/install-final.batch.json`. Save only owned assets
 ## Verify the course
 
 ```sh
-dotnet test tests/Shared.Tests -p:SkipUnityPluginCopy=true --filter 'FullyQualifiedName~NyxManorTests|FullyQualifiedName~CourseRacingLineTests|FullyQualifiedName~CourseFinishabilityTests|FullyQualifiedName~CharacterCourseTests|FullyQualifiedName~ArenaShippingTests'
-SLOPARENA_EXPORT_COURSE_INPUTS=$PWD/tmp/nyx-course/graveyard/scenarios dotnet test tests/Shared.Tests -p:SkipUnityPluginCopy=true --filter FullyQualifiedName~NyxManorTests.OrdinaryRouteExportsReplayWhenRequested
+dotnet test tests/Shared.Tests --filter 'FullyQualifiedName~NyxManorTests|FullyQualifiedName~CourseRacingLineTests|FullyQualifiedName~CourseFinishabilityTests|FullyQualifiedName~CharacterCourseTests|FullyQualifiedName~ArenaShippingTests'
+SLOPARENA_EXPORT_COURSE_INPUTS=$PWD/tmp/nyx-course/graveyard/scenarios dotnet test tests/Shared.Tests --filter FullyQualifiedName~NyxManorTests.OrdinaryRouteExportsReplayWhenRequested
 bun scripts/sloparena-replay.ts --scenario tmp/nyx-course/graveyard/scenarios/nyx-manor-nyx.json --output tmp/nyx-course/graveyard/replay-nyx-high-final --project-path client/Unity
 bun scripts/sloparena-replay.ts --scenario tmp/nyx-course/graveyard/scenarios/nyx-manor-fightguy.json --output tmp/nyx-course/graveyard/replay-fightguy-low --project-path client/Unity
 ```

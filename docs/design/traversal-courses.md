@@ -86,7 +86,6 @@ Use the current cooked fighter and baked arena in Shared simulation. Analytic
 apex/range estimates are a starting point; JumpSquat, the short-hop decision window,
 initial speed, acceleration, air control, capsule clearance, takeoff height and
 ability timing affect the usable landing. Follow the
-[movement workflow](../../skills/movement-platform-fighter-3d/SKILL.md) and
 [testing modes](../testing.md).
 
 For a gap intended to require a double jump, compare an ordinary single jump and

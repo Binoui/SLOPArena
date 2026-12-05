@@ -6,14 +6,14 @@ reuse Shared and the admitted cooked packages; editing raw package source alone
 does not change a report's runtime input.
 
 ```bash
-dotnet build SlopArena.sln --nologo -p:SkipUnityPluginCopy=true
-dotnet test SlopArena.sln --no-build --nologo -p:SkipUnityPluginCopy=true
+dotnet build SlopArena.sln --nologo
+dotnet test SlopArena.sln --no-build --nologo
 ```
 
 To run one tool without copying the Shared plugin into Unity:
 
 ```bash
-dotnet run --project tools/BonkInvestigation -p:SkipUnityPluginCopy=true -- <output-directory>
+dotnet run --project tools/BonkInvestigation -- <output-directory>
 ```
 
 Use each tool's argument parser or documented usage before running it. Supply an

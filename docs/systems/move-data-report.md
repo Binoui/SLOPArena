@@ -21,7 +21,7 @@ and real baked poses. `--route-replay` executes a retained witness without a cha
 policy. Neither command modifies gameplay, authoring, cooked packages or roster pins.
 
 ```bash
-dotnet run --project tools/MoveDataReport -p:SkipUnityPluginCopy=true -- --route-search \
+dotnet run --project tools/MoveDataReport -- --route-search \
   --budget 3000 --measure-budget 1000 --horizon 240 \
   --out artifacts/combo-routes/fightguy-search.json
 
@@ -103,7 +103,7 @@ idle, standing FightGuy (medium) and Manki (small) targets, from the cooked rost
 special:
 
 ```bash
-dotnet run --project tools/HitReliabilityReport -p:SkipUnityPluginCopy=true -- [--char all|fightguy|manki|wibou|bonk] \
+dotnet run --project tools/HitReliabilityReport -- [--char all|fightguy|manki|wibou|bonk] \
   [--slots 1,3,4,A,E,R,F] [--out artifacts/hit-reliability]
 ```
 
@@ -172,8 +172,8 @@ Two opt-in headless tools measure the existing cooked gameplay without changing 
 bot behavior, momentum, hitboxes, or package data:
 
 ```bash
-dotnet run --project tools/AerialApproachReport -p:SkipUnityPluginCopy=true -- --out artifacts/aerial-approach --assert
-dotnet run --project tools/AerialProfileReport -p:SkipUnityPluginCopy=true -- --out artifacts/aerial-profiles --selfcheck
+dotnet run --project tools/AerialApproachReport -- --out artifacts/aerial-approach --assert
+dotnet run --project tools/AerialProfileReport -- --out artifacts/aerial-profiles --selfcheck
 ```
 
 `AerialApproachReport` sweeps real jump attack timings for all four admitted characters'
@@ -475,7 +475,7 @@ tests were green.
 
 ## Flow
 
-1. Build the report with `dotnet build tools/MoveDataReport/ --nologo -p:SkipUnityPluginCopy=true`, or run `scripts/move-data.sh` directly. The project reference builds Shared without copying its plugin into Unity.
+1. Build the report with `dotnet build tools/MoveDataReport/ --nologo`, or run `scripts/move-data.sh` directly. The project reference builds Shared without copying its plugin into Unity.
 2. Run the report with the required options. The wrapper already supplies the offline flag; direct `dotnet run` commands need it unless they use `--no-build`.
 3. Read the markdown and compare it with the character's authoring package and admitted cooked content. See `docs/characters/<char>.md` for design context.
 4. Commit regenerated `docs/generated/*.md` alongside a behavior change when it should be a changelog
@@ -488,7 +488,7 @@ tests were green.
 |---|---|
 | `tools/MoveDataReport/Program.cs` | the tool (CLI, hit collection, sim runs, markdown) |
 | `tools/MoveDataReport/MoveDataReport.csproj` | console project, `net8.0`, refs `SlopArena.Shared` |
-| `scripts/move-data.sh` | wrapper that builds/runs MoveDataReport with `SkipUnityPluginCopy=true` |
+| `scripts/move-data.sh` | wrapper that builds and runs MoveDataReport |
 | `src/Shared/Simulation.cs` | `ApplyKnockback` (launch) |
 | `src/Shared/ServerSimulation.cs` | the tick loop + `ComputeHitstopTicks` |
 | `client/Unity/Assets/CharacterPackages/<package>/character.json` | editable gameplay source; cook changes before measuring admitted content |

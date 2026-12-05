@@ -55,7 +55,7 @@ scripts/move-data.sh <char> --truecombos --di --html report.html    # + true-com
 ### Beeline (homing dash) frame data (ADR-0042)
 
 ```bash
-dotnet run --project tools/MoveDataReport -p:SkipUnityPluginCopy=true -- --dash [character|all] [--out tmp/dash.md]
+dotnet run --project tools/MoveDataReport -- --dash [character|all] [--out tmp/dash.md]
 ```
 
 Mirror matches on flat ground, per fighter: press → arrival by distance, press → first contact for
@@ -67,7 +67,7 @@ presses each normal from standstill at the arrival spacing, so a dash-only whiff
 `HomingDashConfig` and rerun.
 
 ```bash
-dotnet run --project tools/MoveDataReport -p:SkipUnityPluginCopy=true -- --dash-pairs [--out tmp/dash-pairs.md] [--csv tmp/dash-pairs.csv]
+dotnet run --project tools/MoveDataReport -- --dash-pairs [--out tmp/dash-pairs.md] [--csv tmp/dash-pairs.csv]
 ```
 
 Every attacker × defender pair at 3–12 m: a grounded Beeline (target standing or jumping) into
@@ -161,7 +161,7 @@ scaled nothing while .NET tests were green.
 - If a report disagrees with in-game feel, run `--parity` and compare with the launch-contract
   sentinel using the Unity CLI workflow in `docs/contributing/unity-cli.md`.
 
-## Character normal audit — all eight normals
+## Character normal audit — all six normals
 
 Use this workflow when the request is to assess a character's ground and air normals as a
 kit: whether the animated contact matches its hitbox/hurtbox timing, and whether damage,
@@ -173,7 +173,7 @@ interactive main session, explain the proposal and wait for approval before edit
 
 ### Applicability and source of truth
 
-- Audit the full normal tier: `ground.1`–`ground.4` and `air.1`–`air.4`. Treat each
+- Audit the full normal tier: `ground.1`–`ground.3` and `air.1`–`air.3`. Treat each
   `SpawnHitbox` operation as an independently authored contact, not merely each input label
   as one move.
 - Server simulation is authoritative. Read the package's `character.json` and cooked
@@ -194,7 +194,7 @@ interactive main session, explain the proposal and wait for approval before edit
    renderings are refreshed:
 
    ```bash
-   dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
+   dotnet build src/Shared/ --nologo
    scripts/move-data.sh <char> --pcts 0,30,60,90,120,150 --truecombos --di --reach \
      --out docs/generated/<char>-move-data.md
    scripts/move-data.sh <char> --pcts 0,30,60,90,120,150 --truecombos --di --reach \
@@ -272,8 +272,7 @@ roles deliberately do not promise automatic combos.
 1. Update the ability specs and role names/descriptions together; migrate factory comments,
    character documentation, and tests so old role names cannot mislead later tuning.
 2. Add focused `KitScenario` assertions for the approved contact, damage, single-hit
-   grouping, and launch contracts. Follow the
-   [kit regression workflow](../sloparena-kit-regression-testing/SKILL.md); do not
+   grouping, and launch contracts. Do not
    generate whole-state goldens or freeze incidental tuning values.
 3. Rebuild Shared, regenerate both report renderings, and run affected regression tests.
 4. Request a Unity recompilation check. For Unity-facing behavior, file short human checks
@@ -285,7 +284,7 @@ roles deliberately do not promise automatic combos.
 
 ## Verify / flow
 
-1. After a Shared change, rebuild first: `dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true` (offline verification; refresh Unity separately under your own bounded lease).
-2. `dotnet build tools/MoveDataReport/ --nologo -p:SkipUnityPluginCopy=true`.
+1. After a Shared change, rebuild first: `dotnet build src/Shared/ --nologo` (offline verification; refresh Unity separately under your own bounded lease).
+2. `dotnet build tools/MoveDataReport/ --nologo`.
 3. Run, read the markdown, sanity-check numbers against `docs/characters/<char>.md` / the ability spec.
 4. Include regenerated `docs/generated/*.md` with the behavior change when requested as an artifact. Commit only with explicit user authorization.

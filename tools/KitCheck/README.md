@@ -6,7 +6,7 @@ Run the published output anywhere with the .NET 8 runtime. Keep its publish-dire
 `moves <folder>` prints per-contact estimates by calling Shared simulation functions. Captures are labelled as holds, and dynamic capability outcomes need play verification.
 
 ```sh
-dotnet publish tools/KitCheck -p:SkipUnityPluginCopy=true -c Release -o /tmp/kitcheck
+dotnet publish tools/KitCheck -c Release -o /tmp/kitcheck
 cd /tmp
 dotnet kitcheck/KitCheck.dll kitcheck/example-kit
 dotnet kitcheck/KitCheck.dll kitcheck/example-grappler
@@ -16,7 +16,7 @@ The publish directory includes `reference.md`, `example-kit`, and `example-grapp
 To check repository source without publishing, run this from the repository root.
 
 ```sh
-dotnet run --project tools/KitCheck -p:SkipUnityPluginCopy=true -- docs/characters/examples/workshop-kit
+dotnet run --project tools/KitCheck -- docs/characters/examples/workshop-kit
 ```
 
 Create a compiler template with the published checker.
@@ -37,7 +37,7 @@ Update the generated section of the [reference](../../docs/characters/workshop-a
 The write form needs a repository root because it updates that repository's document. It does not read C# source.
 
 ```sh
-dotnet run --project tools/KitCheck -p:SkipUnityPluginCopy=true -- reference --write .
+dotnet run --project tools/KitCheck -- reference --write .
 dotnet kitcheck/KitCheck.dll reference --write /path/to/SlopArena
 ```
 

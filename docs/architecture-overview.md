@@ -17,7 +17,6 @@ SlopArena/
 │   └── Server/                      # headless GameServer and match orchestration
 ├── tests/Shared.Tests/              # Shared simulation, compiler, codec, and catalog tests
 ├── content-cooked/                  # immutable cooked runtime packages and roster manifest
-├── content/                         # source content still used by legacy compatibility paths
 ├── tools/                           # asset inspection, baking, reports, and documentation checks
 └── docs/                            # canonical guidance, ADRs, plans, research, and reports
 ```
@@ -45,7 +44,7 @@ content-cooked/<package>/
 
 FightGuy is the first cooked vertical slice. Its editable source is under `client/Unity/Assets/CharacterPackages/fightguy/`; its canonical runtime package is under `content-cooked/fightguy/`. The generated client catalog is a regenerable presentation cache.
 
-FightGuy, Manki, Wibou, and Bonk are package-native cooked roster characters. Nilus, its registry/factory dispatch, and the old LMB combo classes were removed on 2026-10-02. Catalog admission and ability activation use cooked packages only; missing cooked content never falls back to a C# character definition.
+Roster fighters are package-native cooked characters listed in `content-cooked/roster/manifest.json`. Catalog admission and ability activation use cooked packages only; missing cooked content never falls back to a C# character definition.
 
 ## Runtime flow
 
@@ -80,7 +79,7 @@ serialized; callers must not rebuild it after loading an `.arena` file.
 ## Ability boundary
 
 Package abilities are fixed timelines of typed, versioned operations on the canonical
-16-entry grid: grounded and aerial variants for `1`, `2`, `3`, `4`, `A`, `E`, `R`, and `F`.
+14-entry grid: grounded and aerial variants for `1`, `2`, `3`, `A`, `E`, `R`, and `F`.
 Engine-owned Shared primitives implement movement, hitbox/projectile resolution, damage,
 Knockback, Hitstun, Hitstop, Clash, Shield, timing locks, and presentation events.
 
@@ -126,10 +125,10 @@ Edit `src/Server/` or the Unity network bridge only after tracing the authoritat
 ## Quick commands
 
 ```bash
-dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
-dotnet test tests/Shared.Tests/ --nologo -p:SkipUnityPluginCopy=true
-dotnet build src/Server/ --nologo -p:SkipUnityPluginCopy=true
-dotnet run --project src/Server/ -p:SkipUnityPluginCopy=true -- src/Server/server.json
+dotnet build src/Shared/ --nologo
+dotnet test tests/Shared.Tests/ --nologo
+dotnet build src/Server/ --nologo
+dotnet run --project src/Server/ -- src/Server/server.json
 ```
 
 Package commands:

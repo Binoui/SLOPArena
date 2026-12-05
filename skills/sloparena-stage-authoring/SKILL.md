@@ -21,7 +21,7 @@ Every step has a typed command; a stage needs data and Python, not Unity C# of i
 
 1. **Start from current main.** `git pull` first, especially on a second machine; Last
    Stop was built on a checkout 67 commits behind and missed the shared kit, shaders and
-   commands. Work on a branch and push it when the pass ends.
+   commands. Work on a branch; commit or push only when the owner asks.
 2. **Design in one round.** Run [`sloparena-stage-design`](../sloparena-stage-design/SKILL.md):
    two or three questions with options, a recommended default and one bolder choice.
    The picks lock the brief (`status: locked`, `approval_scope`).
@@ -500,9 +500,9 @@ It captures six deterministic global views—top, front, back, left, right, and 
 For every new stage and every gameplay change, run the applicable structural preflight before requesting purpose-appropriate human review:
 
 ```bash
-dotnet build src/Shared/ --nologo -p:SkipUnityPluginCopy=true
-dotnet test tests/Shared.Tests/ --nologo -p:SkipUnityPluginCopy=true --filter FullyQualifiedName~ArenaShipping
-dotnet build src/Server/ --nologo -p:SkipUnityPluginCopy=true
+dotnet build src/Shared/ --nologo
+dotnet test tests/Shared.Tests/ --nologo --filter FullyQualifiedName~ArenaShipping
+dotnet build src/Server/ --nologo
 
 bun scripts/unity-editor-gateway.ts status --project-path client/Unity
 bun scripts/unity-editor-gateway.ts --project-path client/Unity -- recompile

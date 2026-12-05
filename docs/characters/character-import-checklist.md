@@ -100,7 +100,7 @@ Use a throwaway unrostered fixture for these checks, not Bonk.
 ## Verification
 
 - [ ] Run the equivalent package verifier (and `scripts/verify-fightguy-package.sh` for FightGuy).
-- [ ] Build Shared and Server and run applicable Shared tests with `-p:SkipUnityPluginCopy=true`.
+- [ ] Build Shared and Server and run applicable Shared tests.
 - [ ] Recompile Unity and read current console errors.
 - [ ] Exercise Ability Lab for source-preview checks. After admission, exercise affected
       Editor Training behavior. These paths compile live source, even when status is **Cooked**.
@@ -109,8 +109,7 @@ Use a throwaway unrostered fixture for these checks, not Bonk.
       Cover the complete agreed kit for acceptance and record identity, hashes, and outcomes.
       Disk verification alone does not prove persisted gameplay.
 - [ ] Complete applicable local gameplay and human presentation/gamefeel acceptance.
-- [ ] Add focused `KitScenario` assertions only when gameplay behavior is specified;
-      follow the [kit regression workflow](../../skills/sloparena-kit-regression-testing/SKILL.md).
+- [ ] Add focused `KitScenario` assertions only when gameplay behavior is specified.
 
 Do not add legacy factories, raw runtime source loaders, manual animation configs, standalone
 skeleton ownership, or a second persisted slot mapping.

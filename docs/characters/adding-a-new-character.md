@@ -389,7 +389,7 @@ One existing saved-content gameplay check is
 [`BonkKitTests.BonkAerialNormals_CookedSwordPathHitsBlocksAndMisses`](../../tests/Shared.Tests/BonkKitTests.cs):
 
 ```bash
-dotnet test tests/Shared.Tests/Shared.Tests.csproj -p:SkipUnityPluginCopy=true \
+dotnet test tests/Shared.Tests/Shared.Tests.csproj \
   --filter FullyQualifiedName~BonkKitTests.BonkAerialNormals_CookedSwordPathHitsBlocksAndMisses
 ```
 
@@ -414,8 +414,7 @@ decides hit results, damage, timing, or admission.
 
 Once gameplay is specified and the package cooks successfully, add focused compiler,
 catalog, and package tests. Use `KitScenario` assertions for specified timing, contact,
-recovery, and capability behavior. Follow the
-[kit regression workflow](../../skills/sloparena-kit-regression-testing/SKILL.md);
+recovery, and capability behavior;
 whole-state golden comparison has been retired. Do not invent gameplay contracts for
 a source-only probe or freeze incidental tuning values in engine tests.
 

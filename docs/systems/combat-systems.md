@@ -124,8 +124,6 @@ dodge just before touchdown left 29 ticks of grounded recovery.
 
 The old Universal Dash is retired. Its input bit now starts the Beeline, the universal homing dash (ADR-0042): a startup float, then a dash that turns toward the target at a limited rate. Arriving opens a short window that any action cancels, and a slot pressed during the dash starts there; an airborne arrival glides on briefly instead of stopping dead; running out of travel is a locked, punishable miss. It has a universal cooldown, one use per airtime, and starts from any state except being hit or attacking (an attack's IASA window counts as free). Shield, hitboxes and projectiles beat it. Values live in `HomingDashConfig`.
 Kit-owned dash/lunge/recovery abilities retain their own timing and mobility.
-The former Burst input bit is reserved and inert; Burst cannot escape
-Hitstop or Hitstun, interrupt a move, or grant invulnerability.
 
 ### Contextual Down
 
@@ -203,7 +201,7 @@ smaller stage capsules. Missing legacy low poses remain upright and cannot earn 
 
 ### Measured flow report
 
-`dotnet run --project tools/AerialApproachReport -p:SkipUnityPluginCopy=true -- --slide-flow --slide-deceleration 2
+`dotnet run --project tools/AerialApproachReport -- --slide-flow --slide-deceleration 2
 --fall-profile current --brace-multiplier 0.9 --assert --out artifacts/slide-flow/combat`
 writes per-tick traces, aerial approaches, follow-ups and resolver target outcomes.
 Use `3` for the friction control, `previous` for historical fall speeds and `1` to disable
