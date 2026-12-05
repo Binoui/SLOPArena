@@ -486,6 +486,50 @@ class OwnerRouteTests(unittest.TestCase):
         data['notes'] = 'Blends to air.2 afterwards.'
         self.assertEqual(brief_purpose(data), ('special', True))
 
+    def test_lint_asks_grounded_attacks_for_body_targets_and_free_feet(self):
+        from genra.brief import lint_brief, grounded_attack
+        data = {'purpose': 'attack', 'name': 'test-ground-1', 'entry': {'reference': 'idle', 'tick': 0},
+                'clock': {'duration_ticks': 60, 'game_duration_ticks': 30}, 'strike': ['RightHand'],
+                'targets': [{'kind': 'ahead', 'a': 'RightHand', 'b': 'Hips', 'tick': 12, 'min': 0.4},
+                            {'kind': 'range', 'a': 'LeftToeBase', 'axis': 'front', 'window': [0, 60], 'max': 0.06}],
+                'description': 'A plain short recovery to the idle pose.'}
+        self.assertTrue(grounded_attack(data))
+        self.assertEqual({w.rule for w in lint_brief(data)}, {'body-targets', 'fixed-foot'})
+        data['targets'] = [data['targets'][0],
+                           {'kind': 'yaw_range', 'a': 'RightUpLeg', 'b': 'LeftUpLeg', 'window': [0, 30], 'min': 100},
+                           {'kind': 'range', 'a': 'LeftToeBase', 'axis': 'front', 'window': [20, 30], 'max': 0.06}]
+        self.assertEqual(lint_brief(data), [])       # a turn target, and the foot only planted while it carries weight
+        data['targets'] = data['targets'][:1]
+        self.assertTrue(grounded_attack({**data, 'entry': {'reference': 'fakestance', 'tick': 0}}))   # a stance is ground
+        for opt_out in ({'body': False}, {'entry': {'reference': 'fall', 'tick': 0}}, {'name': 'fighter-a3-kick'}, {'purpose': 'idle',
+                        'description': 'A calm slow loop, at most one slow gesture.'}):
+            self.assertFalse(grounded_attack({**data, **opt_out}))
+            self.assertNotIn('body-targets', {w.rule for w in lint_brief({**data, **opt_out})})
+        body = json.loads((REPO / 'tools/genra/briefs/bonk-sir-g1-squires-cut-body.json').read_text())
+        self.assertEqual(lint_brief(body), [])
+
+    def test_examples_are_picked_by_what_the_brief_strikes_with(self):
+        from genra import exemplars
+        clips = [{'id': 'sword-a', 'pack': 'p', 'label': 'a', 'tags': ['attack', 'sword'], 'title': 'A', 'package': 'bonk'},
+                 {'id': 'sword-b', 'pack': 'p', 'label': 'b', 'tags': ['attack', 'sword'], 'title': 'B', 'package': 'wibou'},
+                 {'id': 'punch', 'pack': 'p', 'label': 'c', 'tags': ['attack', 'unarmed'], 'title': 'C', 'package': None},
+                 {'id': 'run', 'pack': 'p', 'label': 'd', 'tags': ['run'], 'title': 'D', 'package': 'wibou'}]
+        with patch.object(exemplars, 'library', return_value=clips):
+            sword = {'purpose': 'attack', 'name': 'x-ground-1', 'strike': ['bladeEnd'], 'rigpack': 'artifacts/genra-rigpacks/wibou-unity'}
+            self.assertEqual([c['id'] for c in exemplars.pick(sword)], ['sword-b', 'sword-a'])    # own package first
+            self.assertEqual([c['id'] for c in exemplars.pick({**sword, 'strike': ['RightHand']})], ['punch'])
+            self.assertEqual([c['id'] for c in exemplars.pick({'purpose': 'locomotion', 'name': 'wibou-run-own'})], ['run'])
+            self.assertEqual(exemplars.pick({**sword, 'exemplars': False}), [])
+            self.assertEqual([c['id'] for c in exemplars.pick({**sword, 'exemplars': ['run']})], ['run'])
+            self.assertEqual(exemplars.pick(sword, available={'punch'}), [])                         # packs not on this machine
+            with self.assertRaises(ValueError):
+                exemplars.pick({**sword, 'exemplars': ['nope']})
+            with patch.object(exemplars, 'present', return_value=set()):
+                self.assertEqual(exemplars.section(sword), ('', []))                                 # no pack: no section
+        ids = [c['id'] for c in exemplars.library()]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(all({'id', 'pack', 'label', 'tags', 'title'} <= set(c) for c in exemplars.library()))
+
     def test_flip_kick_brief_passes_lint_without_loading_rig(self):
         from genra.brief import lint_brief
         path = REPO / 'tools/genra/briefs/fightguy-a2-flip-kick.json'

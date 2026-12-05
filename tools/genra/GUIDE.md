@@ -47,7 +47,7 @@ pose, report = solve(p, ['RightArm', 'RightForeArm'],
 - `p.move_hips([r, f, u])` offsets the hips. Re-solve any planted feet afterwards.
 - `fist(p, 'Left', amount=1.0, thumb=1.0)` closes the hand. `p.palm_normal('Left')` returns its facing.
 
-Pose the spine and head, then arms, hands, and legs. Re-check limb positions after spine edits.
+Pose from the ground up: feet and pelvis, then the spine and head, then the arms and hands. Re-check limb positions after spine edits.
 The game plays the spine, neck, head, collarbones, upper arms, and thighs through Humanoid muscles.
 A collarbone can lift or raise the shoulder but never rolls about its own length.
 `solve` respects those limits. `rotate` can exceed them. Flow composes in muscle coordinates, so it cannot add collarbone roll.
@@ -65,6 +65,24 @@ Add breakdown keys to explain the path. Shortest-path joint interpolation can cr
 For spins, key every quarter turn or closer. Hips turn right with `p.rotate('Hips', [0, 0, 1], -90)`
 and pitch forward with `p.rotate('Hips', [1, 0, 0], -90)`.
 A fast window permits speed, not an elbow or limb rolling onto a different solution.
+
+## Body first for attacks
+<!-- guide: attack special -->
+
+A hit is thrown by the feet and the pelvis. The arm arrives last. An attack whose arms hit their targets on a standing body reads robotic.
+For every key, in this order:
+
+1. Feet: where each one is and which carries the weight. Both may step, lift, and turn on the ball. A foot that carries weight does not slide.
+2. Pelvis: where it is and which way it faces. Wind it away from the target in the wind-up and past square in the follow-through.
+3. Chest against the pelvis: wind it further than the pelvis, and let it arrive later.
+4. Head: eyes on the target while the body turns under it.
+5. The off arm as a counterweight, then the striking arm and the weapon.
+
+`p.rotate('Hips', [0, 0, 1], degrees)` turns the whole body about up; `p.move_hips([r, f, u])` carries the weight. Re-place the feet with `two_bone` afterwards.
+The brief's body targets state the wanted value. Meeting one at its edge is not the goal: do not shrink a turn to make a weapon target easier, move the feet instead.
+For scale, the approved body-first Squire's Cut turns the pelvis 116 degrees and the chest 180, changes the distance between the feet by 0.94 body lengths, and leans back in the wind-up before pitching 40 degrees into the cut.
+`./genra check result.json` prints `body:` numbers and warns when a grounded attack turns the pelvis under 60 degrees or the chest under 100.
+Keep the body moving through the recovery. A plain recovery is not a still one.
 
 ## Flow for one-shots
 <!-- guide: one-shot -->
@@ -131,7 +149,9 @@ Do not add a gesture merely to reduce frozen-joint counts.
 <!-- guide: locomotion loop -->
 
 For stepping cycles, shift weight over the stance foot. Counter-turn the chest against the pelvis.
-The head can remain steadier. Let the heel land, roll the foot flat, and bend the toes at push-off.
+The head can remain steadier. In a walk the heel lands, the foot rolls flat and the toes bend at push-off.
+A run is not a fast walk: the brief says what lands and where. A sprint lands on the ball of the foot under
+the hips and drives back, so pose each foot against its own hip joint before you set any angle.
 Keep the elbows and hands clear of the torso. Use purposeful asymmetry rather than plain sine waves.
 The gait checks inspect knee extension at push-off, differences between steps, curves, and forearm clearance.
 Compare `./genra curves result.json --reference reference:run` against a same-rig reference.

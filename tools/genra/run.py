@@ -113,6 +113,16 @@ def guide_for_brief(data: dict) -> str:
     return ''.join(selected)
 
 
+def examples_for_brief(data: dict) -> str:
+    """Finished clips as sparse keys per body part (genra.exemplars), so the animator sees real sizes and timings.
+    Empty when the brief opts out (`"exemplars": false`), wants none, or no library pack is on this machine."""
+    from genra.exemplars import section
+    text, used = section(data)
+    if used:
+        print('Examples in the prompt: ' + ', '.join(used))
+    return text
+
+
 def build_prompt(brief: Brief) -> str:
     from genra.summary import rig_summary
     c = brief['clock']
@@ -157,7 +167,7 @@ def build_prompt(brief: Brief) -> str:
                                "elbows=True, both_ways=True) between them." if brief.get('two_hands_hold') == 'loose'
                                else 'the left hand must stay on the grip (two_hand_grip, hold_grip).')
                             if brief.get('two_hands') else ''),
-                         summary=rig_summary(brief), guide='## Toolkit\n' + guide)
+                         summary=rig_summary(brief), guide=examples_for_brief(brief.data) + '## Toolkit\n' + guide)
 
 
 REVISION = """
@@ -351,6 +361,12 @@ def prepare_brief(brief: Brief, scratch: Path, run_dir: Path, keys=None, stage='
     use the same contract without depending on /tmp or the original keys run.
     """
     resolved = dict(brief.data, rigpack=str(brief.rigpack), authoring_stage=stage)
+    if not any(str(t.get('name', '')).startswith('example: ') for t in resolved.get('targets', [])):
+        from genra.exemplars import example_targets
+        derived = example_targets(brief.data, brief.rig)        # enforced sizes from the brief's examples
+        if derived:
+            resolved['targets'] = list(resolved.get('targets', [])) + derived
+            print(f'Example targets: {len(derived)} added to the check ("example_targets": false turns them off)')
     approved = brief.get('approved_keys')
     if keys or approved:
         if keys:

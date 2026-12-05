@@ -1191,6 +1191,113 @@ class UnityJobTests(unittest.TestCase):
         tip = rig.index('bladeEnd')
         self.assertLess(np.abs(loaded.world()[:, tip, 3, :3] - clip.world()[:, tip, 3, :3]).max(), 1e-4)
 
+    def test_a_clip_loads_when_a_helper_joint_was_added_above_a_rigid_prop(self):
+        old_pack, new_pack = (REPO / 'artifacts/genra-rigpacks' / name for name in ('bonk-unity-sirv2rise', 'bonk-unity-sirv3'))
+        if not (old_pack / 'rig.usda').exists() or not (new_pack / 'rig.usda').exists():
+            self.skipTest('No Sir Bonk packs from before and after the 2026-11-11 helper joints')
+        old, new = Rig(old_pack / 'rig.usda'), Rig(new_pack / 'rig.usda')
+        self.assertIn(new.index('Pauldron_Left'), new.chain('LeftShoulder', 'Weapon1'))   # the lid now hangs under the helper
+        self.assertNotIn('Pauldron_Left', old.names)
+        source = Clip.from_reference(Rig(old_pack / 'references' / 'swing.usda'))
+        clip = Clip(old, source.t, source.q, source.s)
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = clip.save(Path(tmp) / 'old.json')
+            loaded = Clip.load(new, saved)
+            for joint in ('bladeEnd', 'LeftHand', 'Head'):
+                self.assertLess(np.abs(loaded.world()[:, new.index(joint), 3, :3]
+                                       - clip.world()[:, old.index(joint), 3, :3]).max(), 1e-4, joint)
+            self.assertTrue(np.allclose(loaded.q[:, new.index('Weapon1')], new.bind_q[new.index('Weapon1')]))
+            data = json.loads(saved.read_text())
+            k = data['joints'].index('Weapon1')
+            data['q'][3][k] = [0.0, 0.7071068, 0.0, 0.7071068]   # the clip animates the re-parented joint: another rig
+            (Path(tmp) / 'moved.json').write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                Clip.load(new, Path(tmp) / 'moved.json')
+
+    def test_body_report_measures_what_throws_a_hit_and_warns_grounded_attacks(self):
+        entry = Brief(BRIEF).entry_pose
+        keys = {0: entry}
+        for tick, yaw, forward in ((10, -50, -0.05), (20, 55, 0.12), (40, 0, 0.0)):
+            pose = entry.copy()
+            pose.rotate('Hips', [0, 0, 1], yaw)
+            pose.rotate('Spine1', [0, 0, 1], yaw * 0.7)
+            pose.move_hips([0, forward, 0])
+            keys[tick] = pose
+        thrown = Clip.from_keys(keys, 41)
+        arm = entry.copy()
+        arm.rotate('RightArm', [1, 0, 0], -60)
+        standing = Clip.from_keys({0: entry, 20: arm, 40: entry}, 41)
+        spec = {'clearance': False, 'face': False, 'flow': False, 'life': False, 'body': True}
+        big, small = check_clip(thrown, spec, mode='fast'), check_clip(standing, spec, mode='fast')
+        self.assertGreater(big['metrics']['body: pelvis turn (deg)'], 100)
+        self.assertGreater(big['metrics']['body: chest turn (deg)'], big['metrics']['body: pelvis turn (deg)'])
+        self.assertLess(small['metrics']['body: pelvis turn (deg)'], 1)
+        warned = [w for w in small['warnings'] if w['check'] == 'body']
+        self.assertEqual(len(warned), 1, small['warnings'])
+        self.assertIn('pelvis turns 0 deg', warned[0]['message'])
+        self.assertFalse([w for w in big['warnings'] if w['check'] == 'body' and 'the pelvis turns' in w['message']], big['warnings'])
+        quiet = check_clip(standing, {**spec, 'body': False}, mode='fast')   # not a grounded attack: numbers, no warning
+        self.assertIn('body: pelvis turn (deg)', quiet['metrics'])
+        self.assertFalse([w for w in quiet['warnings'] if w['check'] == 'body'])
+        self.assertTrue(small['passed'])                                      # advisory: never a failure
+
+    def test_a_digest_gives_sizes_and_sparse_keys_per_part(self):
+        from genra.exemplars import digest, format_digest, sparse
+        entry = Brief(BRIEF).entry_pose
+        keys = {0: entry}
+        for tick, yaw, forward in ((12, -50, -0.05), (20, 55, 0.12), (40, 0, 0.0)):
+            pose = entry.copy()
+            pose.rotate('Hips', [0, 0, 1], yaw)
+            pose.move_hips([0, forward, 0])
+            keys[tick] = pose
+        d = digest(Clip.from_keys(keys, 41))
+        self.assertGreater(d['body']['pelvis turn (deg)'], 100)
+        turn = d['keys']['pelvis turn (deg, + to his left)']
+        self.assertEqual((turn[0], turn[-1][0]), ((0, 0.0), 100))
+        self.assertLessEqual(len(turn), 9)
+        self.assertGreater(max(v for _, v in turn) - min(v for _, v in turn), 100)       # the keys carry the size
+        self.assertIsInstance(d['keys']['hips up'], float)                               # a still part holds one value
+        text = format_digest('Test swing', d)
+        self.assertIn('pelvis turns', text)
+        self.assertIn('barely moves', text)
+        looped = digest(Clip.from_keys(keys, 41), loop=True)                             # a loop: legs against the hips
+        self.assertIn('left foot ahead of its hip joint (behind is -)', looped['keys'])
+        self.assertNotIn('left foot forward', looped['keys'])
+        self.assertIn('Where the legs work', format_digest('Test loop', looped))
+        self.assertNotIn('Where the legs work', text)
+        ramp = np.concatenate([np.zeros(10), np.linspace(0, 90, 11), np.full(10, 90.0)])
+        found = sparse(ramp, 5.0)
+        self.assertLessEqual(len(found), 6)
+        self.assertTrue({0, 30} <= set(found))
+
+    def test_a_pose_table_gives_each_beat_as_parts_against_each_other(self):
+        from genra.exemplars import beats, describe, pick, pose_rows
+        entry = Brief(BRIEF).entry_pose
+        keys = {0: entry}
+        for tick, yaw, forward in ((12, -50, -0.05), (20, 55, 0.12), (40, 0, 0.0)):
+            pose = entry.copy()
+            pose.rotate('Hips', [0, 0, 1], yaw)
+            pose.move_hips([0, forward, 0])
+            keys[tick] = pose
+        clip = Clip.from_keys(keys, 41)
+        found = beats(clip)
+        self.assertEqual((found['start'], found['end']), (0, 40))
+        self.assertTrue(any(label.startswith('contact') for label in found))
+        self.assertEqual(sorted(found.values()), list(found.values()))                    # in time order, no repeats
+        self.assertEqual(len(set(found.values())), len(found))
+        rows = pose_rows(clip, [0, 20])
+        text = '\n'.join(rows[20])
+        for part in ('left leg: ankle', 'of its hip joint', 'pelvis turned', 'hand against the chest', 'midpoint between the ankles'):
+            self.assertIn(part, text)
+        self.assertIn('+12 forward', rows[20][0])                                           # the hips went 12 cm forward
+        self.assertIn('pelvis turns', describe(clip))
+        library = [{'id': 'ground', 'pack': 'p', 'label': 'g', 'tags': ['attack', 'sword'], 'package': None},
+                   {'id': 'aerial', 'pack': 'p', 'label': 'a', 'tags': ['attack', 'sword', 'air'], 'package': None}]
+        with mock.patch('genra.exemplars.library', return_value=library):
+            grounded = {'name': 'x-slash', 'purpose': 'attack', 'strike': ['bladeEnd'], 'entry': {'reference': 'idle'}}
+            self.assertEqual([c['id'] for c in pick(grounded)], ['ground'])
+            self.assertEqual([c['id'] for c in pick(dict(grounded, entry={'reference': 'fall'}))], ['aerial', 'ground'])
+
     def test_a_held_prop_gets_its_narrow_end_as_the_tip(self):
         from genra.unity_rigpack import prop_ends
         angle = np.linspace(0, 2 * np.pi, 24, endpoint=False)

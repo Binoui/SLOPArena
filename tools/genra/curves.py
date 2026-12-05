@@ -58,6 +58,10 @@ def channels(clip) -> dict[str, np.ndarray]:
         if foot in names and toe in names:
             v = pos[toe] - pos[foot]
             out[f'{side} foot pitch'] = _angle(-v[:, 2], np.hypot(v[:, 0], v[:, 1]))
+            if side + 'Leg' in names:      # the foot against its own shin: 90 is square, 180 is pointed in line
+                shin = pos[side + 'Leg'] - pos[foot]
+                cos = np.sum(shin * v, 1) / (np.linalg.norm(shin, axis=1) * np.linalg.norm(v, axis=1) + 1e-12)
+                out[f'{side} ankle angle'] = np.degrees(np.arccos(np.clip(cos, -1, 1)))
     if {'LeftUpLeg', 'RightUpLeg'} <= names:
         r = pos['RightUpLeg'] - pos['LeftUpLeg']
         out['Pelvis turn'] = _angle(r[:, 1], r[:, 0])
@@ -68,6 +72,15 @@ def channels(clip) -> dict[str, np.ndarray]:
     if {'Hips', 'Spine2'} <= names:
         s = pos['Spine2'] - pos['Hips']
         out['Spine lean'] = _angle(s[:, 1], s[:, 2])
+        if {'LeftUpLeg', 'RightUpLeg', 'LeftArm', 'RightArm'} <= names:
+            # The chest's twist against the pelvis about the trunk's own axis. Seen from above ('Chest turn vs pelvis')
+            # it under-reads on a leaning trunk, where the same twist shows as the shoulders rocking: Wibou's first
+            # example-fed run keys read 14 degrees from above and twisted 75 about the trunk (2026-11-11).
+            axis = s / np.linalg.norm(s, axis=1)[:, None]
+            flat = lambda v: v - np.sum(v * axis, axis=1)[:, None] * axis
+            hip, chest = flat(pos['RightUpLeg'] - pos['LeftUpLeg']), flat(pos['RightArm'] - pos['LeftArm'])
+            out['Chest twist about the trunk'] = np.degrees(np.unwrap(np.arctan2(
+                np.sum(np.cross(hip, chest) * axis, axis=1), np.sum(hip * chest, axis=1))))
     for joint, label in (('Hips', 'Hips height (m)'), ('Head', 'Head height (m)'),
                          ('LeftToeBase', 'Left toe height (m)'), ('RightToeBase', 'Right toe height (m)')):
         if joint in names:

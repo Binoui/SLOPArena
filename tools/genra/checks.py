@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from .clip import Clip, Pose
+from .rig import rotation_part
 
 DEFAULT_SPEC = {
     'flexion_min_degrees': 15.0,       # hinge direction is judged above this flexion
@@ -31,6 +32,9 @@ DEFAULT_SPEC = {
     'flow_stops_per_second': 1.0,      # one-shot clips: joint stops per joint per second (hand-made p90 0.62, max 1.16)
     'flow_together_share': 0.35,       # ... share of the body stopping within the same three ticks (p90 0.27)
     'flow_frozen_share': 0.14,         # ... share of frozen joint-ticks outside the exit hold (corpus max 0.12)
+    'body_pelvis_turn_degrees': 60.0,   # grounded attacks: the pelvis turns at least this far (approved body-first take 116)
+    'body_chest_turn_degrees': 100.0,   # ... and the chest this far (approved take 180)
+    'body_stance_change_lengths': 0.5,  # ... and the feet's distance changes this much, in body lengths (approved take 0.94)
     'face_min_visible': 0.25,          # face visible fraction from the front below which it counts as hidden
     'face_hidden_ticks': 4,            # consecutive hidden ticks that are reported
 }
@@ -414,6 +418,12 @@ def check_clip(clip: Clip, spec: dict | None = None, skin=None, *, mode: str = '
     if s.get('flow', True) and s.get('loop_from_tick') is None and n >= 30:
         flow_checks(clip, warn, metrics, s)
 
+    # Body: a hit is thrown from the feet and pelvis. Until 2026-11-11 the roster's attacks turned the pelvis a median
+    # 19 degrees and left a foot nailed down, because briefs asked for small turns and fixed toes; they read as an arm
+    # swinging on a standing body. Numbers always, warnings for grounded attacks (Brief.check_spec sets `body`).
+    if motion and s.get('loop_from_tick') is None and n >= 20:
+        body_report(clip, warn, metrics, s)
+
     if motion and s.get('chatter', True) and n >= 8:
         from .curves import chatter
         for row in chatter(clip, s['fast_windows']):
@@ -646,6 +656,48 @@ def flow_checks(clip: Clip, warn, metrics: dict, spec: dict) -> None:
                      'twice) and let the settle give', window=list(window))
 
 
+def _turn_range(clip: Clip, joint: str) -> float:
+    """The largest angle between the joint's world orientation on any two ticks, in degrees (it saturates at 180)."""
+    from scipy.spatial.transform import Rotation
+    world = clip.world()[:, clip.rig.index(joint)]
+    turn = Rotation.from_matrix(np.stack([rotation_part(m).T for m in world]))
+    return max(float(np.degrees((turn[i].inv() * turn).magnitude().max())) for i in range(0, len(turn), max(1, len(turn) // 40)))
+
+
+def body_report(clip: Clip, warn, metrics: dict, spec: dict) -> None:
+    """How much of the body throws the move: pelvis and chest turn, the change in the distance between the feet, each
+    foot's travel and the hips' travel over the floor. Warnings only when the spec asks (`body`: a grounded attack)."""
+    names = clip.rig.names
+    chest = next((j for j in ('Spine2', 'UpperChest', 'Spine1', 'Chest') if j in names), None)
+    if not {'Hips', 'Head', 'LeftFoot', 'RightFoot'} <= set(names) or chest is None:
+        return
+    bind = clip.rig.bind_positions
+    length = float(np.linalg.norm(bind[clip.rig.index('Head')] - bind[clip.rig.index('Hips')]))
+    left, right, hips = (clip.positions(j) for j in ('LeftFoot', 'RightFoot', 'Hips'))
+    pelvis_turn, chest_turn = _turn_range(clip, 'Hips'), _turn_range(clip, chest)
+    stance = float(np.ptp(np.linalg.norm((left - right)[:, :2], axis=1)) / length)
+    metrics['body: pelvis turn (deg)'] = pelvis_turn
+    metrics['body: chest turn (deg)'] = chest_turn
+    metrics['body: change in the distance between the feet (body lengths)'] = stance
+    metrics['body: left foot travel over the floor (body lengths)'] = float(np.linalg.norm(np.ptp(left[:, :2], axis=0)) / length)
+    metrics['body: right foot travel over the floor (body lengths)'] = float(np.linalg.norm(np.ptp(right[:, :2], axis=0)) / length)
+    metrics['body: hips travel over the floor (body lengths)'] = float(np.linalg.norm(np.ptp(hips[:, :2], axis=0)) / length)
+    if not spec.get('body'):
+        return
+    small = []
+    if pelvis_turn < spec['body_pelvis_turn_degrees']:
+        small.append(f'the pelvis turns {pelvis_turn:.0f} deg')
+    if chest_turn < spec['body_chest_turn_degrees']:
+        small.append(f'the chest turns {chest_turn:.0f} deg')
+    if stance < spec['body_stance_change_lengths']:
+        small.append(f'the distance between the feet changes {stance:.2f} body lengths')
+    if small:
+        warn('body', 'the body barely throws this hit: ' + ', '.join(small) + ' (the approved body-first Squire\'s Cut: '
+                     'pelvis 116 deg, chest 180, feet 0.94). Build each key from the ground up: step or pivot the feet, turn '
+                     'the pelvis, wind the chest against it, then place the arms. A small move that is meant to stay '
+                     'still sets "body": false in its brief')
+
+
 def _headings(clip: Clip, b, a) -> np.ndarray:
     """Heading of the horizontal line b -> a at every tick, degrees about up (char frame, 0 = the right axis)."""
     d = clip.positions(a) - clip.positions(b)
@@ -694,6 +746,11 @@ def measure(clip: Clip, t: dict) -> float:
       JSON with the defenders' volumes, repo-relative), `defender` ('FightGuy' or 'Manki'), `side` ('all', 'ahead'
       or 'behind'), `calibration` (hitarc.CALIBRATION, e.g. 'bonk') and `joints` (the hitbox line, default the weapon's
       bladeHilt and bladeEnd; a kick's foot is ['RightFoot', 'RightToeBase'])
+    channel: a statistic (`stat`: 'range', 'mean', 'min' or 'max') of one named joint curve (genra.curves.channels:
+      'Left knee bend', 'Spine lean', 'Hips height (m)', 'Left foot pitch', 'Chest turn vs pelvis', ...) within
+      window [first, last]: a run's knee range, its mean lean, its bob
+    body: one of the body report's numbers (`metric`: 'pelvis turn (deg)', 'chest turn (deg)', 'change in the
+      distance between the feet (body lengths)', 'hips travel over the floor (body lengths)', ...)
     gap: the smallest skin distance in metres between body regions `a` and `b` (each a region name or a list of them,
       genra.skin.region_of: 'Torso' holds the hips, spine, collarbones and every helper chain under them, such as a
       coat's skirt at its bind rotation; 'LeftForeArm', 'LeftHand', 'Weapon', ...) at tick: e.g. a run's off forearm
@@ -703,6 +760,15 @@ def measure(clip: Clip, t: dict) -> float:
     kind, tick = t['kind'], t.get('tick')
     a = t.get('a')
     b = t.get('b')
+    if kind == 'channel':
+        from .curves import channels
+        first, last = t.get('window', [0, len(clip) - 1])
+        values = channels(clip)[t['channel']][first:last + 1]
+        return float({'range': np.ptp, 'mean': np.mean, 'min': np.min, 'max': np.max}[t.get('stat', 'range')](values))
+    if kind == 'body':
+        numbers = {}
+        body_report(clip, lambda *args, **kwargs: None, numbers, {})
+        return float(numbers['body: ' + t['metric']])
     if kind == 'range':
         first, last = t.get('window', [0, len(clip) - 1])
         return float(np.ptp(clip.positions(a)[first:last + 1, {'right': 0, 'front': 1, 'up': 2}[t['axis']]]))

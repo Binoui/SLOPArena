@@ -92,6 +92,29 @@ def brief_purpose(data: dict) -> tuple[str, bool]:
     return ('loop' if 'loop' in data else 'other'), True
 
 
+HIP_LINE, SHOULDER_LINE = {'LeftUpLeg', 'RightUpLeg'}, {'LeftArm', 'RightArm'}
+
+
+def grounded_attack(data: dict) -> bool:
+    """An attack or special that starts on the ground, from an idle or a stance: its hit is thrown from the feet and
+    pelvis. Aerials (an entry such as fall, jump or hang, or an a1-a4 slot in the name) are left out. `"body": false`
+    opts a brief out: a move that is meant to stay still, such as a finger-gun shot or Nyx's real form."""
+    purpose, _ = brief_purpose(data)
+    if purpose not in ('attack', 'special') or data.get('body', True) is False:
+        return False
+    entry = str((data.get('entry') or {}).get('reference', '')).lower()
+    aerial = re.search(r'fall|jump|air|hang|fly|hover', entry) or re.search(r'(?:^|[-_])a[1-4f]?(?:[-_]|$)|air', data.get('name', '').lower())
+    return bool(entry) and not aerial
+
+
+def body_target(t: dict) -> bool:
+    """A target on the body that throws a hit: the pelvis or shoulders turning, or the hips travelling."""
+    pair = {t.get('a'), t.get('b')}
+    if t.get('kind') in ('yaw_range', 'ahead', 'direction', 'swing') and pair in (HIP_LINE, SHOULDER_LINE):
+        return True
+    return t.get('kind') == 'range' and t.get('a') == 'Hips' and t.get('axis') in ('front', 'right')
+
+
 def lint_brief(data: dict) -> list[BriefWarning]:
     """Advisory direction checks, independent of rig files and model calls."""
     purpose, _ = brief_purpose(data)
@@ -120,6 +143,17 @@ def lint_brief(data: dict) -> list[BriefWarning]:
                         re.search(r'hand|foot|toe|weapon|blade|prop', str(t.get(k, '')), re.I) for k in ('a', 'b')))
                    for t in targets):
             warn('strike-target', 'Add position or arc targets for the striking part; identify it with strike.')
+        if grounded_attack(data):
+            if not any(body_target(t) for t in targets):
+                warn('body-targets', 'Add targets for the body that throws the hit: how far the pelvis and the shoulders '
+                     'turn (yaw_range on the hip and shoulder lines) and where the weight goes (Hips range). State the '
+                     'value you want, not the least you accept.')
+            duration = clock.get('duration_ticks', 0)
+            if any(t.get('kind') == 'range' and re.search(r'Foot|ToeBase', str(t.get('a', ''))) and t.get('max', 1) <= 0.1
+                   and (t.get('window') or [0, duration])[1] - (t.get('window') or [0, duration])[0] >= 0.8 * duration
+                   for t in targets):
+                warn('fixed-foot', 'A foot is held on its spot for the whole move. Let both feet step, lift or turn unless '
+                     'the move needs one planted.')
     if purpose == 'idle':
         calm = bool(re.search(r'calm|slow|quiet|subtle', text))
         budget = bool(data.get('snap_degrees_per_tick') or re.search(
@@ -290,6 +324,7 @@ class Brief:
             spec['snap_exempt'] = list(self.data['snap_exempt'])
         if self.data.get('planted'):
             spec['planted'] = self.data['planted']
+        spec['body'] = grounded_attack(self.data)
         if self.data.get('two_hands'):
             spec['two_hands'] = self.data['two_hands']
         if self.data.get('two_hands_hold'):

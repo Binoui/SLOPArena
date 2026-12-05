@@ -173,6 +173,7 @@ The `research/` directory contains design analysis and external references, incl
 - [Melee Knockback model](research/melee-knockback-model.md)
 - [Melee movement audit](research/melee-movement-audit.md)
 - [Run speed compared with other fighters](research/2026-10-31-run-speed-comparison.md), with Smash, Rivals, 3D action and 3D fighter slices
+- [Animation generation: the gap to vendor clips and the routes compared](research/2026-11-11-animation-generation-comparison.md), with motion-model, video-to-rig and assisted-keyframing slices
 - [Melee/netcode impact](research/melee-model-netcode-impact.md)
 - [DKO mechanics](research/dko-mechanics.md)
 - [DKO character kits](research/dko-character-kits.md)

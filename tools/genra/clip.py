@@ -371,7 +371,8 @@ class Clip:
     def load(cls, rig: Rig, path, frame=None) -> 'Clip':
         """A saved clip on `rig`. A clip saved before the pack gained joints that hang off its own as new subtrees (a held
         prop's Weapon<k> and anchors, unity_rigpack.py --prop; Nyx's v3 dress spring chains under Hips, 2026-10-29) loads
-        with those joints at their bind locals; any other difference is another rig."""
+        with those joints at their bind locals. A joint the clip never moved that now hangs under an added joint (a rigid
+        prop below a new helper bone) takes the rig's bind locals too; any other difference is another rig."""
         data = json.loads(Path(path).read_text())
         if data.get('format') != 'genra-clip-1':
             raise ValueError('Not a genra-clip-1 file for this rig')
@@ -379,13 +380,21 @@ class Clip:
         if data['joints'] != rig.names:
             known = {n: k for k, n in enumerate(data['joints'])}
             added = [j for j, n in enumerate(rig.names) if n not in known]
-            if not set(known) <= set(rig.names) or any(rig.names[d] in known for j in added for d in rig.descendants(j)):
+            if not set(known) <= set(rig.names):
                 raise ValueError('Not a genra-clip-1 file for this rig')
+            # A known joint that now hangs under an added one (a helper bone slipped in above a prop: Sir Bonk's pot lid
+            # under the new Pauldron_Left, 2026-11-11) keeps its meaning only if the clip never moved it: it then
+            # takes the rig's bind locals, like the added joints. An animated one is another rig.
+            moved_under = {rig.names[d] for j in added for d in rig.descendants(j) if rig.names[d] in known}
+            for name in moved_under:
+                k = known[name]
+                if max(np.ptp(t[:, k], axis=0).max(), np.ptp(q[:, k], axis=0).max(), np.ptp(s[:, k], axis=0).max()) > 1e-6:
+                    raise ValueError('Not a genra-clip-1 file for this rig')
 
             def fill(values, bind):
                 out = np.repeat(np.asarray(bind, float)[None], len(values), axis=0)
                 for j, n in enumerate(rig.names):
-                    if n in known:
+                    if n in known and n not in moved_under:
                         out[:, j] = values[:, known[n]]
                 return out
             t, q, s = fill(t, rig.bind_t), fill(q, rig.bind_q), fill(s, rig.bind_s)
