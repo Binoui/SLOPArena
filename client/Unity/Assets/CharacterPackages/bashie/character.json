@@ -41,6 +41,8 @@
     "wallJump": "anim.bashie.walljump",
     "crouch": "anim.bashie.crouch",
     "slide": "anim.bashie.slide",
+    "victory": "anim.bashie.victory",
+    "defeat": "anim.bashie.defeat",
     "landStartOffsetSeconds": 0.49,
     "modelResourcePath": "",
     "visualScale": 1.1,

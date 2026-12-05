@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "move": "wibou_kimodo_defeat",
+  "target": "Assets/CharacterPackages/wibou/Animations/wibou_defeat.anim",
+  "source_asset": "Assets/Art/Experiments/Kimodo/wibou/wibou_kimodo_defeat.anim",
+  "source_run": null,
+  "revise_parent": null,
+  "keys_run": null,
+  "transforms": {
+    "ticks": null,
+    "retime": null,
+    "alignOrigin": false,
+    "loopTime": false,
+    "grounding": null
+  },
+  "final_check": {
+    "status": "UNKNOWN",
+    "scope": "source run",
+    "flow_metrics": {},
+    "report": {}
+  },
+  "clip_sha256": "d466b38971f3a2b809337d53a98f5af9a4c73eb0ec2a13ca2061cd07ff2c33aa",
+  "runs": [],
+  "cost": {
+    "known_usd": null,
+    "total_usd": null,
+    "completeness": "UNKNOWN",
+    "missing_runs": []
+  },
+  "promoted_at": "2026-11-30T15:27:15.049994+00:00",
+  "owner_verdict": null,
+  "owner_date": null,
+  "owner_note": null
+}

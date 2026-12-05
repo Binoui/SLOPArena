@@ -173,7 +173,9 @@ public sealed record CookedPresentation(
     string Shell = "",
     string Flying = "",
     string MayhemLaugh = "",
-    string WallJump = "");
+    string WallJump = "",
+    string Victory = "",
+    string Defeat = "");
 
 /// <summary>
 /// Form 1 of a two-form fighter (slop.ability.forms.v1, ADR-0051): its own movement, presentation roles and fourteen

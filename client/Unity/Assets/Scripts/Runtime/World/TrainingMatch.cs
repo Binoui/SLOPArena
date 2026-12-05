@@ -949,6 +949,7 @@ namespace SlopArena.Client.World
             var winner = entries[0];
             var winnerArt = winner.Fighter?.Art;
             _hudManager?.ShowSoloEnding(winner.Name, winnerArt, results.SharedVictory);
+            PresentEnding(entries.Where(entry => entry.Placement == 1).Select(entry => entry.EntityId).ToArray());
             foreach (var entry in entries)
             {
                 string result = $"{entry.Name} {(entry.Fighter == null ? "" : PracticeSessionLog.CharacterKey(entry.Fighter.Content))} place={entry.Placement} falls={entry.Falls}";
@@ -961,7 +962,7 @@ namespace SlopArena.Client.World
 
         private System.Collections.IEnumerator LoadSoloResults()
         {
-            yield return new WaitForSecondsRealtime(2f);
+            yield return new WaitForSecondsRealtime(EndingHoldSeconds);
             FrontendController.Show(FrontendPage.Results);
         }
 

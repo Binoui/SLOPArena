@@ -163,9 +163,9 @@
   {
     "Schema": "formPresentation",
     "Objects": 1,
-    "Removals": 14,
-    "DefaultInsertions": 14,
-    "Hash": "cae111303453dd0389d1cd1b41bc733f0866f3e6bfa9f1e7899e39dcb4709483"
+    "Removals": 16,
+    "DefaultInsertions": 16,
+    "Hash": "ac81385bba9b05a2c77593fa6c75db2ca2c007e1e9126d27c161730e08759cd7"
   },
   {
     "Schema": "hitbox",
@@ -338,9 +338,9 @@
   {
     "Schema": "presentation",
     "Objects": 12,
-    "Removals": 324,
-    "DefaultInsertions": 143,
-    "Hash": "3493849c1af072182f898e1860e531ff72f8704ab09d1fa1a3f2700c05712eff"
+    "Removals": 348,
+    "DefaultInsertions": 167,
+    "Hash": "9e937c7c03751310fe16f8a26cd386e74e9531c4c338452b141c5077fed95305"
   },
   {
     "Schema": "projectile",

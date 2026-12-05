@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "move": "nyx_real_kimodo_victory",
+  "target": "Assets/CharacterPackages/nyx/Animations/nyx_victory.anim",
+  "source_asset": "Assets/Art/Experiments/Kimodo/nyx/nyx_real_kimodo_victory.anim",
+  "source_run": null,
+  "revise_parent": null,
+  "keys_run": null,
+  "transforms": {
+    "ticks": null,
+    "retime": null,
+    "alignOrigin": false,
+    "loopTime": false,
+    "grounding": null
+  },
+  "final_check": {
+    "status": "UNKNOWN",
+    "scope": "source run",
+    "flow_metrics": {},
+    "report": {}
+  },
+  "clip_sha256": "c99f1969b4e0df5847937a69377940886896dc53124375e983454dbc3befd3d1",
+  "runs": [],
+  "cost": {
+    "known_usd": null,
+    "total_usd": null,
+    "completeness": "UNKNOWN",
+    "missing_runs": []
+  },
+  "promoted_at": "2026-11-30T15:27:34.554897+00:00",
+  "owner_verdict": null,
+  "owner_date": null,
+  "owner_note": null
+}

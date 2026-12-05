@@ -1719,7 +1719,9 @@ public static class CharacterPackageCompiler
             (c.Presentation.AirDodge, "airDodge"),
             (c.Presentation.Shell, "shell"),
             (c.Presentation.Flying, "flying"),
-            (c.Presentation.MayhemLaugh, "mayhemLaugh")
+            (c.Presentation.MayhemLaugh, "mayhemLaugh"),
+            (c.Presentation.Victory, "victory"),
+            (c.Presentation.Defeat, "defeat")
         })
         {
             if (string.IsNullOrEmpty(id)) continue;
@@ -2067,7 +2069,7 @@ public static class CharacterPackageCompiler
         => new(x.Idle, x.Run, x.Dash, x.Jump, x.Fall, x.HitSmall, x.HitMedium, x.HitHard,
             x.LandStartOffsetSeconds, x.ModelResourcePath, x.VisualScale, x.HurtboxBoneScale,
             x.ModelYOffset, x.ModelSoleOffset, x.AutoModelYOffset, x.Tumble, x.Crouch, x.Slide,
-            x.Shield, x.Grab, x.Grabbed, x.ThrowForward, x.AirDodge, x.Shell, x.Flying, x.MayhemLaugh, x.WallJump);
+            x.Shield, x.Grab, x.Grabbed, x.ThrowForward, x.AirDodge, x.Shell, x.Flying, x.MayhemLaugh, x.WallJump, x.Victory, x.Defeat);
     private static CookedCaptureGeometry CookCaptureGeometry(CharacterCaptureGeometrySource x)
         => new(x.Reach, x.Width, x.Height, x.OffsetY,
             new CaptureAnchor(x.AttackerAnchor.X, x.AttackerAnchor.Y, x.AttackerAnchor.Z),
@@ -2132,6 +2134,8 @@ public static class CharacterPackageCompiler
         if (!string.IsNullOrEmpty(x.Shell)) w.WriteString("shell", x.Shell);
         if (!string.IsNullOrEmpty(x.Flying)) w.WriteString("flying", x.Flying);
         if (!string.IsNullOrEmpty(x.MayhemLaugh)) w.WriteString("mayhemLaugh", x.MayhemLaugh);
+        if (!string.IsNullOrEmpty(x.Victory)) w.WriteString("victory", x.Victory);
+        if (!string.IsNullOrEmpty(x.Defeat)) w.WriteString("defeat", x.Defeat);
         Number(w, "landStartOffsetSeconds", x.LandStartOffsetSeconds);
         w.WriteString("modelResourcePath", x.ModelResourcePath);
         Number(w, "visualScale", x.VisualScale);

@@ -41,6 +41,8 @@
     "wallJump": "anim.fightguy.walljump",
     "crouch": "anim.fightguy.crouch",
     "slide": "anim.fightguy.slide",
+    "victory": "anim.fightguy.victory",
+    "defeat": "anim.fightguy.defeat",
     "landStartOffsetSeconds": 0.49,
     "modelResourcePath": "Characters/FightGuy",
     "visualScale": 1,

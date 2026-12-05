@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "move": "manki_kimodo_defeat",
+  "target": "Assets/CharacterPackages/manki/Animations/manki_defeat.anim",
+  "source_asset": "Assets/Art/Experiments/Kimodo/manki/manki_kimodo_defeat.anim",
+  "source_run": null,
+  "revise_parent": null,
+  "keys_run": null,
+  "transforms": {
+    "ticks": null,
+    "retime": null,
+    "alignOrigin": false,
+    "loopTime": false,
+    "grounding": null
+  },
+  "final_check": {
+    "status": "UNKNOWN",
+    "scope": "source run",
+    "flow_metrics": {},
+    "report": {}
+  },
+  "clip_sha256": "d12bc492803cc67ab423c7936d63178e1c064f1cc61b9fffe9fbf79274fdc9f8",
+  "runs": [],
+  "cost": {
+    "known_usd": null,
+    "total_usd": null,
+    "completeness": "UNKNOWN",
+    "missing_runs": []
+  },
+  "promoted_at": "2026-11-30T15:27:12.961637+00:00",
+  "owner_verdict": null,
+  "owner_date": null,
+  "owner_note": null
+}

@@ -174,7 +174,7 @@ namespace SlopArena.Client.Camera
             if (_orbital == null) return;
             var replay = World.MatchBase.Active as World.ReplayMatch;
             if (replay != null) SetMode(replay.ViewerCameraMode);
-            if (_showBounds.HasValue) return;
+            if (_showBounds.HasValue || _endingShot) return;
 
             bool suppressCameraInput = ChatInputGate.SuppressGameplay ||
                 SettingsOverlay.Active is { IsOpen: true } || SettingsOverlay.ClosedThisFrame ||
@@ -316,9 +316,81 @@ namespace SlopArena.Client.Camera
             note.schedule.Execute(note.RemoveFromHierarchy).StartingIn(1200);
         }
 
+        // Ending shot: once a match or Slop Rally run has ended, ease onto the winner from the front and hold.
+        private const float EndingEaseSeconds = 0.9f;
+        private const float EndingYawOffsetDeg = 30f;
+        private const float EndingPitchDeg = 10f;
+        private const float EndingFrameFill = .6f;
+        private bool _endingShot;
+        private Bounds _endingBounds;
+        private float _endingAge, _endingYaw, _endingStartYaw, _endingStartPitch, _endingStartRadius;
+        private Vector3 _endingStartAnchor;
+
+        /// <summary>
+        /// Presentation only: ease from the current view to a front three-quarter shot of <paramref name="subject"/>
+        /// (the winner's chest, facing <paramref name="subjectYawDeg"/>) and hold it until the scene changes.
+        /// Simulation, input and targeting never read it.
+        /// </summary>
+        public void FrameEnding(Vector3 subject, float subjectYawDeg, float height = 2.1f)
+        {
+            if (_orbital == null || _cmCam == null) return;
+            if (_framingAnchor == null)
+            {
+                _framingAnchor = new GameObject("Camera Framing") { hideFlags = HideFlags.DontSave }.transform;
+                _framingAnchor.position = _player != null ? _player.position : subject;
+            }
+            // Start from what is on screen, not from the rig's axes: automatic framing (Steady) can render a view the
+            // orbit values do not describe, and easing from those snapped the camera on the first frame.
+            var view = RenderCamera != null ? RenderCamera.transform : null;
+            if (view != null)
+            {
+                Vector3 forward = view.forward;
+                float depth = Mathf.Max(1f, Vector3.Dot(subject - view.position, forward));
+                _endingStartAnchor = view.position + forward * depth;
+                _endingStartRadius = depth;
+                _endingStartYaw = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
+                _endingStartPitch = Mathf.Asin(Mathf.Clamp(-forward.y, -1f, 1f)) * Mathf.Rad2Deg;
+            }
+            else
+            {
+                _endingStartYaw = GetCameraYawDeg();
+                _endingStartPitch = GetCameraPitchDeg();
+                _endingStartRadius = GetOrbitRadius();
+                _endingStartAnchor = _framingAnchor.position;
+            }
+            _framingAnchor.position = _endingStartAnchor;
+            _endingYaw = subjectYawDeg + 180f - EndingYawOffsetDeg;
+            _endingBounds = new Bounds(subject, new Vector3(height * .8f, height, height * .8f));
+            _endingAge = 0f;
+            _endingShot = true;
+            _cmCam.Target = new CameraTarget { TrackingTarget = _framingAnchor, LookAtTarget = _framingAnchor };
+        }
+
+        private void UpdateEndingShot()
+        {
+            _endingAge += Time.unscaledDeltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_endingAge / EndingEaseSeconds));
+            float yaw = Mathf.LerpAngle(_endingStartYaw, _endingYaw, t);
+            float pitch = Mathf.Lerp(_endingStartPitch, EndingPitchDeg, t);
+            float radius = DistanceToFrame(_endingBounds, _endingBounds.center, Quaternion.Euler(pitch, yaw, 0f),
+                _cmCam.Lens.FieldOfView, RenderCamera != null ? RenderCamera.aspect : 16f / 9f, EndingFrameFill);
+            SetCameraYawDeg(yaw);
+            SetCameraPitchDeg(pitch);
+            _orbital.RadialAxis.Value = 1f;
+            _orbital.Radius = Mathf.Lerp(_endingStartRadius, radius, t);
+            _framingAnchor.position = Vector3.Lerp(_endingStartAnchor, _endingBounds.center, t);
+            UpdateBubbles();
+            PublishSightHoles();
+        }
+
         private void LateUpdate()
         {
             if (_orbital == null) return;
+            if (_endingShot && _framingAnchor != null)
+            {
+                UpdateEndingShot();
+                return;
+            }
             if (_showBounds is Bounds show)
             {
                 SetCameraYawDeg(0f);
@@ -803,6 +875,11 @@ namespace SlopArena.Client.Camera
         public void ResetView(Transform target)
         {
             if (_orbital == null) return;
+            if (_endingShot)
+            {
+                _endingShot = false;
+                ApplyTrackingTarget();
+            }
             _orbital.HorizontalAxis.Value = target.eulerAngles.y;
             SetCameraPitchDeg(15f);
             _framingOffset = Vector3.zero;

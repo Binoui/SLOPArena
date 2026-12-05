@@ -87,6 +87,46 @@ public sealed class CharacterPackageAssemblerTests
     }
 
     [Fact]
+    public void VictoryAndDefeatRolesSurviveCookedAdmissionPerForm()
+    {
+        string root = FindRepoFile("client/Unity/Assets/CharacterPackages/nyx");
+        var source = CharacterPackageSourceCodec.Load(File.ReadAllText(Path.Combine(root, "package.json")),
+            File.ReadAllText(Path.Combine(root, "character.json"))).Source!;
+        CookedCharacterPackageLoadResult Load(CharacterPackageSource edited)
+        {
+            var compiled = CharacterPackageCompiler.Compile(CharacterPackageSourceCodec.SerializeManifest(edited.Manifest),
+                CharacterPackageSourceCodec.SerializeCharacter(edited.Character), CharacterCookProfile.TrustedBuiltIn);
+            Assert.NotNull(compiled.CookedPackage);
+            var package = compiled.CookedPackage!;
+            var assembly = CharacterPackageAssembler.Assemble(BuildInput(package, Array.Empty<PackageDependencySource>(),
+                package.Definition.CapabilityRequirements, Array.Empty<CharacterDiagnostic>()));
+            var loaded = CookedCharacterPackageLoader.LoadAssembly(assembly);
+            Assert.True(loaded.IsValid, string.Join("\n", loaded.Diagnostics));
+            Assert.True(loaded.BakedAnimation!.FindAnimIndex("anim.nyx.victory") >= 0);
+            return loaded;
+        }
+
+        var loaded = Load(source);
+        Assert.Equal("anim.nyx.victory", loaded.Package!.Definition.Presentation.Victory);
+        Assert.Equal("anim.nyx.defeat", loaded.Package.Definition.Presentation.Defeat);
+        var definition = loaded.ToCharacterDefinition();
+        Assert.Equal("anim.nyx.victory", definition.VictoryAnim);
+        Assert.Equal("anim.nyx.defeat", definition.DefeatAnim);
+        Assert.Equal("anim.nyx.fake.victory", definition.ForForm(1).VictoryAnim);
+        Assert.Equal("anim.nyx.fake.defeat", definition.ForForm(1).DefeatAnim);
+
+        // An alternate form without its own roles plays form 0's clips on the shared rig.
+        var form = source.Character.AlternateForm!;
+        var plain = source with { Character = source.Character with
+        {
+            AlternateForm = form with { Presentation = form.Presentation with { Victory = "", Defeat = "" } }
+        } };
+        var fallback = Load(plain).ToCharacterDefinition().ForForm(1);
+        Assert.Equal("anim.nyx.victory", fallback.VictoryAnim);
+        Assert.Equal("anim.nyx.defeat", fallback.DefeatAnim);
+    }
+
+    [Fact]
     public void FlyingAnimationSurvivesSourceEditsAndCookedAdmission()
     {
         string root = FindRepoFile("client/Unity/Assets/CharacterPackages/manki");
@@ -1449,6 +1489,8 @@ public sealed class CharacterPackageAssemblerTests
             package.Definition.Presentation.Flying,
             package.Definition.Presentation.MayhemLaugh,
             package.Definition.Presentation.WallJump,
+            package.Definition.Presentation.Victory,
+            package.Definition.Presentation.Defeat,
         })
             if (!string.IsNullOrEmpty(role))
                 names.Add(role);

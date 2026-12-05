@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "move": "nyx_real_kimodo_defeat",
+  "target": "Assets/CharacterPackages/nyx/Animations/nyx_defeat.anim",
+  "source_asset": "Assets/Art/Experiments/Kimodo/nyx/nyx_real_kimodo_defeat.anim",
+  "source_run": null,
+  "revise_parent": null,
+  "keys_run": null,
+  "transforms": {
+    "ticks": null,
+    "retime": null,
+    "alignOrigin": false,
+    "loopTime": false,
+    "grounding": null
+  },
+  "final_check": {
+    "status": "UNKNOWN",
+    "scope": "source run",
+    "flow_metrics": {},
+    "report": {}
+  },
+  "clip_sha256": "5b26154d48255c10f8faab9adaad15d119091de71311450d1a1c92cb83f33c3d",
+  "runs": [],
+  "cost": {
+    "known_usd": null,
+    "total_usd": null,
+    "completeness": "UNKNOWN",
+    "missing_runs": []
+  },
+  "promoted_at": "2026-11-30T15:27:37.813514+00:00",
+  "owner_verdict": null,
+  "owner_date": null,
+  "owner_note": null
+}

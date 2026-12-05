@@ -41,6 +41,8 @@
     "wallJump": "anim.nyx.walljump",
     "crouch": "anim.nyx.crouch",
     "slide": "anim.nyx.slide",
+    "victory": "anim.nyx.victory",
+    "defeat": "anim.nyx.defeat",
     "landStartOffsetSeconds": 0.49,
     "modelResourcePath": "",
     "visualScale": 1.0375,
@@ -1305,7 +1307,9 @@
     },
     "presentation": {
       "idle": "anim.nyx.fake.idle",
-      "run": "anim.nyx.fake.run"
+      "run": "anim.nyx.fake.run",
+      "victory": "anim.nyx.fake.victory",
+      "defeat": "anim.nyx.fake.defeat"
     },
     "slots": [
       {

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "move": "dusty_kimodo_victory",
+  "target": "Assets/CharacterPackages/salamander/Animations/salamander_victory.anim",
+  "source_asset": "Assets/Art/Experiments/Kimodo/salamander/dusty_kimodo_victory.anim",
+  "source_run": null,
+  "revise_parent": null,
+  "keys_run": null,
+  "transforms": {
+    "ticks": null,
+    "retime": null,
+    "alignOrigin": false,
+    "loopTime": false,
+    "grounding": null
+  },
+  "final_check": {
+    "status": "UNKNOWN",
+    "scope": "source run",
+    "flow_metrics": {},
+    "report": {}
+  },
+  "clip_sha256": "2cb361a452d156247f7655610b3e83d19845301ded6632359d5ab6ca97b309d4",
+  "runs": [],
+  "cost": {
+    "known_usd": null,
+    "total_usd": null,
+    "completeness": "UNKNOWN",
+    "missing_runs": []
+  },
+  "promoted_at": "2026-11-30T15:27:26.564949+00:00",
+  "owner_verdict": null,
+  "owner_date": null,
+  "owner_note": null
+}

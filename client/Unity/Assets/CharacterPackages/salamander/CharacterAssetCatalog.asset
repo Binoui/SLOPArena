@@ -114,6 +114,14 @@ MonoBehaviour:
     _clip: {fileID: 7400000, guid: c25278f6ab1065406a53f57924aab086, type: 2}
     _extrapolation: 0
     _poseTrackId: anim.salamander.walljump
+  - _semanticId: anim.salamander.victory
+    _clip: {fileID: 7400000, guid: ec164a53671a1951586b4b3cb2e49320, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.salamander.victory
+  - _semanticId: anim.salamander.defeat
+    _clip: {fileID: 7400000, guid: 2158b298c8bd1122aa25377d3209c362, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.salamander.defeat
   _presentations: []
   _presentationProfile:
     _respawnTint: {r: 1, g: 1, b: 1, a: 0.95}

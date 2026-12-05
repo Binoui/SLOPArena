@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "move": "bashie_kimodo_victory",
+  "target": "Assets/CharacterPackages/bashie/Animations/bashie_victory.anim",
+  "source_asset": "Assets/Art/Experiments/Kimodo/bashie/bashie_kimodo_victory.anim",
+  "source_run": null,
+  "revise_parent": null,
+  "keys_run": null,
+  "transforms": {
+    "ticks": null,
+    "retime": null,
+    "alignOrigin": false,
+    "loopTime": false,
+    "grounding": null
+  },
+  "final_check": {
+    "status": "UNKNOWN",
+    "scope": "source run",
+    "flow_metrics": {},
+    "report": {}
+  },
+  "clip_sha256": "a57ec57e7f4c507e6ace3439e4575bf522e38edcceddac5e715915b1355e2796",
+  "runs": [],
+  "cost": {
+    "known_usd": null,
+    "total_usd": null,
+    "completeness": "UNKNOWN",
+    "missing_runs": []
+  },
+  "promoted_at": "2026-11-30T15:27:22.892300+00:00",
+  "owner_verdict": null,
+  "owner_date": null,
+  "owner_note": null
+}

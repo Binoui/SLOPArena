@@ -41,6 +41,8 @@
     "wallJump": "anim.bonk.walljump",
     "crouch": "anim.bonk.crouch",
     "slide": "anim.bonk.slide",
+    "victory": "anim.bonk.victory",
+    "defeat": "anim.bonk.defeat",
     "landStartOffsetSeconds": 0.49,
     "modelResourcePath": "",
     "visualScale": 3.3,

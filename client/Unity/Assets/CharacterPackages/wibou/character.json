@@ -41,6 +41,8 @@
     "wallJump": "anim.wibou.walljump",
     "crouch": "anim.wibou.crouch",
     "slide": "anim.wibou.slide",
+    "victory": "anim.wibou.victory",
+    "defeat": "anim.wibou.defeat",
     "landStartOffsetSeconds": 0.49,
     "modelResourcePath": "Characters/Wibou",
     "visualScale": 0.85,

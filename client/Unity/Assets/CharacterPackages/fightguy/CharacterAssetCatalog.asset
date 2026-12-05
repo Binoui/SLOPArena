@@ -110,6 +110,14 @@ MonoBehaviour:
     _clip: {fileID: 3094330708855449807, guid: 579ec584c5beef4bf8c560f408b7f1a4, type: 3}
     _extrapolation: 0
     _poseTrackId: anim.ki-shot-loop
+  - _semanticId: anim.fightguy.victory
+    _clip: {fileID: 7400000, guid: e596f91d20d405c59836b44ae671d26c, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.fightguy.victory
+  - _semanticId: anim.fightguy.defeat
+    _clip: {fileID: 7400000, guid: 0182434101cebffa3ba9a4284b8bd1c8, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.fightguy.defeat
   _presentations:
   - _semanticId: presentation.fightguy.normal.strike
     _prefab: {fileID: 2820401576934385866, guid: 597b7b4802e0c326d92ffa678e38169e, type: 3}

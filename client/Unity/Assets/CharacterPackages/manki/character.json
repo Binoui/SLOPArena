@@ -43,6 +43,8 @@
     "mayhemLaugh": "anim.manki.gf-loop",
     "crouch": "anim.manki.crouch",
     "slide": "anim.manki.slide",
+    "victory": "anim.manki.victory",
+    "defeat": "anim.manki.defeat",
     "landStartOffsetSeconds": 0.49,
     "modelResourcePath": "Characters/Manki",
     "visualScale": 1,

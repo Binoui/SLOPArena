@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "move": "bonk_kimodo_defeat",
+  "target": "Assets/CharacterPackages/bonk/Animations/bonk_defeat.anim",
+  "source_asset": "Assets/Art/Experiments/Kimodo/bonk/bonk_kimodo_defeat.anim",
+  "source_run": null,
+  "revise_parent": null,
+  "keys_run": null,
+  "transforms": {
+    "ticks": null,
+    "retime": null,
+    "alignOrigin": false,
+    "loopTime": false,
+    "grounding": null
+  },
+  "final_check": {
+    "status": "UNKNOWN",
+    "scope": "source run",
+    "flow_metrics": {},
+    "report": {}
+  },
+  "clip_sha256": "42e735ecd65b0395e0d971e3ceb4f1a7ae8e43122bea6249ce6f4d46c58b0729",
+  "runs": [],
+  "cost": {
+    "known_usd": null,
+    "total_usd": null,
+    "completeness": "UNKNOWN",
+    "missing_runs": []
+  },
+  "promoted_at": "2026-11-30T15:27:21.241231+00:00",
+  "owner_verdict": null,
+  "owner_date": null,
+  "owner_note": null
+}
