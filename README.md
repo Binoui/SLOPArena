@@ -46,7 +46,7 @@ It's a platform fighter in the Smash family, in full 3D. Every hit adds damage, 
 - Built in **Unity 6**. The gameplay itself is a deterministic C# simulation that the game and the server share.
 - **MIT licensed.** Made by one developer and a lot of AI help ([how AI is used](#ai-usage)).
 
-> **Where it's at (November 2026):** early, and playable. The [Steam store page](https://store.steampowered.com/app/5324910/) is up and the game is tested through the Steam Playtest. Fighters are still being tuned, and each test build can change the network protocol, so everyone needs the same build to play online. Expect rough edges, and please tell us about them.
+> **Where it's at (December 2026): playable, and in slow mode.** The [Steam store page](https://store.steampowered.com/app/5324910/) is up and the game is tested through the Steam Playtest, but development has slowed down for now, so new builds and answers may take a while. What the game needs most is people playing it and saying what felt good or bad: press **F8** in the game to send feedback, or [open an issue](https://github.com/Binoui/SLOPArena/issues/new/choose). If you'd rather build than play, the [open issues](https://github.com/Binoui/SLOPArena/issues) say where each unfinished piece was left. Each test build can change the network protocol, so everyone needs the same build to play online.
 
 ### The fighters
 
