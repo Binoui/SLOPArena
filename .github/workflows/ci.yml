@@ -24,9 +24,9 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - name: Build maintained .NET projects and tools
-        run: dotnet build SlopArena.sln --nologo -p:SkipUnityPluginCopy=true
+        run: dotnet build SlopArena.sln --nologo
       - name: Test Shared and Server
-        run: dotnet test SlopArena.sln --no-build --nologo -p:SkipUnityPluginCopy=true
+        run: dotnet test SlopArena.sln --no-build --nologo
   agent-tools:
     runs-on: ubuntu-latest
     timeout-minutes: 3

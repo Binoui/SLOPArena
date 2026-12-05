@@ -31,7 +31,7 @@ inspection's required `--output` argument.
 python3 tools/blender/training/layout.py --unity-shell > /tmp/training-shell.json
 bun scripts/unity-editor-gateway.ts --project-path client/Unity --batch /tmp/training-shell-batch.json
 python3 tools/blender/training/layout.py
-dotnet test tests/Shared.Tests -p:SkipUnityPluginCopy=true --filter 'FullyQualifiedName~Training|FullyQualifiedName~TutorialProgress|FullyQualifiedName~ArenaShipping|FullyQualifiedName~BlastZone'
+dotnet test tests/Shared.Tests --filter 'FullyQualifiedName~Training|FullyQualifiedName~TutorialProgress|FullyQualifiedName~ArenaShipping|FullyQualifiedName~BlastZone'
 ```
 
 The batch contains these commands.

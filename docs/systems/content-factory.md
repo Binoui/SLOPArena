@@ -98,7 +98,7 @@ the drag window needs a URL handler on the desk (personal setup, not in Git):
 [Desktop Entry]
 Type=Application
 Name=SLOPArena post
-Exec=python3 /home/binoui/Documents/projects/SlopArena/tools/factory.py drag %u
+Exec=python3 <checkout>/tools/factory.py drag %u
 MimeType=x-scheme-handler/sloparena-post;
 NoDisplay=true
 ```
@@ -195,8 +195,8 @@ Description=SLOPArena: read post numbers into the Slop Factory
 
 [Service]
 Type=oneshot
-WorkingDirectory=/home/binoui/Documents/projects/SlopArena
-Environment=PATH=/home/binoui/.local/bin:/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=<checkout>
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/usr/bin/python3 tools/factory.py views
 
 # ~/.config/systemd/user/sloparena-views.timer

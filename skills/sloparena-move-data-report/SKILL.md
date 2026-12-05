@@ -161,7 +161,7 @@ scaled nothing while .NET tests were green.
 - If a report disagrees with in-game feel, run `--parity` and compare with the launch-contract
   sentinel using the Unity CLI workflow in `docs/contributing/unity-cli.md`.
 
-## Character normal audit — all eight normals
+## Character normal audit — all six normals
 
 Use this workflow when the request is to assess a character's ground and air normals as a
 kit: whether the animated contact matches its hitbox/hurtbox timing, and whether damage,
@@ -173,7 +173,7 @@ interactive main session, explain the proposal and wait for approval before edit
 
 ### Applicability and source of truth
 
-- Audit the full normal tier: `ground.1`–`ground.4` and `air.1`–`air.4`. Treat each
+- Audit the full normal tier: `ground.1`–`ground.3` and `air.1`–`air.3`. Treat each
   `SpawnHitbox` operation as an independently authored contact, not merely each input label
   as one move.
 - Server simulation is authoritative. Read the package's `character.json` and cooked
@@ -272,8 +272,7 @@ roles deliberately do not promise automatic combos.
 1. Update the ability specs and role names/descriptions together; migrate factory comments,
    character documentation, and tests so old role names cannot mislead later tuning.
 2. Add focused `KitScenario` assertions for the approved contact, damage, single-hit
-   grouping, and launch contracts. Follow the
-   [kit regression workflow](../sloparena-kit-regression-testing/SKILL.md); do not
+   grouping, and launch contracts. Do not
    generate whole-state goldens or freeze incidental tuning values.
 3. Rebuild Shared, regenerate both report renderings, and run affected regression tests.
 4. Request a Unity recompilation check. For Unity-facing behavior, file short human checks

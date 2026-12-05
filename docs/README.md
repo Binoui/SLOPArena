@@ -121,7 +121,6 @@ an implementation or authoring guide.
 | Document | Use it for |
 | --- | --- |
 | [Art and asset conventions](contributing/conventions.md) | Visual direction, naming, licensing, and asset hygiene |
-| [Coding assistant setup](contributing/agents.md) | Shared instructions, skill discovery, checkouts, permissions, and manual handoffs |
 | [Editor coordination](contributing/unity-editor-coordination.md) | Caller identities, bounded leases, preservation, and recovery |
 | [Quality checks](contributing/quality.md) | Documentation, adapter, gateway, and applicable build/test commands |
 | [Local references with ComfyUI](contributing/local-comfyui.md) | Free motion clips and VFX sprite sheets on the maintainer's GPU |

@@ -125,7 +125,7 @@ The repository is set up for coding assistants like Claude Code and Codex. They 
 - **Make a fighter:** "Read skills/slopbot/SKILL.md and follow it in guided mode. I want to make a fighter: …"
 - **Design a stage:** "Read skills/sloparena-stage-design/SKILL.md and follow it. I want to design a stage: …"
 
-The project rules tell assistants to explain the intended change, then complete the authorized scope without asking again at each step. Architecture changes need approval first; commits and pushes need your explicit request. See [agent setup](docs/contributing/agents.md) for details on each assistant.
+The project rules tell assistants to explain the intended change, then complete the authorized scope without asking again at each step. Architecture changes need approval first; commits and pushes need your explicit request.
 
 ## Controls
 

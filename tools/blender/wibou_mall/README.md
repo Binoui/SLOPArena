@@ -15,7 +15,7 @@ Export the measured FightGuy shortcut inputs and gameplay capture scenario with:
 
 ```bash
 SLOPARENA_NEO_MALL_CAPTURE_OUTPUT="$PWD/tmp/neo-mall-scenario" \
-  dotnet test tests/Shared.Tests -p:SkipUnityPluginCopy=true \
+  dotnet test tests/Shared.Tests \
   --filter FullyQualifiedName~NeoMallShortcutsFinishWithPlainJumps
 bun scripts/sloparena-replay.ts --scenario tmp/neo-mall-scenario/shortcuts.json \
   --output tmp/neo-mall-gameplay --project-path client/Unity
@@ -68,12 +68,12 @@ A layout change is a gameplay change:
 python3 tools/blender/wibou_mall/layout.py --unity-shell > /tmp/wibou-mall-shell.json
 # calibrate on the offline shell before baking (CourseShellArena mirrors the bake)
 SLOPARENA_COURSE_SHELL=/tmp/wibou-mall-shell.json dotnet test tests/Shared.Tests/ \
-  -p:SkipUnityPluginCopy=true --filter WibouMallRouteTests
+ --filter WibouMallRouteTests
 # one gateway batch: shell-apply (add --create true for a fresh checkout), then bake
 #   ["sloparena.stage.shell-apply", "--stage", "wibou_mall", "--from", "/tmp/wibou-mall-shell.json"]
 #   ["sloparena.stage.bake", "--stage", "wibou_mall"]
 python3 tools/blender/wibou_mall/layout.py          # strict: the bake matches SPEC
-dotnet test tests/Shared.Tests/ -p:SkipUnityPluginCopy=true --filter WibouMallRouteTests
+dotnet test tests/Shared.Tests/ --filter WibouMallRouteTests
 ```
 
 Then rebuild and apply the art, the targets and the course presentation:

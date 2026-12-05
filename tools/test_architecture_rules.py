@@ -20,12 +20,12 @@ class Rule(NamedTuple):
 
 
 RULES = (
-    Rule("scenes reach the lobby only through ChatSession", "client/Unity/Assets/Scripts", r"new\s+LobbyClient\s*\(",
+    Rule("scenes reach the lobby only through ChatSession", "client/Unity/Assets/Scripts", r"new\s+LobbyClient\s*\(|\bLobbyClient\??\s+\w+\s*=\s*new\s*\(",
          frozenset({"client/Unity/Assets/Scripts/Runtime/Network/ChatSession.cs",
                     "client/Unity/Assets/Scripts/Editor/UnityAuditAsyncSelfTest.cs"})),
     Rule("only LobbyClient opens a SignalR hub connection", "client/Unity/Assets/Scripts", r"\bHubConnectionBuilder\b",
          frozenset({"client/Unity/Assets/Scripts/Runtime/Network/LobbyClient.cs"})),
-    Rule("only the orchestrator creates matches", "src/Server", r"new\s+MatchInstance\s*\(",
+    Rule("only the orchestrator creates matches", "src/Server", r"new\s+MatchInstance\s*\(|\bMatchInstance\??\s+\w+\s*=\s*new\s*\(",
          frozenset({"src/Server/MultiMatchOrchestrator.cs"})),
     Rule("simulation code never reads the wall clock or unseeded randomness", "src/Shared",
          r"new\s+(?:System\.)?Random\(\s*\)|DateTime\.(?:Now|UtcNow|Today)|Environment\.TickCount|\bStopwatch\b|Guid\.NewGuid",
@@ -91,8 +91,10 @@ class ArchitectureRuleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             planted = Path(tmp) / "src/Server/Lobby.cs"
             planted.parent.mkdir(parents=True)
-            planted.write_text("var match = new MatchInstance(0, id);\n// new MatchInstance( in a comment\n")
-            self.assertEqual(violations(RULES[2], Path(tmp)), ["src/Server/Lobby.cs:1: only the orchestrator creates matches"])
+            planted.write_text("var match = new MatchInstance(0, id);\n// new MatchInstance( in a comment\n"
+                               "MatchInstance spare = new(1, id);\n")
+            self.assertEqual(violations(RULES[2], Path(tmp)), ["src/Server/Lobby.cs:1: only the orchestrator creates matches",
+                                                               "src/Server/Lobby.cs:3: only the orchestrator creates matches"])
 
     def test_frozen_unity_pitfalls_do_not_spread(self) -> None:
         baseline = json.loads((ROOT / "tools/architecture_baseline.json").read_text(encoding="utf-8"))

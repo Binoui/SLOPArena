@@ -5,7 +5,7 @@ cooked roster and Shared simulation. Approved fighters are `bonk`, `fightguy`,
 `manki`, and `wibou`. Requires .NET 8 and repository content.
 
 ```sh
-dotnet build tools/ComboFinder -c Release -p:SkipUnityPluginCopy=true
+dotnet build tools/ComboFinder -c Release
 dotnet tools/ComboFinder/bin/Release/net8.0/ComboFinder.dll search \
   --attacker wibou --victim fightguy --stage splash_deck --damage 60 --out /tmp/combos
 dotnet tools/ComboFinder/bin/Release/net8.0/ComboFinder.dll sweep \

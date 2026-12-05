@@ -17,8 +17,8 @@ dotnet kitcheck/KitCheck.dll my-fighter
 This is the standalone form. It does not need a repository or Unity. The following are repository forms, run from the repository root.
 
 ```sh
-dotnet run --project tools/KitCheck -p:SkipUnityPluginCopy=true -- docs/characters/examples/workshop-kit
-dotnet publish tools/KitCheck -p:SkipUnityPluginCopy=true -c Release -o /tmp/kitcheck
+dotnet run --project tools/KitCheck -- docs/characters/examples/workshop-kit
+dotnet publish tools/KitCheck -c Release -o /tmp/kitcheck
 ```
 
 Success prints `COMPILE OK (0 diagnostics)`. A warning can accompany a successful compile.
@@ -43,7 +43,7 @@ You can create the compiler's empty-move template with either command form.
 
 ```sh
 dotnet kitcheck/KitCheck.dll template my-fighter local.my-fighter 'My fighter'
-dotnet run --project tools/KitCheck -p:SkipUnityPluginCopy=true -- template /tmp/my-fighter local.my-fighter 'My fighter'
+dotnet run --project tools/KitCheck -- template /tmp/my-fighter local.my-fighter 'My fighter'
 ```
 
 The template refuses to overwrite either source file and rejects invalid package IDs before writing.
@@ -162,7 +162,7 @@ Print ordinary single-contact estimates with either command form. The columns us
 
 ```sh
 dotnet kitcheck/KitCheck.dll moves my-fighter
-dotnet run --project tools/KitCheck -p:SkipUnityPluginCopy=true -- moves docs/characters/examples/workshop-kit
+dotnet run --project tools/KitCheck -- moves docs/characters/examples/workshop-kit
 ```
 
 `moves` visits the cooked kit, including expanded aliases and alternate forms. It calls the simulation's launch and fixed-hitstun functions.

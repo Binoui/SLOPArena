@@ -48,9 +48,9 @@ No Unity types, Editor, publishing cook, or new package is involved.
 ```sh
 contract_baseline_root="$(mktemp -d)"
 git archive b9276e5806a3e1c8896b558b7d2079ebb2e81f48 src/Shared | tar -x -C "$contract_baseline_root"
-dotnet run --project tools/CharacterContractBaseline -p:SkipUnityPluginCopy=true -p:SharedCompilerRoot="$contract_baseline_root/src/Shared" -c Release -- mutations tests/Shared.Tests/Fixtures/WorkshopContract /tmp/original-mutations.json
-dotnet run --project tools/CharacterContractBaseline -p:SkipUnityPluginCopy=true -p:SharedCompilerRoot="$contract_baseline_root/src/Shared" -c Release -- fields tests/Shared.Tests/Fixtures/WorkshopContract /tmp/original-fields.json
-dotnet run --project tools/CharacterContractBaseline -p:SkipUnityPluginCopy=true -c Release -- mutations tests/Shared.Tests/Fixtures/WorkshopContract /tmp/current-mutations.json
+dotnet run --project tools/CharacterContractBaseline -p:SharedCompilerRoot="$contract_baseline_root/src/Shared" -c Release -- mutations tests/Shared.Tests/Fixtures/WorkshopContract /tmp/original-mutations.json
+dotnet run --project tools/CharacterContractBaseline -p:SharedCompilerRoot="$contract_baseline_root/src/Shared" -c Release -- fields tests/Shared.Tests/Fixtures/WorkshopContract /tmp/original-fields.json
+dotnet run --project tools/CharacterContractBaseline -c Release -- mutations tests/Shared.Tests/Fixtures/WorkshopContract /tmp/current-mutations.json
 ```
 
 The round-trip comparison preserves existing null/omission behavior. A Bonk mutation with null riseAnimationId produces different initial and reserialized bytes on both main and this branch. The test compares each result to the original compiler; it does not impose a new source self-round-trip guarantee.

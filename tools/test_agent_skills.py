@@ -97,6 +97,24 @@ class AgentSkillTests(unittest.TestCase):
         self.assertEqual(vendor.read_text(), "Operator-owned skill.\n")
         self.assertEqual(adapters.sync(root), [])
 
+    def test_skill_table_follows_frontmatter_and_reports_drift(self) -> None:
+        root = self.make_repo()
+        self.skill(root, "other-flow")
+        readme = root / "skills/README.md"
+        readme.write_text(f"Intro.\n\n{adapters.TABLE_START}\n| stale |\n{adapters.TABLE_END}\n\nOutro.\n",
+                          encoding="utf-8")
+        adapters.sync(root, write=True)
+        table = readme.read_text(encoding="utf-8")
+        self.assertIn("| [example](example/SKILL.md) | Use for example work. |", table)
+        self.assertIn("| [other-flow](other-flow/SKILL.md) | Use for other-flow work. |", table)
+        self.assertNotIn("| stale |", table)
+        self.assertTrue(table.startswith("Intro.") and table.endswith("Outro.\n"))
+        source = root / "skills/example/SKILL.md"
+        source.write_text(source.read_text(encoding="utf-8").replace("Use for example work.", "Changed."),
+                          encoding="utf-8")
+        self.assertEqual(adapters.sync(root), [".agents/skills/example/SKILL.md", ".omp/skills/example/SKILL.md",
+                                               "skills/README.md"])
+
     def test_mismatched_names_fail_before_generation(self) -> None:
         root = self.make_repo()
         source = root / "skills/example/SKILL.md"

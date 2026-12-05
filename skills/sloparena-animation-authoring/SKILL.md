@@ -30,7 +30,7 @@ away.
 
 1. **Shape.** Pitch the move on a board. For a new mechanic, write an options page with
    shape questions and recommended answers, then build the mechanic with tests before any
-   animation ([combat engine skill](../sloparena-combat-engine/SKILL.md)).
+   animation.
 2. **Timing.** The owner sets each phase's ticks and speeds and what may change. Record it
    in each brief's `timing`.
 3. **Props.** A new prop is a model the owner supplies (Tripo for the hobby horse). Build it

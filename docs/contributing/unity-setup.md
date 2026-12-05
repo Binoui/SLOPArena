@@ -37,7 +37,7 @@ and the actual providers. Filename similarity alone is insufficient.
 1. Install the Editor and entitled embedded/local inputs before opening the
    complete client. Keep original `.meta` GUIDs and import settings. Importing a
    similarly named pack does not recreate edited clips or adapted prefabs.
-2. With this project closed, run `dotnet build src/Shared/ --nologo` from the
+2. With this project closed, run `dotnet build src/Shared/ --nologo -p:CopyUnityPlugin=true` from the
    repository root. An open canonical Editor requires your own bounded lease
    under [Editor coordination](unity-editor-coordination.md).
 3. Run the read-only preflight:
@@ -94,7 +94,7 @@ root (adjust the archive/script paths to where you copied them):
 ```bash
 python3 /path/to/unity_asset_bundle.py import /path/to/SlopArena-local-assets.zip --dry-run
 python3 /path/to/unity_asset_bundle.py import /path/to/SlopArena-local-assets.zip
-dotnet build src/Shared/ --nologo
+dotnet build src/Shared/ --nologo -p:CopyUnityPlugin=true
 python3 tools/check_unity_setup.py
 ```
 

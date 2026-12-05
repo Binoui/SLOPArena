@@ -16,7 +16,7 @@ worktree, cache, output = (p.resolve() for p in (args.worktree, args.import_proj
 output.mkdir(parents=True, exist_ok=True)
 project = worktree / 'client/Unity'
 subprocess.run(['dotnet', 'build', str(worktree / 'src/Shared/SlopArena.Shared.csproj'),
-                '-p:SkipUnityPluginCopy=true', '-v:q'], check=True)
+                '-v:q'], check=True)
 shared = worktree / 'artifacts/Shared/bin/Debug/netstandard2.1/SlopArena.Shared.dll'
 for name in ['Assembly-CSharp', 'Assembly-CSharp-Editor'] if args.editor else ['Assembly-CSharp']:
     candidates = list((cache / 'Library/Bee/artifacts').glob('*/' + name + '.rsp'))

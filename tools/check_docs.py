@@ -26,7 +26,6 @@ LIVING_DOCS = {
     Path("CONTRIBUTING.md"),
     Path("CONTEXT.md"),
     Path("AGENTS.md"),
-    Path(".omp/AGENTS.md"),
     Path("docs/README.md"),
     Path("docs/architecture-overview.md"),
     Path("docs/testing.md"),
@@ -41,7 +40,6 @@ LIVING_DOCS = {
     Path("docs/contributing/conventions.md"),
     Path("docs/contributing/quality.md"),
     Path("docs/contributing/unity-cli.md"),
-    Path("docs/contributing/agents.md"),
     Path("docs/contributing/unity-editor-coordination.md"),
     Path("skills/README.md"),
 }
@@ -62,7 +60,6 @@ CANONICAL_PATHS = {
     "docs/testing.md",
     "docs/contributing/conventions.md",
     "docs/contributing/unity-cli.md",
-    "docs/contributing/agents.md",
     "docs/contributing/unity-editor-coordination.md",
     "AGENTS.md",
 }
@@ -204,7 +201,7 @@ def is_current_guide(path: Path) -> bool:
         path in LIVING_DOCS
         or path == Path("CLAUDE.md")
         or path.parts[:1] == ("skills",)
-        or path.parts[:2] in {(".omp", "skills"), ("docs", "contributing")}
+        or path.parts[:2] in {(".omp", "skills"), ("docs", "contributing"), ("docs", "systems")}
     )
 
 

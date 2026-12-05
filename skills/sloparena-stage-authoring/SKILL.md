@@ -21,7 +21,7 @@ Every step has a typed command; a stage needs data and Python, not Unity C# of i
 
 1. **Start from current main.** `git pull` first, especially on a second machine; Last
    Stop was built on a checkout 67 commits behind and missed the shared kit, shaders and
-   commands. Work on a branch and push it when the pass ends.
+   commands. Work on a branch; commit or push only when the owner asks.
 2. **Design in one round.** Run [`sloparena-stage-design`](../sloparena-stage-design/SKILL.md):
    two or three questions with options, a recommended default and one bolder choice.
    The picks lock the brief (`status: locked`, `approval_scope`).

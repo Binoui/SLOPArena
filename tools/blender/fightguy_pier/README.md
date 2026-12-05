@@ -44,12 +44,12 @@ A layout change is a gameplay change:
 python3 tools/blender/fightguy_pier/layout.py --unity-shell > /tmp/fightguy-pier-shell.json
 # calibrate on the offline shell before baking (CourseShellArena mirrors the bake)
 SLOPARENA_COURSE_SHELL=/tmp/fightguy-pier-shell.json dotnet test tests/Shared.Tests/ \
-  -p:SkipUnityPluginCopy=true --filter FightGuyPierRouteTests
+ --filter FightGuyPierRouteTests
 # one gateway batch: shell-apply (add --create for a fresh checkout), then bake
 #   ["sloparena.stage.shell-apply", "--stage", "fightguy_pier", "--from", "/tmp/fightguy-pier-shell.json"]
 #   ["sloparena.stage.bake", "--stage", "fightguy_pier"]
 python3 tools/blender/fightguy_pier/layout.py          # strict: the bake matches SPEC
-dotnet test tests/Shared.Tests/ -p:SkipUnityPluginCopy=true --filter FightGuyPierRouteTests
+dotnet test tests/Shared.Tests/ --filter FightGuyPierRouteTests
 ```
 
 Then rebuild and apply the art, the bonus props and the course presentation:

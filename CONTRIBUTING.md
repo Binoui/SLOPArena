@@ -61,7 +61,7 @@ Shared plugin and local assets; its result does not replace Unity compilation.
 For initial setup with this Unity project closed, generate its Shared DLL:
 
 ```bash
-dotnet build src/Shared/ --nologo
+dotnet build src/Shared/ --nologo -p:CopyUnityPlugin=true
 ```
 
 This intentional build copies only the Shared DLL and its PDB into
@@ -78,9 +78,7 @@ the affected workflow.
 Project instructions live in root [AGENTS.md](AGENTS.md); maintained workflows live
 in [skills/](skills/README.md). Codex and OMP have generated discovery adapters;
 Claude Code and other file-capable assistants can read the same public sources.
-See [agent setup](docs/contributing/agents.md) for discovery, selected checkouts,
-manual handoffs and explicit invocation policy. No private workspace or BMAD
-installation is required.
+No private workspace or BMAD installation is required.
 
 The public [root solution](SlopArena.sln) includes Shared, Server, their tests
 and C# tools. `.omp/lsp.json` invokes `omnisharp` on PATH with this solution when
@@ -91,9 +89,8 @@ lease protocol as other live Editor work. Compilation/presentation checks use
 [Unity CLI](docs/contributing/unity-cli.md).
 
 Routine numerical tuning does not automatically require new goldens. Prefer
-focused behavioral assertions for mechanics; use the
-[kit regression workflow](skills/sloparena-kit-regression-testing/SKILL.md) for
-explicit scenario coverage and deliberate golden maintenance.
+focused behavioral assertions for mechanics; use `KitScenario`
+(`tests/Shared.Tests/KitScenario.cs`) for explicit scenario coverage and deliberate golden maintenance.
 
 ## Core rules
 

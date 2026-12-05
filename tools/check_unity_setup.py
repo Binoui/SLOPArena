@@ -30,7 +30,7 @@ def check(root: Path) -> dict:
 
     shared = project / "Assets/Plugins/SlopArena.Shared/SlopArena.Shared.dll"
     if not shared.is_file():
-        problems.append("Shared plugin missing; build src/Shared with this Unity project closed or under your own gateway lease.")
+        problems.append("Shared plugin missing; run `dotnet build src/Shared -p:CopyUnityPlugin=true` with this Unity project closed or under your own gateway lease.")
     for dll in sorted(shared.parent.glob("*.dll")):
         if dll.name != shared.name:
             problems.append(f"Shared plugin folder contains an unexpected dependency copy: {dll.name}; follow the Unity setup migration guide.")
