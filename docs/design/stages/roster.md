@@ -14,7 +14,7 @@ The stage picker currently offers seven PVP maps:
 
 [Training](training.md) remains the sole `trainingOnly` entry. Its round-2 Crash-Test Lab adds the Drill Yard, trench, low shelf and 4/8/13.5 m Recovery Range to the Crash Pad. It follows the [brief](training.design.md) of 2026-10-29 and was accepted on 2026-10-29 after the maintainer played it; the production brief records the far-island deviation. License Test (Fighter's License) is the Tutorial's map and is never offered here.
 
-Rec Center Roof, Picnic Panic, Industrial Rooftop and SciFi City Demo are hidden from the picker pending a rebuild or removal. Their baked arenas, presentation assets and authoring records are preserved. Slop Court was removed on 2026-10-16; Slop Pit is now the GameHost default arena.
+Rec Center Roof, Picnic Panic, Industrial Rooftop and SciFi City Demo were removed on 2026-11-12, including their baked arenas, stage assets and obsolete authoring tools. Slop Court was removed on 2026-10-16; Slop Pit is now the GameHost default arena.
 
 [`client/Unity/Assets/Resources/Stages/roster.json`](../../../client/Unity/Assets/Resources/Stages/roster.json) is the one list: Stage Select reads its `picker` (and `trainingOnly`) stages, and each release writes Master's online admission (`Room__AdmittedArenas__*`) from the same `picker` list, as the [release procedure](../../../skills/sloparena-build-export/SKILL.md) describes. A listed map must ship whole: `ArenaShippingTests.PickerRoster_StagesShipWithArenaPrefabAndThumbnail` requires its baked PvP arena, Resources prefab and thumbnail in the repository. New maps enter the picker when the maintainer accepts them and they are added to that file.
 

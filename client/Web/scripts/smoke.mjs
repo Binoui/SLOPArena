@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const repo = new URL('../../../', import.meta.url).pathname;
-const [mode = 'brawl', arenaName = 'rec_center_roof', pkgs = 'fightguy,manki'] = process.argv.slice(2);
+const [mode = 'brawl', arenaName = 'after_hours', pkgs = 'fightguy,manki'] = process.argv.slice(2);
 const { dotnet } = await import(join(repo, 'client/Web/publish/wwwroot/_framework/dotnet.js'));
 const t0 = performance.now();
 const { getAssemblyExports, getConfig } = await dotnet.create();

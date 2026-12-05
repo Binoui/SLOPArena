@@ -153,8 +153,6 @@ public sealed class CpuMovementTests
 
     [Theory]
     [InlineData("hamster_habitat", CpuDifficulty.Normal, 249, 28.5f, -5.3999996f, -27.3f, 7.15f)]
-    [InlineData("industrial_rooftop", CpuDifficulty.Normal, 99, 0f, 20f, 12f, -5f)]
-    [InlineData("industrial_rooftop", CpuDifficulty.Normal, 123, 4f, 16f, 12f, -5f)]
     [InlineData("log_off", CpuDifficulty.Normal, 171, 16.5f, -2.88f, 7f, -5f)]
     [InlineData("log_off", CpuDifficulty.Hard, 1, -17.5f, -2.88f, -7f, 5f)]
     public void CpuFinishesItsClimbInsteadOfCancellingIntoTheVoid(string stage, CpuDifficulty difficulty,

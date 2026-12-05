@@ -39,10 +39,7 @@ const { dotnet } = await import(PATHS.framework);
 const TICK_MS = 1000 / 60;
 
 const STAGES = [
-  ['rec_center_roof', 'Rec Center Roof', 0x6f9a80],
   ['after_hours', 'After Hours', 0x4a5f92],
-  ['picnic_panic', 'Picnic Panic', 0x7fae5c],
-  ['industrial_rooftop', 'Industrial Rooftop', 0x948472],
   ['last_stop', 'Last Stop', 0xa0705a],
   ['slop_pit', 'Slop Pit', 0x7c63a6],
   ['splash_deck', 'Splash Deck', 0x4fa9c4],
