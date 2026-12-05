@@ -585,6 +585,7 @@ videos/*
 !/.agents/skills/slopbot-animation/
 !/.agents/skills/slopbot-character/
 !/.agents/skills/social-clips/
+!/.agents/skills/verify-sloparena/
 /.agents/skills/*/*
 !/.agents/skills/*/SKILL.md
 !/.agents/skills/*/agents/
