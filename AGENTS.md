@@ -10,6 +10,7 @@ SLOPArena is a Unity 6 C# 3D platform fighter. `src/Shared` holds the server-aut
 - Treat numbers the owner picked as binding. Raise a concern once, then use them.
 - Propose architecture changes as options and wait for approval. Within an approved scope, finish without asking again.
 - Before you finish a change to Shared or Server code, run the whole `dotnet test SlopArena.sln`. Gameplay changes can move recorded-fight expectations that focused tests miss.
+- Launch the player (`SLOPArena.exe`, Proton or native) with `-mute` (or `SLOPARENA_MUTE=1` in its environment) so it plays silently on the owner's speakers; it does not change saved volumes. Leave it off only when the capture needs the game's sound (social clips, trailers).
 - Operate the live Unity Editor only through `scripts/unity-editor-gateway.ts`, under your own caller identity and runtime lease, on the canonical project.
 - For Unity-facing implementation, file each human check with `python3 tools/factory.py check add` and give the QA brief it prints, unchanged, to one fresh background subagent.
 - Scripts that fighter assets reference are cook inputs. Any byte change, even a comment, fails the release cook check until the package is recooked.
