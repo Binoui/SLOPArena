@@ -129,28 +129,23 @@ namespace SlopArena.Shared
         //   Host hazards fail through invincibility. Friendly fire On is refused. World Snapshot v28, World Frame
         //   format 10 (26-byte channel events), MatchResultPacket Mayhem rows carry pass masks, and the Replay View
         //   gains the mayhem-show family.
+        // 39: the 0.2.0-playtest.51 release: Shared owns the body pose clock (ADR-0068 option A): run cadence (speed
+        //   over RunSpeed, 0.35 floor, 0.1 m/s threshold), hit reactions stretched over their hitstun and restarted by
+        //   reaction identity, strong-launch tumble and landing recovery are deterministic per-fighter state that poses
+        //   hurtboxes; Unity samples the same clock and hitstop holds the pose. Mayhem (ADR-0063): plan-computed
+        //   airings, one regular deal, per-act bosses, seeded twists with one cycle per channel, PRIME TIME! pair
+        //   remixes (BREAK OUT!+DODGE!, SPOT!+JUMP!) replacing the classic twist, SafeStep CPUs and CPU jump press
+        //   tokens; SUMO!, SMILE!, GLITCH! and BONK! change seeded deals; the finale, draw/shove observations and
+        //   carry/progress cues; targets take one hit per attacker per tick and outrank rivals in aim correction;
+        //   shields stop blockable shoves; friendly fire Off drops rivals from targeting; HOT POTATO! stores a timed
+        //   return lock. Cooked packages gain optional victory and defeat presentation roles, which older loaders
+        //   refuse. World Snapshot v32 (the clock replaces the hurtbox frame counter), World Frame v11; the Replay
+        //   View gains twist, pair, analytic cue and barrage fields, rectangle zone depths and target windows.
         //
         // Bump once per deploy, never per change: release prepare refuses a release whose src/Shared
         // changed since the previous release tag while this value (and the Master's Protocol) did not.
         // Note simulation changes below; the release bump folds them into one numbered line.
         // Unreleased:
-        // Shared owns the body pose clock (option A, 2026-11-14): run cadence (speed over RunSpeed, 0.35 floor, 0.1 m/s
-        // threshold), hit reactions stretched over their hitstun and restarted by reaction identity, strong-launch tumble
-        // and landing recovery are deterministic per-fighter state that poses hurtboxes; Unity samples the same clock.
-        // Hitstop holds the pose. World Snapshot v32 replaces the hurtbox frame counter with the clock.
-        // Mayhem finale, draw/shove observations, carry/progress cues and barrage replay fields. Snapshot 31.
-        // Shared Mayhem targets take one hit per attacker per tick and outrank rivals in aim correction; shields stop
-        // blockable shoves; friendly fire Off drops rivals from targeting. HOT POTATO! stores a timed return lock.
-        // Mayhem adds SUMO!, SMILE!, GLITCH! and BONK!, changing seeded deals. Snapshot 30
-        // stores their channel state and board target windows. Replay zones gain rectangle depths;
-        // targets gain active windows and shared ownership. New failure, zone and target semantic ids.
-        // - ADR-0063 plan-computed airings, one regular deal, per-act bosses and seeded twists;
-        //   resolved gates and restore context, analytic zones, watch kinds and CPU jump press tokens.
-        //   World Snapshot v29, World Frame v11; Replay View carries twist copy and analytic cue fields.
-        // - ADR-0063 PRIME TIME! remixes: explicit pair rows (BREAK OUT!+DODGE!, SPOT!+JUMP!), a shuffled pair deck for
-        //   acts one and two, child twists and seeds per lane, lane-and-owner contact routing and SafeStep CPUs.
-        //   The classic PRIME TIME! twist is gone. Replay View adds the pair and both child twist copy keys.
-        //   Each channel keeps one twist cycle across solo and remix airings, and Bomb rain rows pack into a late start.
-        public const byte Version = 38;
+        public const byte Version = 39;
     }
 }
