@@ -493,6 +493,8 @@ Location: `character.json.presentation`.
 | `flying` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the flying presentation role; empty text omits that role. | `schema.missing`, `value.out-of-range` |
 | `mayhemLaugh` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the mayhemLaugh presentation role; empty text omits that role. | `schema.missing`, `value.out-of-range` |
 | `wallJump` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the wallJump presentation role; empty text omits that role. | `schema.missing`, `value.out-of-range` |
+| `victory` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the victory presentation role (presentation only, played once a match or Slop Rally run has ended); empty text omits that role. | `schema.missing`, `value.out-of-range` |
+| `defeat` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the defeat presentation role (presentation only, played once a match or Slop Rally run has ended); empty text omits that role. | `schema.missing`, `value.out-of-range` |
 
 <a id="schema-formPresentation"></a>
 
@@ -516,6 +518,8 @@ Location: `character.json.alternateForm.presentation`.
 | `grabbed` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the grabbed role; empty text falls back to form zero on the same rig. | `schema.missing`, `value.out-of-range` |
 | `throwForward` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the throwForward role; empty text falls back to form zero on the same rig. | `schema.missing`, `value.out-of-range` |
 | `airDodge` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the airDodge role; empty text falls back to form zero on the same rig. | `schema.missing`, `value.out-of-range` |
+| `victory` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the victory alternate-form presentation role; empty text plays form 0's clip (presentation only, played once a match or Slop Rally run has ended). | `schema.missing`, `value.out-of-range` |
+| `defeat` | string or null | `""` | animation identifier | Text; naming and reference rules apply | Semantic animation for the defeat alternate-form presentation role; empty text plays form 0's clip (presentation only, played once a match or Slop Rally run has ended). | `schema.missing`, `value.out-of-range` |
 
 <a id="schema-alternateForm"></a>
 

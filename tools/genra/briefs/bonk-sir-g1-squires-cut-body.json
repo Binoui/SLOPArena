@@ -1,0 +1,403 @@
+{
+  "name": "bonk-sir-g1-squires-cut-body",
+  "purpose": "attack",
+  "notes": "Sir Bonk ground.1 (anim.bonk.g1), 2026-11-11: trial 1 of docs/research/2026-11-11-animation-generation-comparison.md. Same plank path as the current Squire's Cut; the body is rebuilt from the feet and pelvis up, with body targets at the scale hand-made sword attacks reach on this rig (pelvis turn about 170 degrees, shoulders about 180; the current clip turns 58 and 93). Authored at twice the game length (120 ticks for the 60-tick move: hit 10-16, free 38). Starts and ends on the v2 attention idle; the current clip still starts on the old shoulder carry. No vendor clip is a reference here: 'idle' and 'swing' are both in-house. Pack bonk-unity-sirv2rise is the 2026-11-01 snapshot; the prefab gained helper bones on 2026-11-11, so rebuild the pack before any Unity write. Normals stay plain in the recovery. Second keys pass 2026-11-11 (owner: 'go for 2 but this already looks better'): wider step and torso pitch; targets now state the wanted value, because the first pass stopped at each target's floor. The follow-through shoulder target went from 0.36 to 0.33 m after keys pass 2: pitching the torso forward shortens the shoulder line seen from above, and the pass stopped 6 mm short of the old value.",
+  "rigpack": "artifacts/genra-rigpacks/bonk-unity-sirv2rise",
+  "character": "Sir Bonk v2 (a Humanoid body with Mixamo names, index-finger chains only besides the thumbs; a 3x4 cape chain Cape_L/C/R1..4 under Spine2 that a spring drives in the game, so leave it at rest; a 1.42 m plank greatsword fixed to the right hand as joint Weapon0, with bladeHilt at the crossguard and bladeEnd at the tip; a pot-lid pauldron fixed to the left upper arm as joint Weapon1). The right pauldron, a big round pot lid, is part of the body mesh and sits out over the right shoulder joint: keep the right forearm and hand out of it.",
+  "description": "Sir Bonk's normal 1, the Squire's Cut: one fast one-handed cut that comes down from high on his right, across the front of him, to low on his left. The plank's path already works and stays as it is. What changes is the body under it. This take is built from the ground up: the feet and the pelvis throw the cut, and the arm arrives last.\n\nWhy this take exists. The current clip (reference 'swing', 60 ticks, on his body) turns his pelvis 58 degrees and his shoulders 93 degrees over the whole move, steps the left foot and leaves the right foot where it stood. Hand-made sword attacks on this same body turn the pelvis about 170 degrees and the shoulders about 180, change the distance between the feet by more than a body length and never let the pelvis and spine rest. Ours read as an arm swinging on a standing body. Earlier briefs asked for hip turns of 25-35 degrees; this one asks for three times that. Do not shrink the body to make a plank target easier: move the feet instead.\n\nWho he is. Sir Bonk is a goofy, good-hearted wannabe knight who knighted himself (image 1): a blue mop bucket as a helm with a broom crest, pot-lid pauldrons, a barrel-stave chest plate, a tabard with a painted crown, a cape, big boots and a plank greatsword. He takes himself completely seriously. Normals are clean: no gags. The energy comes from his body.\n\nHis idle, where this move starts and ends (image 2; character frame, from his hips): feet square and shoulder-wide, the ankles 0.26 m either side and 0.80 m below the hips, toes at up = -1.03 (the floor is at up = -1.085). He holds the plank upright in front of his right shoulder like a knight at attention: the right hand about 0.35 m to his right, 0.26 m ahead and 0.40 m above the hips; the hilt 0.80 m and the tip 2.18 m above the hips. The left hand hangs by his left hip. His hip joints are 0.20 m apart and his shoulder joints 0.42 m apart.\n\nHow the game plays it. This clip is authored at twice the game's length: 120 ticks here play in the game's 60. The plank itself is the hitbox from tick 20 to tick 32 here (game 10-16): whoever it sweeps through gets hit. So the plank must be crossing in front of him for all of those ticks, and the fast part of the swing must be inside them, not before. From tick 76 (game 38) the player can act again. Ticks 108-120 are his idle pose exactly (`b.exit_pose`). The camera sits behind him: the cut must read as one sweep across the screen from high right to low left.\n\nBuild it in this order, for every key: (1) where each foot is and which one carries the weight, (2) where the pelvis is and which way it faces, (3) the chest against the pelvis, (4) the head, eyes on the target ahead, (5) the left arm as a counterweight, (6) the right arm and the plank. Pose the plank last and let the body put it there.\n\nThe beats:\n- Ticks 0-18, the wind-up: he loads like a batter. The right foot steps back 28-35 cm and turns out, and his weight goes onto it: the hips travel 10-15 cm back and a little to his right and sink 8-12 cm, and the torso leans back over the rear leg, the head 6-12 cm behind the hips. The pelvis turns 50-60 degrees to his right (right hip back). The chest winds a further 40-50 degrees past the pelvis, so the shoulders face about 100 degrees to his right and his back shows to the target. The left heel lifts and the left foot turns on its ball; by tick 14 the left foot is off the floor, the knee coming up. The right hand carries the plank up and back over his right shoulder: at tick 18 the hand is above and behind his head on the right, the blade pointing up and back, the tip behind him. The left arm reaches forward across his chest as a counterweight. His head stays turned to the target. Tick 10 is on the way there, not a pose to stop on. At ticks 16-18 he is fully loaded, still sinking, never frozen.\n- Ticks 18-24, the throw: the left foot stamps down 60-70 cm ahead of its idle place and a little to his left, so the feet are a metre or more apart: a long, low step. The pelvis fires first: by tick 22 it has turned back through square. The chest follows a few ticks later, the right shoulder driving forward. The plank trails: at tick 20 it is out to his right and coming forward, level at about shoulder height; at tick 24 it crosses straight in front of him, pointing forward, at chest height and angling down.\n- Ticks 24-32, the cut: the plank goes on down to his left. By tick 32 it is low across his left front, the tip 10-40 cm above the floor, ahead of and outside his left foot. The hips have travelled 28-38 cm forward of the idle and sunk 18-26 cm over the bent left knee, and the torso pitches into the cut: the head is 38 cm or more ahead of the hips, about 40 degrees of lean, the back leg long behind him. The right foot has turned on its ball, heel up, knee dropping in, and is dragged 10-20 cm forward by the hips.\n- Ticks 32-40, the follow-through: the body keeps turning after the plank has passed. At tick 40 the pelvis faces 50-60 degrees to his left and the shoulders about 80 degrees to his left, the right shoulder well ahead of the left, the torso leaning forward over the front leg, the head up. The plank's weight carries it a little further round his left side, then it slows. The left arm has swung back behind him.\n- Ticks 40-76, home: he pushes off the front foot. The left foot draws back to its idle place, the right foot steps to its idle place, the pelvis and chest unwind, and the plank rises in one move into the attention hold in front of his right shoulder. A normal's recovery is plain: the shortest calm path, no flourish. Plain does not mean still: something in the feet, pelvis or spine is moving on every tick until tick 76.\n- Ticks 76-108: he settles into the idle with a little give. Ticks 108-120 hold the idle pose exactly.\n\nBoth feet may step, lift and turn. A foot that carries weight does not slide: it stays put or turns on its ball. The fighter himself does not move: he starts and ends on the same spot, and the hips may travel within the ranges above. The plank stays clear of his bucket, crest, pauldrons, cape and legs, and its tip never goes into the floor.\n\nFast motion belongs to ticks 18-36. Use the toolkit's flow functions for the motion between keys. Do not animate the cape joints (Cape_L/C/R1..4): leave them at their rest rotation. No props other than the plank and the left pauldron. Keep each hand in line with its forearm (wrists under 45 degrees): aim the plank with the chest, shoulder and elbow.",
+  "references": {
+    "idle": "references/idle.usda",
+    "swing": "references/swing.usda"
+  },
+  "entry": {
+    "reference": "idle",
+    "tick": 0
+  },
+  "exit": {
+    "from_tick": 108
+  },
+  "clock": {
+    "duration_ticks": 120,
+    "game_duration_ticks": 60,
+    "contact_tick": 20,
+    "active": [
+      20,
+      32
+    ],
+    "iasa_tick": 76
+  },
+  "timing": {
+    "fixed": [
+      "120 ticks authored for a 60-tick move: the game plays this clip at twice its speed",
+      "the plank is the hitbox from tick 20 to tick 32 (game 10-16): the cut crosses in front of him in those ticks",
+      "the player can act from tick 76 (game 38): the cut and the return to the attention hold read by then",
+      "tick 0 and ticks 108-120 are his idle pose exactly"
+    ],
+    "adjustable": [
+      "the owner may change the game clock later; keep the wind-up, the cut and the return each one clean motion",
+      "both feet may step and turn; the fighter ends where he started"
+    ]
+  },
+  "fast_windows": [
+    [
+      18,
+      36
+    ]
+  ],
+  "strike": [
+    "bladeEnd"
+  ],
+  "views": [
+    "gameplay",
+    "three-quarter-right",
+    "profile",
+    "top"
+  ],
+  "images": [
+    "../../sir-bonk-idle-v2-20261028/sir-bonk-v2-run-carry.png",
+    "images/idle-entry.png"
+  ],
+  "image_notes": "1: Sir Bonk v2 carrying his plank on the run. 2: his idle, the entry and exit pose, from profile, front and three-quarter right.",
+  "keys": [
+    0,
+    10,
+    18,
+    20,
+    24,
+    28,
+    32,
+    40,
+    56,
+    76,
+    120
+  ],
+  "review_ticks": [
+    0,
+    10,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    32,
+    36,
+    40,
+    56,
+    76,
+    108,
+    120
+  ],
+  "targets": [
+    {
+      "name": "body: pelvis turns at least 100 degrees over the wind-up and the cut",
+      "kind": "yaw_range",
+      "a": "RightUpLeg",
+      "b": "LeftUpLeg",
+      "window": [
+        0,
+        44
+      ],
+      "min": 100
+    },
+    {
+      "name": "body: shoulders turn at least 160 degrees over the wind-up and the cut",
+      "kind": "yaw_range",
+      "a": "RightArm",
+      "b": "LeftArm",
+      "window": [
+        0,
+        44
+      ],
+      "min": 160
+    },
+    {
+      "name": "wind-up: right hip behind the left at tick 18 (m; 0.14 is 45 degrees)",
+      "kind": "ahead",
+      "a": "RightUpLeg",
+      "b": "LeftUpLeg",
+      "tick": 18,
+      "max": -0.14
+    },
+    {
+      "name": "wind-up: right shoulder far behind the left at tick 18 (m; 0.38 is 64 degrees)",
+      "kind": "ahead",
+      "a": "RightArm",
+      "b": "LeftArm",
+      "tick": 18,
+      "max": -0.38
+    },
+    {
+      "name": "wind-up: weight back, hips behind their idle place at tick 18 (m)",
+      "kind": "char",
+      "a": "Hips",
+      "axis": "front",
+      "tick": 18,
+      "max": -0.08
+    },
+    {
+      "name": "wind-up: hips sunk at tick 18 (m)",
+      "kind": "char",
+      "a": "Hips",
+      "axis": "up",
+      "tick": 18,
+      "min": -0.16,
+      "max": -0.06
+    },
+    {
+      "name": "wind-up: right foot stepped back at tick 18 (m)",
+      "kind": "char",
+      "a": "RightFoot",
+      "axis": "front",
+      "tick": 18,
+      "max": -0.25
+    },
+    {
+      "name": "wind-up: left foot off the floor at tick 18 (m; the idle ankle is at -0.80)",
+      "kind": "char",
+      "a": "LeftFoot",
+      "axis": "up",
+      "tick": 18,
+      "min": -0.7
+    },
+    {
+      "name": "wind-up: plank tip behind him at tick 18 (m)",
+      "kind": "ahead",
+      "a": "bladeEnd",
+      "b": "Hips",
+      "tick": 18,
+      "max": -0.6
+    },
+    {
+      "name": "wind-up: right hand above the shoulders at tick 18 (m)",
+      "kind": "char",
+      "a": "RightHand",
+      "axis": "up",
+      "tick": 18,
+      "min": 0.55
+    },
+    {
+      "name": "throw: plank out to his right at tick 20 (m)",
+      "kind": "char",
+      "a": "bladeEnd",
+      "axis": "right",
+      "tick": 20,
+      "min": 0.5
+    },
+    {
+      "name": "throw: left foot stamped well forward at tick 24 (m)",
+      "kind": "char",
+      "a": "LeftFoot",
+      "axis": "front",
+      "tick": 24,
+      "min": 0.6
+    },
+    {
+      "name": "throw: feet far apart at tick 24 (m; 0.52 in the idle, 0.84 in the first keys)",
+      "kind": "distance",
+      "a": "LeftFoot",
+      "b": "RightFoot",
+      "tick": 24,
+      "min": 1.0
+    },
+    {
+      "name": "cut: tip well ahead of the hips at tick 24 (m)",
+      "kind": "ahead",
+      "a": "bladeEnd",
+      "b": "Hips",
+      "tick": 24,
+      "min": 1.3
+    },
+    {
+      "name": "cut: tip near his centre line at tick 24 (m)",
+      "kind": "char",
+      "a": "bladeEnd",
+      "axis": "right",
+      "tick": 24,
+      "min": -0.5,
+      "max": 0.5
+    },
+    {
+      "name": "cut: tip between knee and shoulder height at tick 24 (m)",
+      "kind": "char",
+      "a": "bladeEnd",
+      "axis": "up",
+      "tick": 24,
+      "min": -0.5,
+      "max": 0.6
+    },
+    {
+      "name": "cut: tip on his left at tick 32 (m)",
+      "kind": "char",
+      "a": "bladeEnd",
+      "axis": "right",
+      "tick": 32,
+      "max": -0.8
+    },
+    {
+      "name": "cut: tip low but above the floor at tick 32 (m)",
+      "kind": "char",
+      "a": "bladeEnd",
+      "axis": "up",
+      "tick": 32,
+      "min": -0.99,
+      "max": -0.55
+    },
+    {
+      "name": "cut: tip still ahead of him at tick 32 (m)",
+      "kind": "ahead",
+      "a": "bladeEnd",
+      "b": "Hips",
+      "tick": 32,
+      "min": 0.6
+    },
+    {
+      "name": "cut: hips forward over the front leg at tick 32 (m)",
+      "kind": "char",
+      "a": "Hips",
+      "axis": "front",
+      "tick": 32,
+      "min": 0.22
+    },
+    {
+      "name": "cut: hips sunk into the lunge at tick 32 (m)",
+      "kind": "char",
+      "a": "Hips",
+      "axis": "up",
+      "tick": 32,
+      "min": -0.27,
+      "max": -0.17
+    },
+    {
+      "name": "cut: right heel up at tick 32 (m)",
+      "kind": "char",
+      "a": "RightFoot",
+      "axis": "up",
+      "tick": 32,
+      "min": -0.74
+    },
+    {
+      "name": "follow-through: left hip behind the right at tick 40 (m; 0.14 is 45 degrees)",
+      "kind": "ahead",
+      "a": "RightUpLeg",
+      "b": "LeftUpLeg",
+      "tick": 40,
+      "min": 0.14
+    },
+    {
+      "name": "follow-through: right shoulder far ahead of the left at tick 40 (m; 0.33 is 51 degrees seen from above, with the torso pitched forward)",
+      "kind": "ahead",
+      "a": "RightArm",
+      "b": "LeftArm",
+      "tick": 40,
+      "min": 0.33
+    },
+    {
+      "name": "follow-through: head ahead of the hips at tick 40 (m)",
+      "kind": "ahead",
+      "a": "Head",
+      "b": "Hips",
+      "tick": 40,
+      "min": 0.3
+    },
+    {
+      "name": "follow-through: tip above the floor at tick 40 (m)",
+      "kind": "char",
+      "a": "bladeEnd",
+      "axis": "up",
+      "tick": 40,
+      "min": -0.99
+    },
+    {
+      "name": "feet: right foot travels front to back over the move (m)",
+      "kind": "range",
+      "a": "RightFoot",
+      "axis": "front",
+      "window": [
+        0,
+        76
+      ],
+      "min": 0.4
+    },
+    {
+      "name": "feet: left foot travels front to back over the move (m)",
+      "kind": "range",
+      "a": "LeftFoot",
+      "axis": "front",
+      "window": [
+        0,
+        76
+      ],
+      "min": 0.6
+    },
+    {
+      "name": "weight: hips travel front to back over the move (m)",
+      "kind": "range",
+      "a": "Hips",
+      "axis": "front",
+      "window": [
+        0,
+        76
+      ],
+      "min": 0.42
+    },
+    {
+      "name": "home: plank upright again at tick 76 (m)",
+      "kind": "below",
+      "a": "bladeHilt",
+      "b": "bladeEnd",
+      "tick": 76,
+      "min": 1.0
+    },
+    {
+      "name": "home: left foot back at tick 76 (m)",
+      "kind": "char",
+      "a": "LeftFoot",
+      "axis": "front",
+      "tick": 76,
+      "min": -0.08,
+      "max": 0.12
+    },
+    {
+      "name": "home: right foot back at tick 76 (m)",
+      "kind": "char",
+      "a": "RightFoot",
+      "axis": "front",
+      "tick": 76,
+      "min": -0.08,
+      "max": 0.12
+    },
+    {
+      "name": "wind-up: torso leaning back over the rear leg, head behind the hips at tick 18 (m)",
+      "kind": "ahead",
+      "a": "Head",
+      "b": "Hips",
+      "tick": 18,
+      "max": -0.06
+    },
+    {
+      "name": "cut: torso pitching into the cut, head ahead of the hips at tick 28 (m)",
+      "kind": "ahead",
+      "a": "Head",
+      "b": "Hips",
+      "tick": 28,
+      "min": 0.3
+    },
+    {
+      "name": "cut: torso pitched over the front leg, head ahead of the hips at tick 32 (m; 0.38 is about 38 degrees)",
+      "kind": "ahead",
+      "a": "Head",
+      "b": "Hips",
+      "tick": 32,
+      "min": 0.38
+    },
+    {
+      "name": "cut: feet still far apart at tick 32 (m)",
+      "kind": "distance",
+      "a": "LeftFoot",
+      "b": "RightFoot",
+      "tick": 32,
+      "min": 0.95
+    }
+  ]
+}

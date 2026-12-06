@@ -106,6 +106,14 @@ MonoBehaviour:
     _clip: {fileID: 7400000, guid: ba8ae8dd5561ad7ed8745a14ff48e752, type: 2}
     _extrapolation: 0
     _poseTrackId: pose.wibou.slide
+  - _semanticId: anim.wibou.victory
+    _clip: {fileID: 7400000, guid: b1f6d943f6479ca389babc6a7e5b8580, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.wibou.victory
+  - _semanticId: anim.wibou.defeat
+    _clip: {fileID: 7400000, guid: e235acde65cc4d53f99b8e6631bd077d, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.wibou.defeat
   _presentations:
   - _semanticId: presentation.wibou.blade.glint
     _prefab: {fileID: 6030912729132272203, guid: 6bd45d975d95d6cd8bb7ff55be463c5b, type: 3}

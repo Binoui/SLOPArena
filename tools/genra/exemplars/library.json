@@ -1,0 +1,452 @@
+{
+ "about": "Clips the authoring prompt may show as examples (tools/genra/exemplars.py). Each names a local rig pack and one of its reference labels; digests are computed from the pack when a prompt is built and are not stored here. Order is preference within equal tag matches. Add a clip by building it into a pack (unity_rigpack.py --reference LABEL=SOURCE) and listing it here.",
+ "clips": [
+  {
+   "id": "greatsword-3c1",
+   "pack": "bonk-unity-corpus",
+   "label": "gs3c1",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 3-hit combo, hit 1 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-4c2",
+   "pack": "bonk-unity-corpus",
+   "label": "gs4c2",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 4-hit combo, hit 2 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-7c1",
+   "pack": "bonk-unity-corpus",
+   "label": "gs7c1",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 7-hit combo, hit 1 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-3c3",
+   "pack": "bonk-unity-corpus",
+   "label": "gs3c3",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 3-hit combo, hit 3 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-4c1b",
+   "pack": "bonk-unity-corpus",
+   "label": "gs4c1b",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 4-hit combo, hit 1B (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-7c3",
+   "pack": "bonk-unity-corpus",
+   "label": "gs7c3",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 7-hit combo, hit 3 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-3c2",
+   "pack": "bonk-unity-corpus",
+   "label": "gs3c2",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 3-hit combo, hit 2 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-4c3",
+   "pack": "bonk-unity-corpus",
+   "label": "gs4c3",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 4-hit combo, hit 3 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-4c4",
+   "pack": "bonk-unity-corpus",
+   "label": "gs4c4",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 4-hit combo, hit 4 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-7c2",
+   "pack": "bonk-unity-corpus",
+   "label": "gs7c2",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 7-hit combo, hit 2 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-7c5",
+   "pack": "bonk-unity-corpus",
+   "label": "gs7c5",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 7-hit combo, hit 5 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-7c6",
+   "pack": "bonk-unity-corpus",
+   "label": "gs7c6",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 7-hit combo, hit 6 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-7c7",
+   "pack": "bonk-unity-corpus",
+   "label": "gs7c7",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, 7-hit combo, hit 7 (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-upper",
+   "pack": "bonk-unity-corpus",
+   "label": "gsupper",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, upper attack (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-skilla",
+   "pack": "bonk-unity-corpus",
+   "label": "gsskilla",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, skill A (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-skilld",
+   "pack": "bonk-unity-corpus",
+   "label": "gsskilld",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, skill D (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-skillf",
+   "pack": "bonk-unity-corpus",
+   "label": "gsskillf",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, skill F (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-skillk",
+   "pack": "bonk-unity-corpus",
+   "label": "gsskillk",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, skill K (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "greatsword-skilll",
+   "pack": "bonk-unity-corpus",
+   "label": "gsskilll",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Great sword, skill L (Grruzam)",
+   "package": "bonk"
+  },
+  {
+   "id": "wibou-g1",
+   "pack": "wibou-unity-ground",
+   "label": "g1",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Wibou's ground attack 1 on his own body (Grruzam katana)",
+   "package": "wibou"
+  },
+  {
+   "id": "wibou-g2",
+   "pack": "wibou-unity-ground",
+   "label": "g2",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Wibou's ground attack 2 on his own body (Grruzam katana)",
+   "package": "wibou"
+  },
+  {
+   "id": "wibou-g3",
+   "pack": "wibou-unity-ground",
+   "label": "g3",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Wibou's ground attack 3 on his own body (Grruzam katana)",
+   "package": "wibou"
+  },
+  {
+   "id": "wibou-a1",
+   "pack": "wibou-unity-loco",
+   "label": "a1",
+   "tags": [
+    "attack",
+    "sword",
+    "air"
+   ],
+   "title": "Wibou's air attack 1 on his own body (Grruzam katana)",
+   "package": "wibou"
+  },
+  {
+   "id": "wibou-a2",
+   "pack": "wibou-unity-loco",
+   "label": "a2",
+   "tags": [
+    "attack",
+    "sword",
+    "air"
+   ],
+   "title": "Wibou's air attack 2 on his own body (Grruzam katana)",
+   "package": "wibou"
+  },
+  {
+   "id": "wibou-a3",
+   "pack": "wibou-unity-loco",
+   "label": "a3",
+   "tags": [
+    "attack",
+    "sword",
+    "air"
+   ],
+   "title": "Wibou's air attack 3 on his own body (Grruzam katana)",
+   "package": "wibou"
+  },
+  {
+   "id": "katana-4c1",
+   "pack": "bonk-unity-corpus",
+   "label": "kt4c1",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Katana, 4-hit combo, hit 1 (Grruzam; Wibou's ground attacks come from this set)",
+   "package": "wibou"
+  },
+  {
+   "id": "katana-3c1",
+   "pack": "bonk-unity-corpus",
+   "label": "kt3c1",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Katana, 3-hit combo, hit 1 (Grruzam; Wibou's ground attacks come from this set)",
+   "package": "wibou"
+  },
+  {
+   "id": "katana-4c2",
+   "pack": "bonk-unity-corpus",
+   "label": "kt4c2",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Katana, 4-hit combo, hit 2 (Grruzam; Wibou's ground attacks come from this set)",
+   "package": "wibou"
+  },
+  {
+   "id": "katana-3c2",
+   "pack": "bonk-unity-corpus",
+   "label": "kt3c2",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Katana, 3-hit combo, hit 2 (Grruzam; Wibou's ground attacks come from this set)",
+   "package": "wibou"
+  },
+  {
+   "id": "katana-4c3",
+   "pack": "bonk-unity-corpus",
+   "label": "kt4c3",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Katana, 4-hit combo, hit 3 (Grruzam; Wibou's ground attacks come from this set)",
+   "package": "wibou"
+  },
+  {
+   "id": "katana-4c4",
+   "pack": "bonk-unity-corpus",
+   "label": "kt4c4",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Katana, 4-hit combo, hit 4 (Grruzam; Wibou's ground attacks come from this set)",
+   "package": "wibou"
+  },
+  {
+   "id": "katana-3c3",
+   "pack": "bonk-unity-corpus",
+   "label": "kt3c3",
+   "tags": [
+    "attack",
+    "sword"
+   ],
+   "title": "Katana, 3-hit combo, hit 3 (Grruzam; Wibou's ground attacks come from this set)",
+   "package": "wibou"
+  },
+  {
+   "id": "punch-01",
+   "pack": "bonk-unity-corpus",
+   "label": "kipunch01r",
+   "tags": [
+    "attack",
+    "unarmed"
+   ],
+   "title": "Right punch (Kevin Iglesias)",
+   "package": null
+  },
+  {
+   "id": "kick-01",
+   "pack": "bonk-unity-corpus",
+   "label": "kikick01r",
+   "tags": [
+    "attack",
+    "kick"
+   ],
+   "title": "Right kick (Kevin Iglesias)",
+   "package": null
+  },
+  {
+   "id": "wibou-run",
+   "pack": "wibou-unity-loco",
+   "label": "run",
+   "tags": [
+    "run"
+   ],
+   "title": "Wibou's run (Grruzam katana run)",
+   "package": "wibou"
+  },
+  {
+   "id": "wibou-idle",
+   "pack": "wibou-unity-loco",
+   "label": "idle",
+   "tags": [
+    "idle"
+   ],
+   "title": "Wibou's idle",
+   "package": "wibou"
+  },
+  {
+   "id": "wibou-jump",
+   "pack": "wibou-unity-loco",
+   "label": "jump",
+   "tags": [
+    "jump"
+   ],
+   "title": "Wibou's jump",
+   "package": "wibou"
+  },
+  {
+   "id": "wibou-fall",
+   "pack": "wibou-unity-loco",
+   "label": "fall",
+   "tags": [
+    "fall"
+   ],
+   "title": "Wibou's fall",
+   "package": "wibou"
+  },
+  {
+   "id": "fightguy-run",
+   "pack": "fightguy-unity",
+   "label": "run",
+   "tags": [
+    "run"
+   ],
+   "title": "FightGuy's run",
+   "package": "fightguy"
+  },
+  {
+   "id": "manki-run",
+   "pack": "manki-unity",
+   "label": "run",
+   "tags": [
+    "run"
+   ],
+   "title": "Manki's run",
+   "package": "manki"
+  },
+  {
+   "id": "fightguy-idle",
+   "pack": "fightguy-unity",
+   "label": "idle",
+   "tags": [
+    "idle"
+   ],
+   "title": "FightGuy's idle",
+   "package": "fightguy"
+  }
+ ]
+}

@@ -138,6 +138,51 @@ the stage length and hit ticks in proportion. Judge readability from the
 uppercut stayed in front of his chest, hidden by his own back, and the owner
 found them "too simple and confusing".
 
+Build an attack from the feet and pelvis up, and brief the body at the size you want. Until 2026-11-11 our
+briefs asked for small turns and a fixed foot (Squire's Cut: hips 25-35 degrees, chest 45-60, right toes held; the
+Rising Cut: 20-30 and 40-50, left toes held), and the model delivered them: across the roster a GenRA attack turned
+the pelvis a median 19 degrees, against about 170 in hand-made sword attacks on the same rig. They read as an arm
+swinging on a standing body ([measurement](../research/2026-11-11-animation-generation-comparison.md)). Squire's
+Cut, re-briefed with the same plank path and the body built first, turns the pelvis 116 degrees and the chest 180
+and changes the distance between the feet by 0.94 body lengths; the owner called it "much better" on the real
+prefab. So for a grounded attack:
+
+- **Order every key from the ground:** feet and weight, pelvis, chest against the pelvis, head, off arm, then the
+  striking arm and weapon. The toolkit guide's "Body first for attacks" section tells the animator the same.
+- **Give body targets beside the weapon targets:** `yaw_range` on the hip line and the shoulder line, where the
+  hips travel, how far apart the feet get, how far the head leads or trails the hips.
+- **State the value you want.** The first body-first keys met every target at its floor (asked for at least 100
+  degrees of pelvis turn, it gave 110). A minimum is read as the goal.
+- **Let both feet step, lift and turn.** Hold a foot only while it carries weight.
+- **Keep the body moving through a plain recovery.** Plain is not still.
+
+`run.py` warns (`body-targets`, `fixed-foot`) when a grounded attack brief lacks these, and `genra check` prints
+`body:` numbers and warns under 60 degrees of pelvis turn, 100 of chest turn or half a body length of stance change.
+A small move that is meant to stay still sets `"body": false` in its brief.
+
+Direct each beat as a pose: where the parts sit against each other on that tick. Sizes do not carry a pose.
+On 2026-11-11 a Wibou run met 29 ranges taken from his finished run (lean, bob, knee fold, foot lift) and the owner
+called it "a half way crouch with very high steps. like a silly walk": the foot swung 60 cm ahead of the hip on a
+straight leg and the knee rose above the hip, where the finished run keeps the foot between 80 cm behind the hip and
+6 cm ahead. The same sizes make a sprint or a silly walk. The next brief changed no target and described each beat
+(touchdown on the ball of the foot under the hip, trunk and driving leg on one line at push-off, the knee never near
+hip height, the sword fist behind the back), and the first keys had the legs where the finished run has them.
+
+- **Say where each ankle and knee sits against its own hip joint, and each hand against the chest or hips,** at
+  every key. Angles and ranges come second.
+- **Measure the reference at that level before you write.** Four earlier run briefs described a textbook sprint
+  (knee to hip height, foot landing ahead) that the run the owner likes does not do. `exemplars.digest` now gives a
+  loop's feet and knees against the hip joints and the floor for this.
+- **Name what the move is in one line,** and say what the last take did wrong in the same terms.
+- **Run your own targets against the reference.** The finished run missed three of our clearance targets: its arms
+  ride within millimetres of the body. Those targets had pushed the katana half a metre out to the side.
+- **A walk's mechanics are not a run's.** "Heel to toe" asks for a foot that reaches ahead.
+- **Measure a part against the part that carries it.** Limits on the foot's angle to the floor were met by a foot
+  that ignored its shin (the ankle closed to 7 degrees; the owner: "they don't rotate with leg"). The derived run
+  targets hold the ankle angle now.
+- **Expect a near copy.** Directed this closely from one clip, the take sat a mean 14 cm from it, joint for joint.
+  That proves the direction, and it is no reason to replace a clip we already hold.
+
 Put a forward hit on the fighter's centre line. GenRA keeps landing the striking
 hand beside the shoulder on its own side, where an opponent standing straight
 ahead is never touched (owner, 2026-10-28, on the salamander's uppercut keys:

@@ -635,6 +635,8 @@ public static class UnityCharacterAssetCooker
         Add(p.Shell, "character.presentation.shell");
         Add(p.Flying, "character.presentation.flying");
         Add(p.MayhemLaugh, "character.presentation.mayhemLaugh");
+        Add(p.Victory, "character.presentation.victory");
+        Add(p.Defeat, "character.presentation.defeat");
         Add(p.Tumble, "character.presentation.tumble");
         Add(p.HitSmall, "character.presentation.hitSmall");
         Add(p.HitMedium, "character.presentation.hitMedium");

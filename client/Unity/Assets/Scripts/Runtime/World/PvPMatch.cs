@@ -722,13 +722,19 @@ namespace SlopArena.Client.World
                 return;
 
             _resultsScheduled = true;
-            _hudManager?.ShowOnlineEnding(ClientSession.CurrentMatchResults);
-            StartCoroutine(ReturnToResultsAfterDelay());
+            var results = ClientSession.CurrentMatchResults;
+            _hudManager?.ShowOnlineEnding(results);
+            // A fighting match (not Mayhem or a Slopball or course run) ends on the fighters' victory/defeat poses.
+            bool poses = results.Mayhem == null && results.Versus == null && results.Run == null && results.Course == null
+                && results.Entries.Count > 0;
+            if (poses)
+                PresentEnding(results.Entries.Where(entry => entry.Placement == 1).Select(entry => entry.EntityId).ToArray());
+            StartCoroutine(ReturnToResultsAfterDelay(poses ? EndingHoldSeconds : 2f));
         }
 
-        private System.Collections.IEnumerator ReturnToResultsAfterDelay()
+        private System.Collections.IEnumerator ReturnToResultsAfterDelay(float seconds)
         {
-            yield return new WaitForSecondsRealtime(2f);
+            yield return new WaitForSecondsRealtime(seconds);
             if (ClientSession.CurrentMatchResults == null)
             {
                 Debug.LogError("[PvP] Match ended without an authoritative result snapshot.");

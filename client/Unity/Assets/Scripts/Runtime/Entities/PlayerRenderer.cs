@@ -992,6 +992,52 @@ namespace SlopArena.Client.Entities
         private WeaponAttach _weaponAttach;
         private Transform _weaponHips;
 
+        private AnimancerState _endingPose;
+        private Vector3 _endingFrom, _endingTo;
+        private Quaternion _endingRotation;
+        private float _endingAge;
+        private const float EndingLandSeconds = 0.25f;
+
+        /// <summary>The fighter is holding its victory or defeat pose.</summary>
+        public bool PlaysEndingPose => _endingPose != null;
+
+        /// <summary>
+        /// Presentation only: once a match or Slop Rally run has ended (the simulation no longer advances this fighter),
+        /// play the current form's <c>presentation.victory</c> or <c>presentation.defeat</c> clip and hold its last
+        /// frame over every later state. Returns false, leaving the body as it was, when the package binds no such clip.
+        /// </summary>
+        public bool PlayEndingPose(bool victory)
+        {
+            if (_animancer == null || _charDef == null || _endingPose != null) return false;
+            string id = victory ? _charDef.VictoryAnim : _charDef.DefeatAnim;
+            if (string.IsNullOrEmpty(id) || !TryGetAnimation(id, out var clip, out _)) return false;
+            ClearLandingLagPresentation();
+            _activeExtrapolator = null;
+            _currentExtrapolationMode = ExtrapolationMode.None;
+            if (_flightUpperLayer != null) _flightUpperLayer.Weight = 0f;
+            if (_modelInstance != null)
+            {
+                // Drop any attack-pose pitch: the ending clip stands upright on the fighter's spot.
+                _modelInstance.transform.localRotation = Quaternion.identity;
+                _modelInstance.transform.localPosition = Vector3.zero;
+                _attackPoseModelOffset = Vector3.zero;
+            }
+            // Hold the body where it stands: no more states arrive, so interpolation would keep swinging between the
+            // last two. A fighter caught in the air drops onto the floor below; with no floor under it, it stays put.
+            _endingFrom = _hasInterpolationTarget ? _interpolateTo : transform.position;
+            _endingRotation = _hasInterpolationTarget ? _interpolateToRotation : transform.rotation;
+            _endingTo = _endingFrom;
+            if (!_lastState.IsGrounded && PresentationFloor.TrySample(_lastState.PX, _lastState.PZ, out float floor)
+                && _lastState.PY > floor)
+                _endingTo.y -= _lastState.PY - floor;
+            _endingAge = 0f;
+            _endingPose = _animancer.Play(clip, 0.2f);
+            _endingPose.Time = 0f;
+            _endingPose.Speed = 1f;
+            _currentAnimState = _endingPose;
+            return true;
+        }
+
         /// <summary>
         /// Sample an explicitly selected clip at normalized time with zero speed.
         /// State-driven package previews use PlayScrubbedState to follow runtime
@@ -1275,6 +1321,7 @@ namespace SlopArena.Client.Entities
         /// </summary>
         public void ResetForFreshSimulation()
         {
+            _endingPose = null;
             EndStateEffects();
             ResetAnimationState();
             _hitFeel?.ResetForFreshSimulation();
@@ -1362,6 +1409,13 @@ namespace SlopArena.Client.Entities
 
         private void Update()
         {
+            if (_endingPose != null)
+            {
+                _endingAge += Time.deltaTime;
+                float fall = Mathf.Clamp01(_endingAge / EndingLandSeconds);
+                transform.SetPositionAndRotation(Vector3.Lerp(_endingFrom, _endingTo, fall * fall), _endingRotation);
+                return;
+            }
             if (!RenderInterpolation || !_hasInterpolationTarget) return;
             float alpha = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
             transform.SetPositionAndRotation(
@@ -1501,8 +1555,12 @@ namespace SlopArena.Client.Entities
             }
 
 
-            UpdateAnimationState(state, wallJumped);
-            ApplyAttackPoseModel(state);
+            // A held ending pose (victory/defeat) owns the body until the scene changes; the sim is frozen by then.
+            if (_endingPose == null)
+            {
+                UpdateAnimationState(state, wallJumped);
+                ApplyAttackPoseModel(state);
+            }
 
             UpdateShield(state);
             CaptureWeaponTrailState(state);

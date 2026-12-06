@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "move": "wibou_kimodo_victory",
+  "target": "Assets/CharacterPackages/wibou/Animations/wibou_victory.anim",
+  "source_asset": "Assets/Art/Experiments/Kimodo/wibou/wibou_kimodo_victory.anim",
+  "source_run": null,
+  "revise_parent": null,
+  "keys_run": null,
+  "transforms": {
+    "ticks": null,
+    "retime": null,
+    "alignOrigin": false,
+    "loopTime": false,
+    "grounding": null
+  },
+  "final_check": {
+    "status": "UNKNOWN",
+    "scope": "source run",
+    "flow_metrics": {},
+    "report": {}
+  },
+  "clip_sha256": "688eaf5014d76f880b5dd0e3e1efad650f5d3f3501ffbe7ac515f06c58baf41b",
+  "runs": [],
+  "cost": {
+    "known_usd": null,
+    "total_usd": null,
+    "completeness": "UNKNOWN",
+    "missing_runs": []
+  },
+  "promoted_at": "2026-11-30T15:26:57.414282+00:00",
+  "owner_verdict": null,
+  "owner_date": null,
+  "owner_note": null
+}

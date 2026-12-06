@@ -137,6 +137,17 @@ every animation binding. Simulation hurtboxes still use the existing jump pose;
 `mayhemLaugh`, this optional presentation role does not change the cooked schema,
 runtime API minimum, or simulation protocol.
 
+The optional `presentation.victory` and `presentation.defeat` roles bind the body clips a fighter
+holds once its match has ended: the winners of a Brawl (Solo, couch or online) play `victory`, the
+others `defeat`, and a Slop Rally finisher plays `victory` while the camera eases onto them. No sim
+state plays them; `PlayerRenderer.PlayEndingPose` starts the clip after the outcome is final and holds
+its last frame until the scene changes or a course retry resets the renderer. An alternate form
+(ADR-0051) may bind its own pair in `alternateForm.presentation`; an empty form role plays form 0's
+clip. Bound clips need the normal catalog binding and pose track, stay out of the Arcade gameplay
+fingerprint and, like `mayhemLaugh`, do not change the cooked schema, runtime API minimum or
+simulation protocol. The shipped clips came from Kimodo text-to-motion retargeted per fighter
+(`tools/genra/receipts/<package>__<package>_victory.json` records each promotion).
+
 ## 3. Author the canonical grid
 
 Persist these fourteen slot IDs, in ground-then-air order:

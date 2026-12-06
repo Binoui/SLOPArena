@@ -1,0 +1,24 @@
+{
+  "commands": [
+    ["editor_status"],
+    ["get_console_logs", "--severity", "error", "--limit", "20"],
+    ["editor_play"],
+    ["sloparena.ui.navigate", "--page", "Home"],
+    ["sloparena.capture.game-view", "--source", "screen", "--output", "{{RUN}}/01-home.png"],
+    ["sloparena.ui.navigate", "--mode", "Training"],
+    ["sloparena.ui.click", "--name", "char-manki"],
+    ["sloparena.capture.game-view", "--source", "screen", "--output", "{{RUN}}/02-fighter-select.png"],
+    ["sloparena.ui.click", "--name", "btn-select"],
+    ["sloparena.ui.click", "--name", "stage-training"],
+    ["sloparena.capture.game-view", "--source", "screen", "--output", "{{RUN}}/03-stage-select.png"],
+    ["sloparena.ui.click", "--name", "btn-confirm"],
+    ["sloparena.ui.wait-local-match"],
+    ["sloparena.training.arrange", "--distance", "1", "--behavior", "Idle"],
+    ["sloparena.capture.game-view", "--source", "screen", "--output", "{{RUN}}/04-match-arranged.png"],
+    ["sloparena.training.run", "--steps", "[{\"ticks\":20},{\"ticks\":1,\"slot\":\"1\"},{\"ticks\":45}]"],
+    ["sloparena.capture.game-view", "--source", "screen", "--output", "{{RUN}}/05-after-jab.png"],
+    ["sloparena.ui.status"],
+    ["get_console_logs", "--severity", "error", "--limit", "20"]
+  ],
+  "restore": [["editor_stop"], ["editor_status"]]
+}

@@ -36,6 +36,7 @@ public static class CookedCharacterRuntimeAdapter
             ShellAnim = c.Presentation.Shell,
             FlyingAnim = c.Presentation.Flying,
             MayhemLaughAnim = c.Presentation.MayhemLaugh,
+            VictoryAnim = c.Presentation.Victory, DefeatAnim = c.Presentation.Defeat,
             Shell = c.Shell,
             HitSmallAnim=c.Presentation.HitSmall, HitMediumAnim=c.Presentation.HitMedium, HitHardAnim=c.Presentation.HitHard, TumbleAnim=c.Presentation.Tumble, LandStartOffset=c.Presentation.LandStartOffsetSeconds,
             CookedSlots = c.Slots,
@@ -55,6 +56,7 @@ public static class CookedCharacterRuntimeAdapter
             ShieldAnim = Or(p.Shield, result.ShieldAnim), GrabAnim = Or(p.Grab, result.GrabAnim),
             GrabbedAnim = Or(p.Grabbed, result.GrabbedAnim), ThrowForwardAnim = Or(p.ThrowForward, result.ThrowForwardAnim),
             AirDodgeAnim = Or(p.AirDodge, result.AirDodgeAnim),
+            VictoryAnim = Or(p.Victory, result.VictoryAnim), DefeatAnim = Or(p.Defeat, result.DefeatAnim),
             CookedSlots = form.Slots,
         };
         return CharacterDefinition.WithForms(result, alternate);

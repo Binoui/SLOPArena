@@ -156,11 +156,15 @@ namespace SlopArena.EditorTools
                 Time.timeScale = 30f;
                 while (!ended && timer.Elapsed.TotalSeconds < 22) await Task.Delay(15);
                 Require(ended, "The four-fighter Solo did not finish within the bounded run.");
+                Time.timeScale = 1f;  // the ending (poster, then victory/defeat poses) plays at game speed
                 await Task.Delay(400);
                 var end = await SlopArenaCaptureCommands.Capture(output + "/end-card.png");
                 Require(end.Success, "End-card capture failed.");
+                await Task.Delay(1500);
+                var celebration = await SlopArenaCaptureCommands.Capture(output + "/ending-mid.png");
+                await Task.Delay(900);
+                var held = await SlopArenaCaptureCommands.Capture(output + "/ending-late.png");
                 EditorApplication.isPaused = false;
-                Time.timeScale = 1f;
                 var expected = ClientSession.CurrentMatchResults;
                 if (expected == null || expected.Entries.Count != 4) throw new InvalidOperationException("Results must include four fighters.");
                 foreach (var result in expected.Entries)
@@ -175,7 +179,7 @@ namespace SlopArena.EditorTools
                 await Task.Delay(400);
                 var results = await SlopArenaCaptureCommands.Capture(output + "/results.png");
                 Require(results.Success, "Results capture failed.");
-                return new { Success = true, ScriptedFalls = scriptedFalls, LaunchDiagnostic = launchDiagnostic, expected.Entries, Eliminations = eliminated, Hud = hud, EndCard = end, Results = results };
+                return new { Success = true, ScriptedFalls = scriptedFalls, LaunchDiagnostic = launchDiagnostic, expected.Entries, Eliminations = eliminated, Hud = hud, EndCard = end, EndingMid = celebration, EndingLate = held, Results = results };
             }
             finally
             {

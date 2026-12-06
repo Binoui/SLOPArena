@@ -19,7 +19,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[3]
 DEST = ROOT / 'client/Web/assets/stages'
-STAGES = ['rec_center_roof', 'after_hours', 'picnic_panic', 'industrial_rooftop',
+STAGES = ['after_hours',
           'last_stop', 'slop_pit', 'splash_deck', 'table_manners', 'log_off',
           'hamster_habitat', 'training', 'slopball', 'license_test']
 

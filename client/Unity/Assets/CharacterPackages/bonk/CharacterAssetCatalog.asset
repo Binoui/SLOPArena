@@ -150,6 +150,14 @@ MonoBehaviour:
     _clip: {fileID: 7400000, guid: 3f5472cd4daff4fcba9909e8acb00b5f, type: 2}
     _extrapolation: 0
     _poseTrackId: anim.bonk.ge-rise
+  - _semanticId: anim.bonk.victory
+    _clip: {fileID: 7400000, guid: 4affc84ee90dc68338e9eeda3a6fdeeb, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.bonk.victory
+  - _semanticId: anim.bonk.defeat
+    _clip: {fileID: 7400000, guid: 526cce941b3e8e3e7b531d890d30d4f6, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.bonk.defeat
   _presentations:
   - _semanticId: presentation.bonk.normal.hit
     _prefab: {fileID: 4516294351796022242, guid: 988f85e9bb11c8e4cb618d137854361b, type: 3}

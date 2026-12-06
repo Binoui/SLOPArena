@@ -199,6 +199,13 @@ namespace SlopArena.Client.World
                 _inputController.RequireReleaseBeforeHumanInput();
             else _inputController.Poll();
             if (challenge.Phase == CharacterCoursePhase.Completed && !IsPaused) _cameraMount?.SetMode(CameraMode.FreeCursor);
+            // The finisher celebrates in front of the camera until the results card (or a retry) takes over.
+            if (challenge.Phase == CharacterCoursePhase.Completed && !_finishPresented)
+            {
+                _finishPresented = true;
+                PresentEnding(new[] { PlayerEntityId }, posesForOthers: false);
+            }
+            else if (challenge.Phase != CharacterCoursePhase.Completed) _finishPresented = false;
             _presentation.Update();
             _view.Tick(Time.deltaTime, ViewCamera, challenge.Phase == CharacterCoursePhase.Completed);
             _view.Present(challenge, IsPaused, SavedBest, LastRecordUpdate?.Improved ?? false, ArcadeRecordsStore.Instance.Feedback);
@@ -286,6 +293,8 @@ namespace SlopArena.Client.World
         /// queued effects, targets, checkpoint and clock), cleared presentation and a short READY…SLOP IT OUT.
         /// The stage, fighter model, music and records stay loaded.
         /// </summary>
+        private bool _finishPresented;
+
         public void RestartAttempt()
         {
             if (_scrambleActive) { RestartScramble(); return; }

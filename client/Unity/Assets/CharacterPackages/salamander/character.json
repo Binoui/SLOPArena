@@ -41,6 +41,8 @@
     "wallJump": "anim.salamander.walljump",
     "crouch": "anim.salamander.crouch",
     "slide": "anim.salamander.slide",
+    "victory": "anim.salamander.victory",
+    "defeat": "anim.salamander.defeat",
     "landStartOffsetSeconds": 0.49,
     "modelResourcePath": "",
     "visualScale": 1.8,

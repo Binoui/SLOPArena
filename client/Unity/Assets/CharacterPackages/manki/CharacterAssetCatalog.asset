@@ -114,6 +114,14 @@ MonoBehaviour:
     _clip: {fileID: 7400000, guid: fa1adfe50d3f5310fb02b8ef0886926d, type: 2}
     _extrapolation: 0
     _poseTrackId: anim.manki.gf-kamikaze-windup
+  - _semanticId: anim.manki.victory
+    _clip: {fileID: 7400000, guid: 5b5817ccef4208f9fa37691e557e1bb7, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.manki.victory
+  - _semanticId: anim.manki.defeat
+    _clip: {fileID: 7400000, guid: f13d6696dcdef5e12ac9bb1bcfaec7ce, type: 2}
+    _extrapolation: 0
+    _poseTrackId: anim.manki.defeat
   _presentations:
   - _semanticId: presentation.manki.normal.strike
     _prefab: {fileID: 2948220418426161532, guid: ab3730744ea3c564a85621c3867afd49, type: 3}

@@ -71,6 +71,27 @@ namespace SlopArena.Client.UI
             public bool recordSessionLog;
         }
 
+        /// <summary>`-mute` or SLOPARENA_MUTE=1 silences this run without touching saved volumes (agent launches).</summary>
+        public static bool LaunchMuted
+        {
+            get
+            {
+                if (Environment.GetEnvironmentVariable("SLOPARENA_MUTE") == "1") return true;
+                foreach (var arg in Environment.GetCommandLineArgs())
+                    if (string.Equals(arg, "-mute", StringComparison.OrdinalIgnoreCase)) return true;
+                return false;
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void ApplyLaunchMute()
+        {
+            if (!LaunchMuted) return;
+            // AudioListener.volume is global and covers sources outside the mixer too.
+            AudioListener.volume = 0f;
+            Debug.Log("[Audio] Launched muted (-mute / SLOPARENA_MUTE=1).");
+        }
+
         public static ClientSettingsService Instance
         {
             get

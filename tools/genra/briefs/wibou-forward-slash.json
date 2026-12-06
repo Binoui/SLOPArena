@@ -1,0 +1,311 @@
+{
+  "name": "wibou-forward-slash",
+  "purpose": "attack",
+  "notes": "Trial, 2026-11-12: the owner's whole request was 'make an animation for wibou doing a forward slash', with no reference from him. The system picked the nearest finished clip (his ground attack 1 on his own body, pack wibou-unity-ground), measured it beat by beat (`exemplars poses wibou-g1`) and wrote this brief: body mechanics borrowed from g1, a level blade path of the move's own. Authored at game length, not retimed. See docs/research/2026-11-11-animation-generation-comparison.md.",
+  "rigpack": "artifacts/genra-rigpacks/wibou-unity-ground",
+  "character": "Wibou (45 joints in the wibou-unity-ground pack, built from the current Wibou.prefab on 2026-11-12: a Humanoid body with Mixamo names, index fingers and thumbs; the open coat's skirt on four two-joint chains under Hips (Coat_FL_1/2, Coat_FR_1/2, Coat_BL_1/2, Coat_BR_1/2) that BoneChainSpring drives in the game, so leave them at their bind rotation; a 1.52 m katana fixed to the right hand as joint Weapon0, bladeHilt at the guard and bladeEnd at the tip. The black fedora is part of the body mesh and rides the Head joint)",
+  "description": "Wibou's forward slash: one fast, level cut at chest height. He coils to his right, drops into a deep lunge, and the katana sweeps flat across the front of him from his right to his left with the arm at full reach. The owner's whole request was \"make an animation for wibou doing a forward slash\"; everything below is how to build it.\n\nWibou's run: the clip he plays while moving on the ground. He is one of the fastest runners in the roster.\n\nWho he is. Wibou is an ironic mall-ninja weeaboo: a cringe Neo from The Matrix with a katana, a black fedora, a dark open coat, black trousers and white sneakers (image 1). He takes himself completely seriously, which is the joke, so play every pose sincerely, never winking. In the fight he is a quick, light spacing duelist who wins at the edge of his blade's reach and then chases opponents into the air. He holds the katana in his right hand. His arms are short (upper arm 0.22 m, forearm 0.24 m), the katana is long (1.52 m of blade from a guard that sits 0.22 m from the wrist joint), and his legs are long (thigh 0.47 m, shin 0.41 m).\n\nHow the game plays it. 76 ticks at 60 Hz, played once. It starts and ends on his idle (image 1): a wide fighting stance, the left foot leading by 0.90 m, the katana held out to his right. He does not travel in the clip. The match camera sits behind him, so the cut has to read from behind: a wide, flat arc across the front.\n\nWhere the body comes from. His ground attack 1 (reference `g1` in the pack, image 2: ticks 0, 10, 15, 18, 22, 26, 30 and 53 from the side, the match camera and the front) is a finished, hand-made cut on this same body and this same clock. Its legs, hips and trunk are what makes a sword cut read: load it, study it, and build this move's body the same way, beat by beat. Its arms and blade are not this move's: `g1` raises the katana over his head and cuts down; this move never lifts the katana above his shoulders. The katana stays level and travels flat.\n\nOrder of every key: feet and weight, pelvis, chest, head, off arm, then the sword arm and the katana. The pelvis leads the cut, the chest follows it, the arm and blade arrive last.\n\nThe beats. Distances are in centimetres. An ankle or knee is given against its own hip joint, a hand against the chest joint (Spine2), the katana's guard against the hips. Pelvis turns are from the idle, seen from above: minus is toward his right (clockwise), plus toward his left.\n- Tick 0, idle. Exactly the idle pose.\n- Tick 10, the coil. The pelvis has turned 65 to 70 degrees to his right. The hips have dropped about 18 (80 above the floor) and sit about 9 behind the midpoint between the ankles: the weight is on the back leg, the right knee bent about 70. The left foot has slid forward: its ankle about 58 ahead of its hip joint, leading the right by about 108. The sword hand has drawn back: the guard about 35 behind the hips, 30 to their right and 35 above them, the blade level, pointing back and out to his right. The left hand has come across in front of the chest (about 28 ahead of it and 40 to its right): it is the counterweight.\n- Tick 15, the top of the wind-up. The pelvis has already started back (about 20 degrees to his right now); the chest is still wound 20 degrees further right than the pelvis; the katana has not moved yet, still level, pointing back (the guard about 45 behind the hips, 25 right, 38 above). Hips about 78 above the floor and moving forward, both feet planted, the left ankle about 46 ahead of its hip joint and the right about 55 behind its own.\n- Tick 18, the throw. The pelvis is 45 degrees to his left of the idle and the chest still trails it by about 20. The hips have dropped to about 72 above the floor. The feet are about 125 apart front to back: the left knee bends over the left foot (about 65 degrees), the right leg is almost straight behind him (knee under 20, ankle about 70 behind its hip joint). The trunk leans about 15 forward. The katana lags, level, pointing out to his right and a little back; the guard about 10 behind the hips, 45 to their right, 35 above; elbow bent about 70.\n- Tick 20. Pelvis 65 to his left, the chest catching up. The katana is level, pointing forward and to his right in equal parts; the guard about 45 ahead of the hips, 45 right, 32 above; the elbow opening (about 40).\n- Tick 22, contact. The deepest pose. Hips about 72 above the floor (26 below the idle) and about 16 ahead of the midpoint between the ankles: the weight is over the front leg. Left knee bent about 70, the left ankle about 50 ahead of its hip joint. The right leg straight behind (knee under 30), its ankle about 75 behind its hip joint, heel off the floor. Pelvis 80 degrees to his left, chest 20 past it, trunk leaning 25 to 30 forward, head up, eyes on the target. The katana is level and points straight ahead; the guard about 85 ahead of the hips, on his centre line, about 30 above the hips: the edge passes about 1 m above the floor, an opponent's chest. Sword arm almost straight (elbow 20 to 25). The left hand has swept back to his left side: about 24 behind the chest, 40 to its left, 10 below it.\n- Tick 26, the follow-through. Pelvis 110 to his left, chest 30 past it. The katana has crossed: level, pointing out to his left; the guard about 35 ahead of the hips, 45 to their left, 30 above. The trunk leans about 30 forward and 20 to his left. The right foot is still behind him, its ankle about 70 behind its hip joint.\n- Tick 30, the end of the cut. Pelvis 120 to his left, chest 45 past it. The katana wraps round his left side: pointing back and to his left, level or tipped a little down; the guard about level with the hips front to back, 40 to their left, 25 above. The hips start to rise (about 76).\n- Tick 40, a moving hold on the finish: the body keeps settling (pelvis easing back to about 110, hips to about 78), the katana lowering a little. Nothing stops dead.\n- Tick 54, the recovery. Pelvis back to about 70 to his left and unwinding, the feet coming home (the left leads by about 110), the katana swinging low back to his right side: the guard about 30 ahead of the hips, 40 to their right, 25 below them, pointing forward.\n- Ticks 72 to 76: his idle pose exactly.\n\nWhat it must not be. An arm swinging on a standing body: if the pelvis turns less than 160 degrees over the move or the hips drop less than 20 cm, it is wrong. A downward chop: the katana stays level from tick 18 to tick 28. A copy of `g1`: the body is built like it, the blade path is new.\n\nBoth feet are free: they slide, lift and turn as the weight moves, and hold only while they carry weight. The recovery is plain and short: the shortest calm way home, no flourish. Keep the body moving through it. The coat's skirt is spring-driven in the game: leave its joints alone.",
+  "references": {
+    "idle": "references/idle.usda",
+    "g1": "references/g1.usda"
+  },
+  "entry": {
+    "reference": "idle",
+    "tick": 0
+  },
+  "exit": {
+    "from_tick": 72
+  },
+  "clock": {
+    "duration_ticks": 76,
+    "contact_tick": 22,
+    "active": [
+      19,
+      25
+    ]
+  },
+  "fast_windows": [
+    [
+      14,
+      30
+    ]
+  ],
+  "strike": [
+    "bladeEnd"
+  ],
+  "views": [
+    "gameplay",
+    "three-quarter-right",
+    "profile",
+    "top"
+  ],
+  "images": [
+    "images/idle-entry.png",
+    "images/g1-poses.png"
+  ],
+  "image_notes": "1: his idle, the entry and exit pose, from profile, front and three-quarter right. 2: his ground attack 1 (reference g1) at ticks 0, 10, 15, 18, 22, 26, 30 and 53: rows are the side, the match camera and the front. Its body is the model for this move's body; its blade path is not this move's.",
+  "keys": [
+    0,
+    10,
+    15,
+    18,
+    20,
+    22,
+    26,
+    30,
+    40,
+    54,
+    76
+  ],
+  "review_ticks": [
+    0,
+    6,
+    10,
+    15,
+    18,
+    20,
+    22,
+    24,
+    26,
+    30,
+    40,
+    54,
+    66,
+    76
+  ],
+  "exemplars": [
+    "wibou-g1",
+    "wibou-g2",
+    "wibou-g3"
+  ],
+  "targets": [
+    {
+      "name": "body: pelvis coils at least 55 degrees in the wind-up",
+      "kind": "yaw_range",
+      "a": "RightUpLeg",
+      "b": "LeftUpLeg",
+      "window": [
+        0,
+        12
+      ],
+      "min": 55,
+      "max": 85
+    },
+    {
+      "name": "body: pelvis turns about 190 degrees over the coil and the cut",
+      "kind": "yaw_range",
+      "a": "RightUpLeg",
+      "b": "LeftUpLeg",
+      "window": [
+        0,
+        40
+      ],
+      "min": 165,
+      "max": 215
+    },
+    {
+      "name": "body: shoulders turn about 230 degrees over the coil and the cut",
+      "kind": "yaw_range",
+      "a": "RightArm",
+      "b": "LeftArm",
+      "window": [
+        0,
+        40
+      ],
+      "min": 195,
+      "max": 260
+    },
+    {
+      "name": "coil: hips sunk about 18 cm at tick 10 (m)",
+      "kind": "char",
+      "a": "Hips",
+      "axis": "up",
+      "tick": 10,
+      "min": -0.23,
+      "max": -0.13
+    },
+    {
+      "name": "contact: hips sunk about 26 cm at tick 22 (m)",
+      "kind": "char",
+      "a": "Hips",
+      "axis": "up",
+      "tick": 22,
+      "min": -0.31,
+      "max": -0.21
+    },
+    {
+      "name": "contact: feet about 1.35 m apart at tick 22 (m; 0.96 in the idle)",
+      "kind": "distance",
+      "a": "LeftFoot",
+      "b": "RightFoot",
+      "tick": 22,
+      "min": 1.25,
+      "max": 1.48
+    },
+    {
+      "name": "contact: rear leg straight at tick 22 (degrees)",
+      "kind": "bend",
+      "a": "RightUpLeg",
+      "b": "RightLeg",
+      "c": "RightFoot",
+      "tick": 22,
+      "max": 36
+    },
+    {
+      "name": "contact: front knee bent about 70 at tick 22 (degrees)",
+      "kind": "bend",
+      "a": "LeftUpLeg",
+      "b": "LeftLeg",
+      "c": "LeftFoot",
+      "tick": 22,
+      "min": 58,
+      "max": 84
+    },
+    {
+      "name": "contact: head ahead of the hips at tick 22 (m)",
+      "kind": "ahead",
+      "a": "Head",
+      "b": "Hips",
+      "tick": 22,
+      "min": 0.24,
+      "max": 0.45
+    },
+    {
+      "name": "wind-up: katana points back at tick 15",
+      "kind": "direction",
+      "a": "bladeEnd",
+      "b": "bladeHilt",
+      "axis": "front",
+      "tick": 15,
+      "max": -0.5
+    },
+    {
+      "name": "throw: katana still out to his right at tick 18",
+      "kind": "direction",
+      "a": "bladeEnd",
+      "b": "bladeHilt",
+      "axis": "right",
+      "tick": 18,
+      "min": 0.75
+    },
+    {
+      "name": "contact: katana points straight ahead at tick 22",
+      "kind": "direction",
+      "a": "bladeEnd",
+      "b": "bladeHilt",
+      "axis": "front",
+      "tick": 22,
+      "min": 0.93
+    },
+    {
+      "name": "follow-through: katana out to his left at tick 26",
+      "kind": "direction",
+      "a": "bladeEnd",
+      "b": "bladeHilt",
+      "axis": "right",
+      "tick": 26,
+      "max": -0.75
+    },
+    {
+      "name": "the cut is level: up part of the katana's direction within 0.15 from tick 18 to tick 28",
+      "kind": "direction",
+      "a": "bladeEnd",
+      "b": "bladeHilt",
+      "axis": "up",
+      "each_tick": [
+        18,
+        28
+      ],
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "name": "contact: guard about 85 cm ahead of the hips at tick 22 (m)",
+      "kind": "ahead",
+      "a": "bladeHilt",
+      "b": "Hips",
+      "tick": 22,
+      "min": 0.75,
+      "max": 0.97
+    },
+    {
+      "name": "contact: guard on his centre line at tick 22 (m)",
+      "kind": "char",
+      "a": "bladeHilt",
+      "axis": "right",
+      "tick": 22,
+      "min": -0.14,
+      "max": 0.14
+    },
+    {
+      "name": "contact: guard at chest height, about 1 m above the floor, at tick 22 (m; the idle hips are 0)",
+      "kind": "char",
+      "a": "bladeHilt",
+      "axis": "up",
+      "tick": 22,
+      "min": -0.06,
+      "max": 0.14
+    },
+    {
+      "name": "contact: sword arm almost straight at tick 22 (degrees)",
+      "kind": "bend",
+      "a": "RightArm",
+      "b": "RightForeArm",
+      "c": "RightHand",
+      "tick": 22,
+      "max": 32
+    },
+    {
+      "name": "contact: tip far ahead of the hips at tick 22 (m)",
+      "kind": "ahead",
+      "a": "bladeEnd",
+      "b": "Hips",
+      "tick": 22,
+      "min": 2.05
+    },
+    {
+      "name": "the katana never rises above his shoulders in the wind-up: guard height (m)",
+      "kind": "char",
+      "a": "bladeHilt",
+      "axis": "up",
+      "each_tick": [
+        0,
+        22
+      ],
+      "max": 0.3
+    },
+    {
+      "name": "no left foot through the floor (m)",
+      "kind": "char",
+      "a": "LeftToeBase",
+      "axis": "up",
+      "each_tick": [
+        0,
+        75
+      ],
+      "min": -1.0
+    },
+    {
+      "name": "no right foot through the floor (m)",
+      "kind": "char",
+      "a": "RightToeBase",
+      "axis": "up",
+      "each_tick": [
+        0,
+        75
+      ],
+      "min": -1.0
+    },
+    {
+      "name": "tip above the floor (m)",
+      "kind": "char",
+      "a": "bladeEnd",
+      "axis": "up",
+      "each_tick": [
+        0,
+        75
+      ],
+      "min": -0.93
+    }
+  ]
+}

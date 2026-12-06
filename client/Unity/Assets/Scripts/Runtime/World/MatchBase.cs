@@ -80,6 +80,32 @@ namespace SlopArena.Client.World
         public virtual bool CameraUsesUnscaledTime => false;
         protected IReadOnlyDictionary<ulong, PlayerRenderer> Fighters => _fighters;
 
+        /// <summary>
+        /// Presentation only, once the outcome is final and the simulation has stopped: winners hold their victory
+        /// pose, everyone else their defeat pose, and the camera eases onto the first winner. Fighters whose package
+        /// binds no such clip keep their last pose.
+        /// </summary>
+        protected void PresentEnding(IReadOnlyCollection<ulong> winners, bool posesForOthers = true)
+        {
+            ulong first = winners.Count > 0 ? winners.Min() : ulong.MaxValue;
+            PlayerRenderer shot = null;
+            foreach (var pair in _fighters)
+            {
+                if (pair.Value == null) continue;
+                bool won = winners.Contains(pair.Key);
+                if (won || posesForOthers) pair.Value.PlayEndingPose(won);
+                if (pair.Key == first) shot = pair.Value;
+            }
+            if (shot != null && _cameraMount != null)
+                _cameraMount.FrameEnding(shot.transform.position + Vector3.up * EndingShotHeight, shot.transform.eulerAngles.y);
+        }
+
+        /// <summary>How long the ending (poster, then victory/defeat poses) holds before the Results page.</summary>
+        protected const float EndingHoldSeconds = 3.5f;
+
+        /// <summary>Chest height above a fighter's feet for the ending shot.</summary>
+        private const float EndingShotHeight = 0.95f;
+
         private int _silentOutput;
         /// <summary>True inside <see cref="SilenceOutput"/>; read through <see cref="PresentationOutput"/>.</summary>
         public bool OutputSilent => _silentOutput > 0;

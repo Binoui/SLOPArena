@@ -1040,9 +1040,9 @@ public static class CookedCharacterPackageLoader
                 "attachmentBoneIds", "presentationIds", "capabilityRequirements", "shell", "slots", "alternateForm");
             var movement = ParseMovement(c["movement"]);
             var pr = OOptional(c["presentation"],
-                new[] { "tumble", "crouch", "slide", "shield", "grab", "grabbed", "throwForward", "airDodge", "shell", "flying", "mayhemLaugh", "wallJump" },
+                new[] { "tumble", "crouch", "slide", "shield", "grab", "grabbed", "throwForward", "airDodge", "shell", "flying", "mayhemLaugh", "wallJump", "victory", "defeat" },
                 "idle", "run", "dash", "jump", "fall", "hitSmall", "hitMedium", "hitHard",
-                "tumble", "crouch", "slide", "shield", "grab", "grabbed", "throwForward", "airDodge", "shell", "flying", "mayhemLaugh", "wallJump",
+                "tumble", "crouch", "slide", "shield", "grab", "grabbed", "throwForward", "airDodge", "shell", "flying", "mayhemLaugh", "wallJump", "victory", "defeat",
                 "landStartOffsetSeconds", "modelResourcePath", "visualScale", "hurtboxBoneScale",
                 "modelYOffset", "modelSoleOffset", "autoModelYOffset");
             var presentation = new CookedPresentation(
@@ -1052,7 +1052,7 @@ public static class CookedCharacterPackageLoader
                 F(pr, "modelYOffset"), F(pr, "modelSoleOffset"), Bo(pr, "autoModelYOffset"),
                 SO(pr, "tumble", ""), SO(pr, "crouch", ""), SO(pr, "slide", ""),
                 SO(pr, "shield", ""), SO(pr, "grab", ""), SO(pr, "grabbed", ""),
-                SO(pr, "throwForward", ""), SO(pr, "airDodge", ""), SO(pr, "shell", ""), SO(pr, "flying", ""), SO(pr, "mayhemLaugh", ""), SO(pr, "wallJump", ""));
+                SO(pr, "throwForward", ""), SO(pr, "airDodge", ""), SO(pr, "shell", ""), SO(pr, "flying", ""), SO(pr, "mayhemLaugh", ""), SO(pr, "wallJump", ""), SO(pr, "victory", ""), SO(pr, "defeat", ""));
             var capture = O(c["captureGeometry"], "reach", "width", "height", "offsetY", "attackerAnchor", "victimAnchor");
             var attacker = O(capture["attackerAnchor"], "x", "y", "z");
             var victim = O(capture["victimAnchor"], "x", "y", "z");
@@ -1126,7 +1126,7 @@ public static class CookedCharacterPackageLoader
                 new FormPresentation(SO(pr, "idle", ""), SO(pr, "run", ""), SO(pr, "dash", ""), SO(pr, "jump", ""),
                     SO(pr, "fall", ""), SO(pr, "hitSmall", ""), SO(pr, "hitMedium", ""), SO(pr, "hitHard", ""),
                     SO(pr, "tumble", ""), SO(pr, "shield", ""), SO(pr, "grab", ""), SO(pr, "grabbed", ""),
-                    SO(pr, "throwForward", ""), SO(pr, "airDodge", "")),
+                    SO(pr, "throwForward", ""), SO(pr, "airDodge", ""), SO(pr, "victory", ""), SO(pr, "defeat", "")),
                 A(q["slots"]).EnumerateArray().Select(ParseSlot).ToList());
         }
         private static CookedShellDefinition ParseShell(JsonElement e)

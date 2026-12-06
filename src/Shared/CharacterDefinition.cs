@@ -165,6 +165,10 @@ namespace SlopArena.Shared
         public string ShellAnim { get; init; } = "";
         public string FlyingAnim { get; init; } = "";
         public string MayhemLaughAnim { get; init; } = "";
+        /// <summary>Presentation-only: the winner's body clip once a match or Slop Rally run has ended (no sim state plays it).</summary>
+        public string VictoryAnim { get; init; } = "";
+        /// <summary>Presentation-only: a non-winner's body clip once a match has ended.</summary>
+        public string DefeatAnim { get; init; } = "";
         /// <summary>The shell stance (ADR-0045), or null for fighters without one.</summary>
         public CookedShellDefinition? Shell { get; init; }
         /// <summary>Landing uses JumpAnim clip with this start offset (seconds). Default: 0.49f</summary>

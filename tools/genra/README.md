@@ -11,7 +11,7 @@ turns the result into a Humanoid clip on the character's own prefab.
 | `clip.py` | `Pose` edits in the character frame (including hip shifts), `Clip` keyframes with monotone or eased interpolation and seamless loop cycles, the `genra-clip-1` file |
 | `solve.py` | Two-bone limb IK on anatomical hinges (elbows and knees kept in range), least-squares targets with a wrist limit and seeds, contacts held tick by tick (`track`, `pin`, `hold_grip`, `carry`), fists, two-handed grips (exact or loose, elbows kept down) |
 | `skin.py` | UsdSkel skinning, body regions, clearance queries |
-| `checks.py` | Clock, entry/exit, loop seams, bone lengths and scales, hinge direction, finger poses Unity can play, snaps and IK flips, clearances, a hidden face, hands on the handle, approved key poses, brief targets; form (wrists, gaits), life (secondary motion) and flow (stops, dead holds) |
+| `checks.py` | Clock, entry/exit, loop seams, bone lengths and scales, hinge direction, finger poses Unity can play, snaps and IK flips, clearances, a hidden face, hands on the handle, approved key poses, brief targets; form (wrists, gaits), life (secondary motion), flow (stops, dead holds) and body (how much the pelvis, chest and feet throw a hit) |
 | `curves.py` | Joint-angle curves (knees, thighs, elbows, arms, wrists, feet, pelvis, heights) over a reference's, the statistics behind the gait checks, and flow: stops, dead holds and the speed map |
 | `render.py` | Fast software contact sheets, motion paths and MP4 previews, no GPU needed; how much of the strike each view shows |
 | `usdio.py` | Writes a clip into a copy of the rig USD (lossless quaternions, textures copied) |
@@ -21,6 +21,7 @@ turns the result into a Humanoid clip on the character's own prefab.
 | `unity_rigpack.py`, `unity_clip.py` | Rig packs from the game's own data; the way back to a Unity clip, measured in Unity |
 | `hitarc.py` | Where a weapon normal hits: its capsule swept over the active ticks against the game's idle hurtboxes, as a side-view map (see Weapon arcs) |
 | `flow_corpus.py` | The hand-made liveliness corpus the flow checks are calibrated on (`benchmarks/flow-corpus.json`) |
+| `exemplars.py`, `exemplars/library.json` | Finished clips as sparse keys per body part in the prompt, so the animator sees real sizes and timings |
 | `GUIDE.md` | The toolkit guide included in the model's prompt |
 
 ## Environment
@@ -537,6 +538,76 @@ Inspect the implicated interval's landing, roll, limit, and reach diagnostics.
 Use `./genra continuity result.json --keys a,b --replay-carry` for one bounded solver replay on a copy.
 Replace `a,b` with the interval's ticks. Large key turns indicate risks, not confirmed flips.
 Save after each verified fix. If the runner plateaus, continue from the summary's `nextTask`.
+
+## Examples in the prompt
+
+`exemplars.py` puts finished clips into the authoring prompt as numbers: how far a good move takes each part of the
+body, and when. The animator could always load a reference clip, but it was never shown a good clip's sizes and
+timings, so it worked from the brief's numbers alone. The idea is upstream GenRA's exemplars; the form is ours.
+
+- **A digest** holds body numbers (pelvis and chest turn, change in the distance between the feet, hips travel, share
+  of ticks with the pelvis and spine at rest), the striking part's path and where in the clip it is fastest, and
+  sparse keys per part, each part at its own times: pelvis turn, chest against pelvis, torso lean, hips, each foot,
+  the striking part, knees and elbows. Angles are in degrees, distances in body lengths (hips to head), times in
+  share of the clip, so a digest made on one rig reads on another.
+- **A loop's digest** gives each foot and knee against its own hip joint and the floor, and one sentence on where
+  the legs work. A loop has no first pose to measure from, and where the feet sit against the hips is the gait's
+  pose: a run that met every range of its example still swung its feet out ahead of the body when the digest gave
+  feet as change since tick 0. Sizes do not carry a pose; the brief has to describe each beat.
+- **A pose table** (`python -m genra.exemplars poses ID [--ticks=0,10,22] [--strip=OUT.png]`) gives a clip beat by
+  beat as parts against each other, in centimetres on its own body: each ankle and knee against its own hip joint
+  and the floor, the hips against the feet, the pelvis and chest turns, each hand against the chest, the weapon
+  against the hips. It is what a brief's pose direction is written from. Beats are found from the striking part's
+  speed (start, top of the wind-up, contact, end of the follow-through, end) and are rough: name ticks when they
+  miss. `ID` is a library id or any `PACK:LABEL`. `--strip` renders the same ticks from the side, the match camera
+  and the front, for the brief's `images`. Measure a clip on the fighter's own body when there is one: on another
+  body the stance does not fit the legs (the katana set on Sir Bonk's short legs floats the feet 30 to 50 cm).
+- **The catalogue** (`python -m genra.exemplars catalogue [TAG]`) prints one line per one-shot: which way the
+  striking part travels at its fastest, how far the hips advance and drop, how far the pelvis turns. Use it to
+  choose the nearest finished clip for a new move.
+- **The library** is `exemplars/library.json`: clips named by rig pack and reference label, with tags (`attack` with
+  `sword`, `unarmed` or `kick`; `run`, `idle`, `jump`, `fall`). It lists the game's current hand-made clips: the
+  great-sword and katana sets, a punch and a kick (pack `bonk-unity-corpus`), and Wibou's, FightGuy's and Manki's
+  locomotion. Rig packs are local, so digests are computed when a prompt is built and are never stored in the
+  repository.
+- **Picking:** `run.py` adds up to three examples that match the brief: a weapon strike gets sword attacks, a hand
+  gets unarmed ones, a foot gets kicks, a locomotion brief gets clips of the same kind by name. The brief's own
+  package comes first. A brief's `"exemplars": ["id", ...]` names them, and `"exemplars": false` turns them off.
+  The runner prints the ids it used; the saved `prompt.txt` holds the digests.
+
+```bash
+cd tools && $PY -m genra.exemplars list              # the library, and which packs are on this machine
+cd tools && $PY -m genra.exemplars digest katana-4c1 # one digest as the prompt shows it
+cd tools && $PY -m genra.exemplars pick genra/briefs/NAME.json
+```
+
+To add a clip, build it into a pack (`unity_rigpack.py all <pkg> --label L --reference LABEL=SOURCE`) and list it in
+the library. The library's vendor clips fall under the Asset Store clause recorded in the
+[2026-11-11 comparison](../../docs/research/2026-11-11-animation-generation-comparison.md#licence-note); the owner
+chose to feed the game's current animations (2026-11-11).
+
+## Body
+
+A hit is thrown by the feet and the pelvis. `checks.body_report` measures how much of the body throws a one-shot move:
+pelvis and chest turn (the largest angle between any two ticks, so it saturates at 180), the change in the distance
+between the feet, each foot's travel and the hips' travel over the floor, in body lengths (hips to head). The numbers
+print for every one-shot clip as `body:` lines.
+
+For a grounded attack or special (its brief enters from an idle or a stance, not from a fall or a jump;
+`Brief.check_spec` sets `body`), the check warns
+when the pelvis turns under 60 degrees, the chest under 100, or the feet's distance changes under half a body length.
+The bar is our own approved clip: the body-first Squire's Cut of 2026-11-11 (pelvis 116, chest 180, feet 0.94), against
+59, 120 and 0.39 for the take it replaced. Warnings never fail a take. A move that is meant to stay still sets
+`"body": false` in its brief, as Nyx's real-form briefs do: her body barely moves by design.
+
+The brief lint asks the same of the brief before any model call: `body-targets` when no target turns the hip line or
+the shoulder line or carries the hips over the floor, and `fixed-foot` when a range target holds a foot on its spot
+for 80% or more of the move. See the [workflow](../../docs/characters/genra-animation-workflow.md#1-capture-the-brief-and-clock)
+for why: until that date the briefs themselves asked for hip turns of 20-35 degrees and fixed toes.
+
+`Clip.load` also puts an older clip onto a pack where a helper joint was added above a rigid prop (Sir Bonk's pot
+lid under the new `Pauldron_Left`, 2026-11-11): a joint the clip never moved takes the pack's bind locals. A joint the
+clip animated under a new parent is still refused.
 
 ## Contacts, flips and key poses
 

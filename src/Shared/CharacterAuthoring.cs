@@ -71,7 +71,9 @@ public sealed record FormPresentation(
     string Grab = "",
     string Grabbed = "",
     string ThrowForward = "",
-    string AirDodge = "")
+    string AirDodge = "",
+    string Victory = "",
+    string Defeat = "")
 {
     /// <summary>Every role with its authoring name, in authoring order.</summary>
     public (string Name, string Id)[] Roles => new[]
@@ -79,6 +81,7 @@ public sealed record FormPresentation(
         ("idle", Idle), ("run", Run), ("dash", Dash), ("jump", Jump), ("fall", Fall),
         ("hitSmall", HitSmall), ("hitMedium", HitMedium), ("hitHard", HitHard), ("tumble", Tumble),
         ("shield", Shield), ("grab", Grab), ("grabbed", Grabbed), ("throwForward", ThrowForward), ("airDodge", AirDodge),
+        ("victory", Victory), ("defeat", Defeat),
     };
 }
 
@@ -177,7 +180,9 @@ public sealed record CharacterPresentationSource(
     string Shell = "",
     string Flying = "",
     string MayhemLaugh = "",
-    string WallJump = "");
+    string WallJump = "",
+    string Victory = "",
+    string Defeat = "");
 
 public sealed record HurtboxCapsuleSource(
     float StartX,

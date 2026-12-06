@@ -380,7 +380,8 @@ public static class CharacterPackageSourceCodec
             HitSmall = Rename(p.HitSmall), HitMedium = Rename(p.HitMedium), HitHard = Rename(p.HitHard),
             Tumble = Rename(p.Tumble), Crouch = Rename(p.Crouch), Slide = Rename(p.Slide),
             Shield = Rename(p.Shield), Grab = Rename(p.Grab), Grabbed = Rename(p.Grabbed),
-            ThrowForward = Rename(p.ThrowForward), AirDodge = Rename(p.AirDodge), Shell = Rename(p.Shell), Flying = Rename(p.Flying), MayhemLaugh = Rename(p.MayhemLaugh)
+            ThrowForward = Rename(p.ThrowForward), AirDodge = Rename(p.AirDodge), Shell = Rename(p.Shell), Flying = Rename(p.Flying), MayhemLaugh = Rename(p.MayhemLaugh),
+            Victory = Rename(p.Victory), Defeat = Rename(p.Defeat)
         };
         var shell = c.Shell is { } stance
             ? stance with
@@ -398,7 +399,8 @@ public static class CharacterPackageSourceCodec
                     Rename(form.Presentation.Dash), Rename(form.Presentation.Jump), Rename(form.Presentation.Fall),
                     Rename(form.Presentation.HitSmall), Rename(form.Presentation.HitMedium), Rename(form.Presentation.HitHard),
                     Rename(form.Presentation.Tumble), Rename(form.Presentation.Shield), Rename(form.Presentation.Grab),
-                    Rename(form.Presentation.Grabbed), Rename(form.Presentation.ThrowForward), Rename(form.Presentation.AirDodge)),
+                    Rename(form.Presentation.Grabbed), Rename(form.Presentation.ThrowForward), Rename(form.Presentation.AirDodge),
+                    Rename(form.Presentation.Victory), Rename(form.Presentation.Defeat)),
                 Slots = form.Slots.Select(RenameSlot).ToArray(),
             }
             : null;
@@ -437,7 +439,8 @@ public static class CharacterPackageSourceCodec
             source.Character.Presentation.Slide, source.Character.Presentation.Shield,
             source.Character.Presentation.Grab, source.Character.Presentation.Grabbed,
             source.Character.Presentation.ThrowForward, source.Character.Presentation.AirDodge,
-            source.Character.Presentation.Shell, source.Character.Presentation.Flying, source.Character.Presentation.MayhemLaugh, source.Character.Shell?.Splash?.PresentationId ?? "",
+            source.Character.Presentation.Shell, source.Character.Presentation.Flying, source.Character.Presentation.MayhemLaugh,
+            source.Character.Presentation.Victory, source.Character.Presentation.Defeat, source.Character.Shell?.Splash?.PresentationId ?? "",
             source.Character.Shell?.Ride?.HitPresentationId ?? ""
         };
         sourceIds.AddRange(source.Character.PresentationIds);
@@ -612,6 +615,8 @@ public static class CharacterPackageSourceCodec
         OptionalString(w, "shell", x.Shell);
         OptionalString(w, "flying", x.Flying);
         OptionalString(w, "mayhemLaugh", x.MayhemLaugh);
+        OptionalString(w, "victory", x.Victory);
+        OptionalString(w, "defeat", x.Defeat);
         Number(w, "landStartOffsetSeconds", x.LandStartOffsetSeconds);
         w.WriteString("modelResourcePath", x.ModelResourcePath);
         Number(w, "visualScale", x.VisualScale);
@@ -1085,7 +1090,7 @@ public static class CharacterPackageSourceCodec
             ParseMovement(p, d, path),
             new FormPresentation(Role("idle"), Role("run"), Role("dash"), Role("jump"), Role("fall"),
                 Role("hitSmall"), Role("hitMedium"), Role("hitHard"), Role("tumble"), Role("shield"), Role("grab"),
-                Role("grabbed"), Role("throwForward"), Role("airDodge")),
+                Role("grabbed"), Role("throwForward"), Role("airDodge"), Role("victory"), Role("defeat")),
             ParseSlots(p, d, path),
             ParseAliases(p, d, path));
     }
@@ -1161,7 +1166,9 @@ public static class CharacterPackageSourceCodec
             OptionalString(p, "shell", "character.presentation.shell", d) ?? "",
             OptionalString(p, "flying", "character.presentation.flying", d) ?? "",
             OptionalString(p, "mayhemLaugh", "character.presentation.mayhemLaugh", d) ?? "",
-            OptionalString(p, "wallJump", "character.presentation.wallJump", d) ?? "");
+            OptionalString(p, "wallJump", "character.presentation.wallJump", d) ?? "",
+            OptionalString(p, "victory", "character.presentation.victory", d) ?? "",
+            OptionalString(p, "defeat", "character.presentation.defeat", d) ?? "");
     }
 
     private static CharacterCaptureGeometrySource ParseCaptureGeometry(SourceProperties parent, DiagnosticBag d)

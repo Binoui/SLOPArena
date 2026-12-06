@@ -1,0 +1,163 @@
+{
+  "name": "wibou-run-directed",
+  "purpose": "locomotion",
+  "notes": "Wibou's run directed pose by pose, 2026-11-11. The owner on the example-fed take: 'a half way crouch with very high steps. like a silly walk', then 'is the issue not simply that we're lacking direction ourselves'. That brief gave sizes and no poses; the earlier four described a textbook sprint (knee to hip height, foot landing ahead) that the run he likes does not do. This one describes each beat as measured on the finished katana run: legs under and behind the body, touchdown on the ball of the foot under the hip, the sword arm swept back. Three clearances are loosened because the finished run itself misses them: the arms ride within millimetres of the body.",
+  "rigpack": "artifacts/genra-rigpacks/wibou-unity-loco",
+  "character": "Wibou (45 joints in the wibou-unity-loco pack, rebuilt from the current Wibou.prefab on 2026-11-10: a Humanoid body with Mixamo names, index fingers and thumbs; the open coat's skirt on four two-joint chains under Hips (Coat_FL_1/2, Coat_FR_1/2, Coat_BL_1/2, Coat_BR_1/2) that BoneChainSpring drives in the game, so leave them at their bind rotation; a 1.52 m katana fixed to the right hand as joint Weapon0, bladeHilt at the guard and bladeEnd at the tip. The black fedora is part of the body mesh and rides the Head joint)",
+  "description": "Wibou's run: the clip he plays while moving on the ground. He is one of the fastest runners in the roster.\n\nWho he is. Wibou is an ironic mall-ninja weeaboo: a cringe Neo from The Matrix with a katana, a black fedora, a dark open coat, black trousers and white sneakers (image 1, the real character in the game). He takes himself completely seriously, which is the joke, so play every pose sincerely, never winking. In the fight he is a quick, light spacing duelist who wins at the edge of his blade's reach and then chases opponents into the air. He holds the katana in his right hand. His arms are short (upper arm 0.22 m, forearm 0.24 m), the katana is long (1.52 m of blade from a guard that sits 0.22 m from the wrist joint), and his legs are long (thigh 0.47 m, shin 0.41 m).\n\nHow the game plays it. The run loops: ticks 0-32 are 0.53 s and two steps, wrapping from 32 back to 0. He does not move in the clip; the game carries him at up to 10.6 m/s, so the feet cycle under the body as on a treadmill. The match camera sits straight behind him.\n\nThe run in one line. An anime sprint, played straight: he throws his whole body forward like a spear, chest low over the ground, and his legs work under him and behind him. He never reaches a foot out in front of his body. Image 3 shows a finished run of this kind on this body and this clock, from the side and from the match camera: study it before you pose anything, and make every key read like it from the side.\n\nWhy this needs saying. The last take met every size in the check (lean, bob, knee fold, foot lift) and still read as a silly walk: a half crouch with very high steps. Its foot swung 60 cm out ahead of the hip on a straight leg, its knee rose above hip height, and the trunk folded onto the thigh. The sizes were right and the pose was wrong. A pose is where the parts are against each other on the same tick, and that is what this brief directs.\n\nThe trunk. One line from hips to head, about 55 degrees forward of upright, the same on every tick. The head is up and looks ahead, about 50 cm ahead of the hips and 25 cm above them. He does not fold at the waist: at push-off the trunk and the driving leg are one straight line from the head to the toes.\n\nThe legs, left leg first. The right leg does the same 16 ticks later. Distances are of the ankle or knee joint against the same leg's hip joint.\n- Tick 0, left touchdown. The left foot comes down on the ball of the foot, right under its hip joint (the ankle at most 5 cm ahead of it), the toes pointing down about 45 degrees and the heel off the floor. The knee is bent about 45 degrees and sits about 20 cm ahead of the hip joint: the thigh points almost straight down. The hips are at their highest. The right leg trails behind and high: its ankle about 65 cm behind its hip joint and about 80 cm above the floor, the knee bent about 85 degrees.\n- Tick 4, the low point. The hips have dropped about 14 cm, their lowest. The left foot is still on its ball and has travelled back to about 45 cm behind its hip joint, the knee still bent about 45 degrees. The right leg has folded shut: knee bent about 145 degrees, heel at the seat, thigh hanging straight down, ankle about 70 cm above the floor.\n- Tick 8, push-off. The left leg is almost straight (knee about 20 degrees) and far behind him, the ankle about 60 cm behind its hip joint, the heel high, the toes the last thing on the floor. Head, trunk, hip, knee and toes are on one line. The right leg is still folded shut (about 150 degrees) and its thigh starts forward: the knee about 12 cm ahead of the hip joint, the ankle still about 70 cm up.\n- Tick 12, flight. Both feet are off the floor. The left leg trails almost straight (knee about 20 degrees), the ankle about 80 cm behind its hip joint and 60 cm above the floor, still rising. The right knee leads: about 40 cm ahead of its hip joint and 25 cm below hip height. That is as far forward and as high as a knee ever goes: the thigh never reaches level. The shin is still folded under the thigh (knee about 130 degrees), so the right ankle hangs right under its hip joint, about 55 cm above the floor.\n- Ticks 12 to 16, the foot comes down. The right shin unfolds straight down, the toes pointing at the floor (about 80 degrees down at tick 14), and the foot stabs down under the hip. It does not swing out forward and it does not land on the heel.\n- Tick 16, right touchdown: tick 0 with the legs swapped. Ticks 20, 24 and 28 are ticks 4, 8 and 12 with the legs swapped.\nEach foot is on the floor from its touchdown until about 9 ticks later and travels back about 65 cm under him in that time. Between push-off and the next touchdown, about 6 ticks, nothing touches the floor.\n\nThe hips. Highest at each touchdown (ticks 0 and 16), lowest 4 ticks later (ticks 4 and 20), level side to side, facing straight ahead.\n\nThe free arm. The left arm pumps bent, the elbow between about 40 and 120 degrees. The hand swings from about 35 cm behind the chest to about 35 cm ahead of it, furthest forward around ticks 12 to 16 as the right leg comes through, furthest back around tick 28. It may pass close to the body; it never goes through it.\n\nThe katana. The sword arm is almost straight (elbow under 20 degrees) and swept back behind him, the anime sprint arm. The fist rides behind his back: 25 to 35 cm behind the hips, 20 to 25 cm to the right of them and 30 to 45 cm above them. The katana lies across behind his back, pointing out to his right and a little back, nearly level; the check holds its direction. The arm is quiet: the fist moves a few centimetres with each step and no more. The last take carried the fist ahead of the hips, low and half a metre out to the side: do not.\n\nDo not load the pack's `run` reference clip or copy it tick by tick. Build each key from the ground up: feet and weight, pelvis, trunk, head, then the arms. Let the two steps differ a little, as a real stride does. The loop must be seamless.",
+  "references": {
+    "idle": "references/idle.usda"
+  },
+  "entry": {
+    "reference": "idle",
+    "tick": 0,
+    "match": false
+  },
+  "clock": {
+    "duration_ticks": 32
+  },
+  "loop": {
+    "from_tick": 0
+  },
+  "views": [
+    "profile",
+    "front",
+    "three-quarter-right",
+    "gameplay"
+  ],
+  "keys": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "review_ticks": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "exemplars": [
+    "wibou-run",
+    "fightguy-run"
+  ],
+  "targets": [
+    {
+      "name": "no foot through the floor (m)",
+      "kind": "char",
+      "a": "LeftToeBase",
+      "axis": "up",
+      "each_tick": [
+        0,
+        31
+      ],
+      "min": -1.005
+    },
+    {
+      "name": "no right foot through the floor (m)",
+      "kind": "char",
+      "a": "RightToeBase",
+      "axis": "up",
+      "each_tick": [
+        0,
+        31
+      ],
+      "min": -1.005
+    },
+    {
+      "name": "tip at least 0.26 m above the floor (m)",
+      "kind": "char",
+      "a": "bladeEnd",
+      "axis": "up",
+      "each_tick": [
+        0,
+        31
+      ],
+      "min": -0.72
+    },
+    {
+      "name": "off wrist in line with the forearm: at most 26 degrees",
+      "kind": "bend",
+      "a": "LeftForeArm",
+      "b": "LeftHand",
+      "c": "LeftHandIndex1",
+      "each_tick": [
+        0,
+        31
+      ],
+      "max": 26
+    },
+    {
+      "name": "sword wrist at most 45 degrees",
+      "kind": "bend",
+      "a": "RightForeArm",
+      "b": "RightHand",
+      "c": "RightHandIndex1",
+      "each_tick": [
+        0,
+        31
+      ],
+      "max": 45
+    },
+    {
+      "name": "off forearm and hand never through the torso or coat (m)",
+      "kind": "gap",
+      "a": [
+        "LeftForeArm",
+        "LeftHand"
+      ],
+      "b": "Torso",
+      "each_tick": [
+        0,
+        31
+      ],
+      "min": 0.001
+    },
+    {
+      "name": "sword forearm and fist never through the torso or coat (m)",
+      "kind": "gap",
+      "a": [
+        "RightForeArm",
+        "RightHand"
+      ],
+      "b": "Torso",
+      "each_tick": [
+        0,
+        31
+      ],
+      "min": 0.001
+    },
+    {
+      "name": "blade at least 4 cm clear of both legs and feet (m)",
+      "kind": "gap",
+      "a": "Weapon",
+      "b": [
+        "LeftLeg",
+        "RightLeg",
+        "LeftFoot",
+        "RightFoot"
+      ],
+      "each_tick": [
+        0,
+        31
+      ],
+      "min": 0.04
+    }
+  ],
+  "images": [
+    "images/idle-entry.png",
+    "images/run-entry.png",
+    "images/run-poses.png"
+  ],
+  "image_notes": "1: his idle on the real model, from profile, front and three-quarter right. 2: a frame of his current run, for the look of the model only. 3: a finished run of this kind on this body, on this brief's clock: ticks 0, 4, 8, 12, 14 and 16 from the side (top row) and from the match camera (bottom row). The left leg is green, the right purple."
+}

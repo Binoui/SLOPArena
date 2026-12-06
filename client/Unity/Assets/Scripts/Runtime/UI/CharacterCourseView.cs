@@ -10,7 +10,7 @@ namespace SlopArena.Client.UI
     internal sealed class CharacterCourseView : IDisposable
     {
         /// <summary>The finish celebration plays this long before the results card replaces the live panel.</summary>
-        public const float ResultsDelay = 1f;
+        public const float ResultsDelay = 3f;
         private const float ToastSeconds = 3.6f;
         private const float PopSeconds = 1f;
         private const float NotSavedSeconds = 3f;
