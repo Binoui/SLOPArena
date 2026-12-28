@@ -1236,14 +1236,16 @@
     position: absolute;
     left: 24px;
     top: 48px;
+    background-color: var(--shell-action);
+    padding: 3px 10px;
     color: var(--shell-canvas);
-    font-size: 28px;
+    font-size: 24px;
     letter-spacing: 1px;
     -unity-font-definition: url("../Fonts/ArchivoBlack.asset");
 }
 
 .results-winner-portrait {
-    width: 35%;
+    width: 56%;
     height: 100%;
     margin-left: auto;
     margin-right: 0;
@@ -1254,14 +1256,16 @@
 .results-winner-copy {
     position: absolute;
     left: 24px;
-    right: 36%;
+    right: 58%;
+    top: 100px;
     bottom: 20px;
+    justify-content: center;
     align-items: flex-start;
 }
 
 .results-winner-player {
     color: var(--shell-canvas);
-    font-size: 40px;
+    font-size: 44px;
     letter-spacing: 0;
     -unity-font-definition: url("../Fonts/ArchivoBlack.asset");
     white-space: nowrap;
@@ -1274,13 +1278,14 @@
 .frontend-shell .results-winner-fighter {
     margin-top: 4px;
     color: var(--shell-canvas);
-    font-size: 12px;
+    font-size: 18px;
     letter-spacing: 1px;
     -unity-font-style: bold;
 }
 
 .results-winner-stats {
     flex-direction: row;
+    max-width: 100%;
     margin-top: 16px;
 }
 
@@ -1294,14 +1299,15 @@
 
 .results-stat-value {
     color: var(--shell-canvas);
-    font-size: 22px;
+    font-size: 30px;
     -unity-font-definition: url("../Fonts/ArchivoBlack.asset");
 }
 
 .results-stat-label {
     margin-top: 2px;
     color: var(--shell-surface);
-    font-size: 11px;
+    font-size: 14px;
+    white-space: normal;
     letter-spacing: 1px;
     -unity-font-definition: url("../Fonts/SpaceMono.asset");
 }
@@ -1315,16 +1321,18 @@
 }
 
 .results-standings-label {
-    height: 30px;
+    min-height: 38px;
     padding: 8px 10px;
     background-color: var(--shell-surface);
     color: var(--shell-paper);
-    font-size: 11px;
+    font-size: 15px;
     letter-spacing: 1px;
     -unity-font-style: bold;
 }
 
 .results-player-row {
+    flex-grow: 1;
+    flex-basis: 0;
     min-height: 82px;
     margin-top: 7px;
     padding: 8px 12px;
@@ -1354,8 +1362,9 @@
 }
 
 .results-row-portrait {
-    width: 54px;
-    height: 62px;
+    width: 112px;
+    height: 100%;
+    max-height: 164px;
     background-color: var(--shell-surface);
     -unity-background-scale-mode: scale-and-crop;
 }
@@ -1369,7 +1378,7 @@
 
 .results-row-player {
     color: var(--shell-canvas);
-    font-size: 14px;
+    font-size: 22px;
     letter-spacing: 0;
     -unity-font-definition: url("../Fonts/ArchivoBlack.asset");
     white-space: nowrap;
@@ -1381,7 +1390,7 @@
 .results-row-fighter {
     margin-top: 4px;
     color: var(--shell-surface);
-    font-size: 10px;
+    font-size: 14px;
     letter-spacing: 1px;
     -unity-font-style: bold;
 }
@@ -1389,6 +1398,7 @@
 .results-row-stats {
     flex-direction: row;
     align-items: center;
+    max-width: 42%;
 }
 
 .results-row-stats .results-stat {
@@ -1398,11 +1408,11 @@
 }
 
 .results-row-stats .results-stat-value {
-    font-size: 17px;
+    font-size: 21px;
 }
 
 .results-row-stats .results-stat-label {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .results-actions {
@@ -1463,20 +1473,49 @@
     width: 62%;
 }
 
-.results-count-2 .results-player-row {
-    min-height: 105px;
-}
-
 .results-count-3 .results-player-row,
 .results-count-4 .results-player-row {
     min-height: 72px;
 }
 
-.results-count-3 .results-row-portrait,
-.results-count-4 .results-row-portrait {
-    width: 46px;
-    height: 52px;
+.frontend-shell--narrow .results-row-portrait { width: 68px; max-height: 96px; }
+.frontend-shell--narrow .results-row-identity { margin-left: 8px; }
+.frontend-shell--narrow .results-row-fighter { font-size: 12px; }
+.frontend-shell--narrow .results-winner-label { font-size: 20px; }
+
+.results-count-3 .results-row-portrait {
+    width: 26%;
+    max-width: 210px;
+    max-height: none;
 }
+
+.results-count-2 .results-player-row {
+    --results-caption-height: 104px;
+    align-items: flex-end;
+    padding: 0 16px;
+}
+
+.results-count-2 .results-row-portrait {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: var(--results-caption-height);
+    width: 100%;
+    height: auto;
+    max-height: none;
+    background-position: 50% 32%;
+}
+
+.results-count-2 .results-row-placement,
+.results-count-2 .results-row-identity,
+.results-count-2 .results-row-stats {
+    height: var(--results-caption-height);
+}
+
+.results-count-2 .results-row-placement { -unity-text-align: middle-left; }
+.results-count-2 .results-row-identity { justify-content: center; }
+.results-count-2 .results-row-player { font-size: 30px; }
+.results-count-2 .results-row-fighter { font-size: 16px; }
 
 /* Page color roles do not raise the specificity of geometry rules above. */
 .frontend-shell .flow-title,

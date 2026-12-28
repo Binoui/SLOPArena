@@ -96,6 +96,7 @@ namespace SlopArena.Client.UI
                 _frame.style.position = Position.Absolute;
                 SetBorder(_frame, 7f, colour);
                 _chip.style.position = Position.Absolute;
+                _chip.style.transformOrigin = new TransformOrigin(0f, 0f);
                 _chip.style.backgroundColor = colour;
                 SetBorder(_chip, 6f, Ink);
                 _chip.style.paddingLeft = _chip.style.paddingRight = 12f;
@@ -142,11 +143,17 @@ namespace SlopArena.Client.UI
                 _frame.style.top = min.y - grow;
                 _frame.style.width = bounds.width + grow * 2f;
                 _frame.style.height = bounds.height + grow * 2f;
-                // Above the element, or just inside its top edge when it touches the top of the screen.
-                float chipTop = min.y - 62f < 0f ? min.y + 10f : min.y - 62f;
-                _chip.style.left = min.x + 6f + dx;
-                _chip.style.top = chipTop;
-                _chip.style.translate = new Translate(0f, bob);
+                bool compact = (target.ClassListContains("char-card") || target.ClassListContains("fighter-panel"))
+                    && FrontendController.Shell?.Root?.ClassListContains("frontend-shell--short") == true;
+                bool corner = bounds.height <= 96f || target.ClassListContains("local-mode-card");
+                float scale = compact || corner ? 0.45f : 1f;
+                float chipTop = min.y - (corner ? 44f : 62f) * scale;
+                _chip.style.scale = new Scale(Vector2.one * scale);
+                _chip.style.left = corner
+                    ? Mathf.Min(min.x + bounds.width - 24f, host.contentRect.width - 40f)
+                    : min.x + 6f + dx * scale;
+                _chip.style.top = chipTop < 0f ? min.y + 10f : chipTop;
+                _chip.style.translate = new Translate(0f, bob * scale);
                 _frame.style.display = _chip.style.display = DisplayStyle.Flex;
             }
 

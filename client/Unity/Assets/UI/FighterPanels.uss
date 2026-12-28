@@ -2,7 +2,7 @@
 .frontend-shell--compact.frontend-shell--fighters .shell-page-lower-host,
 .frontend-shell--stage .shell-page-lower-host,
 .frontend-shell--compact.frontend-shell--stage .shell-page-lower-host { margin-left: 0; }
-.frontend-shell--fighters .shell-lower-row { margin-top: 18px; }
+.frontend-shell--fighters .shell-lower-row { max-height: 56%; }
 .frontend-shell--fighters .char-body-section { justify-content: center; }
 .frontend-shell--fighters .char-body-section .char-grid {
     flex-grow: 0;
@@ -35,13 +35,14 @@
 .frontend-shell--fighters .char-card .char-card-wip { top: 4px; right: 4px; font-size: 11px; padding: 1px 4px; }
 .char-card .char-card-form { position: absolute; left: 4px; right: 4px; bottom: 34px; margin: 0; padding: 2px 4px; border-width: 2px; border-color: rgb(240, 238, 232); border-radius: 0; background-color: rgb(27, 26, 24); color: rgb(240, 238, 232); font-size: 11px; -unity-text-align: middle-center; }
 .char-card .char-card-form:hover, .char-card .char-card-form:focus { background-color: rgb(240, 238, 232); color: rgb(27, 26, 24); }
-.frontend-shell--fighters .char-summary-section { flex-direction: column; align-items: center; flex-wrap: nowrap; }
+.frontend-shell--fighters .char-summary-section { flex-direction: column; align-items: center; flex-wrap: nowrap; flex-shrink: 1; }
 .frontend-shell--fighters .char-summary-section .roster-panel {
     width: 84%;
     flex-direction: row;
     justify-content: center;
     align-items: stretch;
     height: 440px;
+    min-height: 0;
 }
 .frontend-shell--fighters .char-header-status { background-color: transparent; border-width: 0; }
 .frontend-shell--fighters .char-header-status .char-select-meta { display: none; }
@@ -72,7 +73,7 @@
 .fighter-panel__number { font-size: 28px; }
 .fighter-panel__role { font-size: 14px; margin-left: 8px; }
 .fighter-panel__name { font-size: 14px; flex-grow: 1; -unity-text-align: middle-right; overflow: hidden; text-overflow: ellipsis; }
-.fighter-panel__art { flex-grow: 0; flex-shrink: 0; height: 55%; min-height: 0; background-color: rgb(58, 54, 49); -unity-background-scale-mode: scale-and-crop; background-position: center top; }
+.fighter-panel__art { flex-grow: 0; flex-shrink: 1; height: 55%; min-height: 0; background-color: rgb(58, 54, 49); -unity-background-scale-mode: scale-and-crop; background-position: center top; }
 .fighter-panel--Manki .fighter-panel__art { background-image: url("SplashArt/Manki.png"); }
 .fighter-panel--FightGuy .fighter-panel__art { background-image: url("SplashArt/FightGuy.png"); }
 .fighter-panel--Wibou .fighter-panel__art { background-image: url("SplashArt/Wibou.png"); }
@@ -105,5 +106,28 @@
 .fighter-panel .fighter-panel__status { -unity-text-align: middle-left; }
 .fighter-panel--open .fighter-panel__status { -unity-text-align: upper-center; }
 
+.frontend-shell--narrow .stage-actions-section { width: 250px; }
+.frontend-shell--narrow #stage-hazards { padding: 0 8px; font-size: 16px; }
+.frontend-shell--narrow .fighter-panel--compact { margin: 0 4px; }
+.frontend-shell--narrow .fighter-panel--compact .fighter-panel__art { width: 22%; }
+.frontend-shell--narrow .fighter-panel--compact .fighter-panel__fighter { padding: 18px 0 0 25%; font-size: 16px; }
+.frontend-shell--narrow .fighter-panel--compact .fighter-panel__status { padding-left: 25%; }
+
+.frontend-shell--narrow.frontend-shell--fighters .char-summary-section .roster-panel,
+.frontend-shell--short.frontend-shell--fighters .char-summary-section .roster-panel {
+    width: 96%;
+}
+.frontend-shell--short.frontend-shell--fighters .char-summary-section .roster-panel { height: 308px; }
+.frontend-shell--narrow.frontend-shell--fighters .char-body-section .char-grid .char-card,
+.frontend-shell--short.frontend-shell--fighters .char-body-section .char-grid .char-card {
+    width: 13%;
+    margin: 0 5px 12px;
+}
+.frontend-shell--narrow .char-card .char-card-name { font-size: 16px; padding: 3px 2px; }
+.frontend-shell--short.frontend-shell--fighters .char-body-section .char-grid .char-card { height: 150px; }
+.frontend-shell--short.frontend-shell--fighters .fighter-panel__art { background-position: 50% 10%; }
+.frontend-shell--narrow.frontend-shell--fighters .fighter-panel .fighter-panel__fighter,
+.frontend-shell--short.frontend-shell--fighters .fighter-panel .fighter-panel__fighter { font-size: 24px; }
+.frontend-shell--narrow.frontend-shell--fighters .fighter-panel__control { padding: 4px; }
 
 .frontend-shell--stage .stage-actions-section .stage-selected-label { white-space: normal; -unity-text-align: middle-center; }

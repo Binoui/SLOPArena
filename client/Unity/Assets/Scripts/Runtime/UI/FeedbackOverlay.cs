@@ -175,6 +175,7 @@ namespace SlopArena.Client.UI
                 _panelSettings = host != null && host.panelSettings != null ? Instantiate(host.panelSettings) : ScriptableObject.CreateInstance<PanelSettings>();
                 _panelSettings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
                 _panelSettings.referenceResolution = new Vector2Int(1280, 720);
+                _panelSettings.screenMatchMode = PanelScreenMatchMode.Expand;
                 _document = gameObject.AddComponent<UIDocument>();
                 _document.panelSettings = _panelSettings;
                 _document.sortingOrder = 1000;
@@ -195,10 +196,14 @@ namespace SlopArena.Client.UI
             if (stylesheet != null) root.styleSheets.Add(stylesheet);
             _composer = new VisualElement { name = "feedback-composer" }; _composer.AddToClassList("feedback-card");
             root.Add(_composer); ComposerFrame = Time.frameCount;
-            _composer.Add(new Label("SEND FEEDBACK"));
+            var title = new Label("SEND FEEDBACK");
+            title.AddToClassList("feedback-title");
+            _composer.Add(title);
             if (_online) _composer.Add(new Label("Online match continues"));
             _fields = new VisualElement(); _composer.Add(_fields);
-            var kinds = new VisualElement(); kinds.style.flexDirection = FlexDirection.Row; _fields.Add(kinds);
+            var kinds = new VisualElement();
+            kinds.AddToClassList("feedback-buttons");
+            _fields.Add(kinds);
             foreach (FeedbackKind kind in Enum.GetValues(typeof(FeedbackKind)))
             {
                 var choice = kind;
@@ -207,17 +212,20 @@ namespace SlopArena.Client.UI
                 if (_kind == kind) button.AddToClassList("selected");
                 kinds.Add(button);
             }
+            var message = new VisualElement();
+            message.AddToClassList("feedback-message");
+            _fields.Add(message);
             _text = new TextField("Message (optional)") { multiline = true, maxLength = 2000, value = _message };
             _text.RegisterValueChangedCallback(evt => _message = evt.newValue);
             _text.RegisterCallback<FocusInEvent>(_ => ChatInputGate.Begin());
             _text.RegisterCallback<NavigationSubmitEvent>(evt => { OpenKeyboard(); evt.StopImmediatePropagation(); });
             _text.RegisterCallback<PointerDownEvent>(_ => { if (Gamepad.current != null) OpenKeyboard(); });
-            _fields.Add(_text);
+            message.Add(_text);
             if (_image != null)
             {
                 _thumbnail = new Texture2D(2, 2); _thumbnail.LoadImage(_image.Jpeg.ToArray());
                 var thumbnail = new Image { image = _thumbnail, scaleMode = ScaleMode.ScaleToFit };
-                thumbnail.style.height = 150; _fields.Add(thumbnail);
+                message.Add(thumbnail);
                 var include = new Toggle("Include screenshot") { value = _includeImage };
                 include.RegisterValueChangedCallback(evt => { _includeImage = evt.newValue; thumbnail.style.display = evt.newValue ? DisplayStyle.Flex : DisplayStyle.None; });
                 _fields.Add(include);
@@ -225,9 +233,14 @@ namespace SlopArena.Client.UI
             _composer.Add(new Label("Sends your message, this screenshot, game version and match details, linked to your Steam account. Never your log files."));
             _composer.Add(new Label("Screenshots may contain HUD, names and visible chat. Unsent feedback stays here until you quit."));
             _status = new Label(_notice); _composer.Add(_status);
-            _send = new Button(Send) { text = State == DraftState.Retry ? "RETRY" : "SEND" }; _composer.Add(_send);
-            _composer.Add(new Button(Close) { text = "CLOSE" });
-            _composer.Add(new Button(() => { if (State == DraftState.Sending) return; Close(); ClearDraft(); }) { text = "DISCARD" });
+            var actions = new VisualElement();
+            actions.AddToClassList("feedback-buttons");
+            _composer.Add(actions);
+            _send = new Button(Send) { text = State == DraftState.Retry ? "RETRY" : "SEND" };
+            _send.AddToClassList("feedback-send");
+            actions.Add(_send);
+            actions.Add(new Button(Close) { text = "CLOSE" });
+            actions.Add(new Button(() => { if (State == DraftState.Sending) return; Close(); ClearDraft(); }) { text = "DISCARD" });
             _fields.SetEnabled(_sealed == null);
             _send.SetEnabled(State != DraftState.Sending && State != DraftState.Rejected);
             _send.Focus();
@@ -281,7 +294,11 @@ namespace SlopArena.Client.UI
             _visible = false; _closedFrame = Time.frameCount;
             StopAllCoroutines();
             if (State == DraftState.Capturing) ClearDraft();
-            if (_document != null) { _document.rootVisualElement.Clear(); _document.rootVisualElement.style.display = DisplayStyle.None; }
+            if (_document != null && _document.rootVisualElement is { } root)
+            {
+                root.Clear();
+                root.style.display = DisplayStyle.None;
+            }
             _composer = null;
             if (_thumbnail != null) Destroy(_thumbnail);
             if (_pause != null) { _pause.SetPaused(_wasPaused); _pause.HideForFeedback(false); }

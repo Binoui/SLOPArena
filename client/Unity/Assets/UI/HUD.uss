@@ -2,7 +2,6 @@
 
 .hud-root {
     flex-grow: 1;
-    pointer-events: none;
 }
 
 /* Solo's start is printed like a fight poster, above the fighters. */
@@ -13,7 +12,6 @@
     right: 0;
     top: 0;
     bottom: 0;
-    pointer-events: none;
 }
 
 .solo-countdown-anchor {
@@ -170,7 +168,6 @@
     right: 0;
     top: 0;
     bottom: 0;
-    pointer-events: none;
 }
 
 .solo-end-anchor {
@@ -936,7 +933,7 @@
     width: 96px;
     height: 96px;
     margin-right: 26px;
-    margin-bottom: -10px;
+    margin-bottom: 8px;
     transition-property: scale, translate;
     transition-duration: 0.08s;
 }

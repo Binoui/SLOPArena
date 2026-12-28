@@ -1,6 +1,87 @@
-.feedback-card { width: 650px; max-width: 96%; padding: 24px; background-color: rgb(25, 29, 40); color: rgb(238, 241, 248); }
-.feedback-card Label { white-space: normal; margin-bottom: 8px; }
-.feedback-card Button { min-height: 34px; margin-top: 4px; }
-.feedback-card Button:focus { border-width: 3px; border-color: rgb(116, 214, 255); }
-.feedback-card .selected { background-color: rgb(45, 91, 113); }
-.feedback-card TextField { min-height: 80px; margin-bottom: 8px; }
+.feedback-card {
+    --ink: rgb(27, 26, 24);
+    --paper: rgb(240, 238, 232);
+    --action: rgb(255, 204, 34);
+    width: 800px;
+    max-width: 94%;
+    padding: 16px 20px;
+    border-width: 3px 6px 8px 3px;
+    border-color: var(--ink);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.feedback-card > Label {
+    white-space: normal;
+    margin: 0 2px 6px;
+    padding: 0;
+}
+
+.feedback-card .feedback-title {
+    align-self: flex-start;
+    padding: 3px 10px;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-size: 26px;
+    -unity-font-definition: url("../Fonts/ArchivoBlack.asset");
+}
+
+.feedback-buttons, .feedback-message {
+    flex-direction: row;
+    flex-shrink: 0;
+}
+
+.feedback-buttons Button {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 38px;
+    margin: 3px;
+    border-radius: 0;
+    border-width: 2px 2px 5px 2px;
+    border-color: var(--ink);
+    color: var(--ink);
+    background-color: var(--paper);
+    -unity-font-definition: url("../Fonts/ArchivoBlack.asset");
+}
+
+.feedback-buttons .selected, .feedback-buttons .feedback-send {
+    background-color: var(--action);
+}
+
+.feedback-buttons Button:hover, .feedback-buttons Button:focus {
+    border-color: var(--action);
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.feedback-message {
+    height: 112px;
+    margin: 8px 0;
+}
+
+.feedback-message TextField {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.feedback-message .unity-text-field__input {
+    white-space: normal;
+    color: var(--ink);
+    background-color: white;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 0;
+}
+
+.feedback-message Image {
+    width: 30%;
+    margin-left: 12px;
+    background-color: var(--ink);
+}
+
+.feedback-card Toggle { margin-bottom: 10px; }
+.feedback-card .unity-base-field__label { min-width: 164px; color: var(--ink); }

@@ -16,10 +16,6 @@ namespace SlopArena.Client.UI
     {
         [SerializeField] private UIDocument _uiDocument = null!;
 
-        // Windows narrower in width or height than these panel-space pixels
-        // (physical pixels at the project's 96 dpi) use compact density:
-        // 1280×720/800-class windows are compact, roomy desktop windows are
-        // not (issue #218 size targets).
         private const float CompactMaxWidth = 1600f;
         private const float CompactMaxHeight = 860f;
 
@@ -78,8 +74,7 @@ namespace SlopArena.Client.UI
         private void Update()
         {
             if (_root != null) MenuPrompts.ApplyInputMode(_root);
-            // ConstantPhysicalSize may change scale without changing the
-            // shell's layout rect, so GeometryChangedEvent alone misses resizes.
+            // A resolution change can leave the panel's layout rect unchanged.
             if (_root?.panel != null && !Mathf.Approximately(_root.panel.scaledPixelsPerPoint, _lastPanelScale))
                 EvaluateDensity();
         }
@@ -181,9 +176,6 @@ namespace SlopArena.Client.UI
             if (_root == null)
                 return;
             var rect = _root.contentRect;
-            // Density is decided from the shell's physical size (issue #218):
-            // panel coordinates are scaled points, so convert through the
-            // panel's scale factor before comparing against the targets.
             float scale = _root.panel?.scaledPixelsPerPoint ?? 1f;
             if (scale <= 0f)
                 scale = 1f;
@@ -191,7 +183,10 @@ namespace SlopArena.Client.UI
             float physicalHeight = rect.height * scale;
             if (physicalWidth <= 0f || physicalHeight <= 0f)
                 return;
-            bool compact = physicalWidth < CompactMaxWidth || physicalHeight < CompactMaxHeight;
+            bool compact = Mathf.Min(physicalWidth, rect.width) < CompactMaxWidth
+                || Mathf.Min(physicalHeight, rect.height) < CompactMaxHeight;
+            _root.EnableInClassList("frontend-shell--narrow", rect.width < CompactMaxWidth);
+            _root.EnableInClassList("frontend-shell--short", rect.height < 940f);
             bool modeChanged = compact != _compact;
             bool scaleChanged = !Mathf.Approximately(scale, _lastPanelScale);
             _compact = compact;
@@ -224,14 +219,14 @@ namespace SlopArena.Client.UI
                 scale = 1f;
             float requestedScale = ClientSettingsService.Instance.UiScale / 100f;
             float spacing = (_compact ? 16f : 24f) * requestedScale / scale;
-            float barHeight = (_compact ? 56f : 64f) * requestedScale / scale;
+            float barHeight = Mathf.Max(52f, (_compact ? 56f : 64f) * requestedScale / scale);
             float defaultCellWidthPx = _compact ? 380f : 480f;
             float defaultCellHeightPx = _compact ? 190f : 230f;
             float availableWidthPx = _root.contentRect.width * scale / requestedScale;
             float availableHeightPx = _root.contentRect.height * scale / requestedScale;
             float maxWidthPx = Mathf.Max(120f, Mathf.Min(960f, availableWidthPx - 2f * (_compact ? 16f : 24f)));
             float maxHeightPx = Mathf.Max(120f, Mathf.Min(availableHeightPx * 0.65f,
-                availableHeightPx - (_compact ? 56f : 64f) - 2f * (_compact ? 16f : 24f)));
+                availableHeightPx - (barHeight + 2f * spacing) * scale / requestedScale));
             float cellWidth = Mathf.Clamp(_preferredCellWidthPx > 0f ? _preferredCellWidthPx : defaultCellWidthPx,
                 Mathf.Min(300f, maxWidthPx), maxWidthPx) * requestedScale / scale;
             float cellHeight = Mathf.Clamp(_preferredCellHeightPx > 0f ? _preferredCellHeightPx : defaultCellHeightPx,
