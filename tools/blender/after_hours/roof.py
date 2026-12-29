@@ -89,7 +89,15 @@ class ClubTower:
     def deck(self, m):
         inner = geo.inset_polygon(self.outline, COPING)
         y = self.top
-        holes = [DANCE] + [(r[0], r[1], r[2], r[3]) for r in self.risers.values()]
+        dx0, dz0, dx1, dz1 = DANCE
+        # Subtract the dance floor + its flush neon frame (0.14 m) so nothing z-fights at y = 0.
+        dance_cut = (dx0 - 0.14, dz0 - 0.14, dx1 + 0.14, dz1 + 0.14)
+        # Flush metal cable troughs linking each riser to the dance floor.
+        cables = [
+            (-7.5, -0.35, dx0 - 0.14, 0.35),
+            (dx1 + 0.14, -0.35, 7.5, 0.35),
+        ]
+        holes = [dance_cut] + cables + [(r[0], r[1], r[2], r[3]) for r in self.risers.values()]
         with geo.state(m, alpha=0.55):
             top_poly(m, inner, y - 0.025, P.SEAM)
             xs = [p[0] for p in inner]
@@ -104,11 +112,44 @@ class ClubTower:
                     for r in rects:
                         poly = clip_convex(rect_poly(r), inner)
                         if len(poly) >= 3 and abs(geo.polygon_area(poly)) > 0.02:
+                            cx = sum(p[0] for p in poly) / len(poly)
+                            cz = sum(p[1] for p in poly) / len(poly)
+                            # Architectural zoning: lighter brushed concrete apron near center/risers,
+                            # deeper moody slate towards the outer perimeter for Slop Pit-like vignette.
+                            edge_t = max(abs(cx) / 14.5, abs(cz) / 11.5)
                             tone = self.rng.random()
-                            base = P.DECK_LIGHT if tone > 0.9 else P.DECK_DARK if tone < 0.12 else P.DECK
-                            top_poly(m, shrink(poly, 0.02), y, geo.jitter(base, self.rng, 0.05))
+                            if edge_t > 0.78:
+                                base = P.DECK_DARK if tone < 0.72 else P.DECK
+                            elif abs(cx) < 7.2 and abs(cz) < 6.2:
+                                base = P.DECK_LIGHT if tone > 0.45 else P.DECK
+                            else:
+                                base = P.DECK_LIGHT if tone > 0.85 else P.DECK_DARK if tone < 0.18 else P.DECK
+                            # Subtle dark rain-damp patches catch extra specular contrast.
+                            damp = ((int(math.floor(cx * 0.5)) * 73 + int(math.floor(cz * 0.5)) * 37) % 11) == 0
+                            col = geo.scale(base, 0.82) if damp else base
+                            top_poly(m, shrink(poly, 0.02), y, geo.jitter(col, self.rng, 0.045))
                     z += 1.0
                 x += 1.0
+        # Flush steel cable troughs inlaid between each riser and the dance floor (non-overlapping segments).
+        with geo.state(m, alpha=0.35):
+            for cx0, cz0, cx1, cz1 in cables:
+                # Outer longitudinal rails
+                top_poly(m, rect_poly((cx0, cz0, cx1, cz0 + 0.08)), y, P.STEEL_DARK)
+                top_poly(m, rect_poly((cx0, cz1 - 0.08, cx1, cz1)), y, P.STEEL_DARK)
+                # Alternating dark trough / brushed tread bars in the center strip (zero overlap)
+                u = cx0
+                bar = False
+                while u < cx1 - 1e-4:
+                    step = 0.14 if bar else 0.22
+                    u1 = min(cx1, u + step)
+                    top_poly(m, rect_poly((u, cz0 + 0.08, u1, cz1 - 0.08)), y, P.STEEL if bar else P.STEEL_DARK)
+                    u = u1
+                    bar = not bar
+        # Flush dark-steel anchoring aprons around each riser base.
+        with geo.state(m, alpha=0.4):
+            for rx0, rz0, rx1, rz1, _ in self.risers.values():
+                # Drawn right inside the riser footprint seam (zero overlap with pavers)
+                top_poly(m, rect_poly((rx0, rz0, rx1, rz1)), y - 0.02, P.STAGE_BLACK)
 
     def coping(self, m, glow):
         """Light coping band with a flush neon inlay along every edge."""
@@ -140,8 +181,9 @@ class ClubTower:
     def dance_floor(self, glow):
         x0, z0, x1, z1 = DANCE
         y = self.top
+        # Dark glass grout bed underneath the tiles and frame (no z-fighting).
         with geo.state(glow, alpha=0.0):
-            top_poly(glow, rect_poly(DANCE), y - 0.02, P.STAGE_BLACK, NIGHT)
+            top_poly(glow, rect_poly((x0 - 0.14, z0 - 0.14, x1 + 0.14, z1 + 0.14)), y - 0.02, P.STAGE_BLACK, NIGHT)
         colors = [P.MAGENTA, P.VIOLET, P.BLUE, P.PINK, P.PURPLE]
         nx, nz = int(x1 - x0), int(z1 - z0)
         for i in range(nx):
@@ -150,37 +192,90 @@ class ClubTower:
                 ring = int(max(abs(cx) / 1.0, abs(cz) / 1.0))
                 col = colors[(ring + (i + j) % 2) % len(colors)]
                 phase = (math.hypot(cx, cz) / 9.0) % 1.0
+                # Stronger club-lit jewel tones (0.34..0.52) with a subtle 2x2 bass-pad cadence.
+                pad_accent = 1.18 if ((i // 2) + (j // 2)) % 2 == 0 else 0.92
+                tile_scale = (0.44 if (i + j) % 2 else 0.32) * pad_accent
+                tile_outer = shrink(rect_poly((x0 + i, z0 + j, x0 + i + 1, z0 + j + 1)), 0.035)
+                tile_inner = shrink(rect_poly((x0 + i, z0 + j, x0 + i + 1, z0 + j + 1)), 0.11)
                 with geo.state(glow, alpha=1.0, anim=(50.0 + 0.45, phase)):
-                    top_poly(glow, shrink(rect_poly((x0 + i, z0 + j, x0 + i + 1, z0 + j + 1)), 0.03), y,
-                             geo.scale(col, 0.28 if (i + j) % 2 else 0.2), NIGHT)
-        # bright frame around the floor
-        frame = [(x0 - 0.12, z0 - 0.12), (x1 + 0.12, z0 - 0.12), (x1 + 0.12, z1 + 0.12), (x0 - 0.12, z1 + 0.12)]
-        inner = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+                    geo.ring_quads(glow, tile_outer, tile_inner, y, geo.scale(col, min(0.72, tile_scale * 1.35)), NIGHT)
+                    top_poly(glow, tile_inner, y, geo.scale(col, tile_scale), NIGHT)
+        # Clean flush metallic bezel + glowing pink neon border (sits in the subtracted cut, zero z-fighting).
+        outer_bezel = rect_poly((x0 - 0.14, z0 - 0.14, x1 + 0.14, z1 + 0.14))
+        neon_outer = rect_poly((x0 - 0.10, z0 - 0.10, x1 + 0.10, z1 + 0.10))
+        inner = rect_poly((x0, z0, x1, z1))
+        with geo.state(glow, alpha=0.0):
+            geo.ring_quads(glow, outer_bezel, neon_outer, y, P.STEEL_DARK, NIGHT)
         with geo.state(glow, alpha=1.0):
-            geo.ring_quads(glow, frame, inner, y, geo.scale(P.PINK, 0.55), NIGHT)
+            geo.ring_quads(glow, neon_outer, inner, y, geo.scale(P.PINK, 0.72), NIGHT)
 
     def riser(self, m, glow, name):
         x0, z0, x1, z1, top = self.risers[name]
         y0 = self.top
         dj = name.startswith("East")
         fp = rect_poly((x0, z0, x1, z1))
-        # walkable top: stage boards (DJ) or warm bar deck (VIP), with a flush LED inlay
+        # walkable top: stage boards (DJ) or warm bar deck (VIP), with flush inlaid graphic detail
         with geo.state(m, alpha=0.5):
             top_poly(m, fp, top - 0.02, P.SEAM)
             if dj:
+                # Recessed black console bay on the dance-floor side of the DJ deck, surrounded by stage boards.
+                bay = (x0 + 0.55, z0 + 0.85, x0 + 2.35, z1 - 0.85)
                 w = 0.3
-                z = z0
-                while z < z1 - 1e-6:
-                    zz = min(z1, z + w)
-                    top_poly(m, rect_poly((x0 + 0.24, z + 0.012, x1 - 0.24, zz - 0.012)), top, geo.jitter(P.STAGE_BOARD, self.rng, 0.08))
+                z = z0 + 0.24
+                while z < z1 - 0.24 - 1e-6:
+                    zz = min(z1 - 0.24, z + w)
+                    for piece in subtract_rect((x0 + 0.24, z + 0.012, x1 - 0.24, zz - 0.012), bay):
+                        top_poly(m, rect_poly(piece), top, geo.jitter(P.STAGE_BOARD, self.rng, 0.08))
                     z = zz
+                # Flush DJ deck surface inlaid at y = top (non-overlapping rings + recessed bed, zero z-fighting)
+                bx0, bz0, bx1, bz1 = bay
+                bay_inner = (bx0 + 0.08, bz0 + 0.08, bx1 - 0.08, bz1 - 0.08)
+                top_poly(m, rect_poly(bay), top - 0.015, P.STAGE_BLACK)
+                geo.ring_quads(m, rect_poly(bay), rect_poly(bay_inner), top, P.STAGE_BLACK, BUILD)
+                # Brushed steel console surround recessed 8 mm under the flush platters & mixer
+                top_poly(m, rect_poly(bay_inner), top - 0.008, (0.14, 0.14, 0.17))
+                cx_d = (bx0 + bx1) * 0.5
+                for tz in (bz0 + 0.95, bz1 - 0.95):
+                    outer_r = [(cx_d + 0.62 * math.cos(a * math.pi / 10), tz + 0.62 * math.sin(a * math.pi / 10)) for a in range(20)]
+                    mid_r = [(cx_d + 0.52 * math.cos(a * math.pi / 10), tz + 0.52 * math.sin(a * math.pi / 10)) for a in range(20)]
+                    label_r = [(cx_d + 0.18 * math.cos(a * math.pi / 8), tz + 0.18 * math.sin(a * math.pi / 8)) for a in range(16)]
+                    with geo.state(glow, alpha=1.0, anim=(50.0 + 0.8, 0.0 if tz < 0 else 0.5)):
+                        geo.ring_quads(glow, outer_r, mid_r, top, geo.scale(P.VIOLET, 0.8), NIGHT)
+                    # Vinyl disc between strobe ring and center label (non-overlapping with label)
+                    label_r20 = [(cx_d + 0.18 * math.cos(a * math.pi / 10), tz + 0.18 * math.sin(a * math.pi / 10)) for a in range(20)]
+                    geo.ring_quads(m, mid_r, label_r20, top, (0.06, 0.06, 0.08), BUILD)
+                    with geo.state(glow, alpha=1.0):
+                        top_poly(glow, label_r, top, geo.scale(P.MAGENTA, 0.65), NIGHT)
+                # Central mixer channels & glowing level dots (recessed mixer bed, flush faders/LEDs at top)
+                mz0, mz1 = -0.62, 0.62
+                top_poly(m, rect_poly((bx0 + 0.18, mz0, bx1 - 0.18, mz1)), top - 0.004, (0.08, 0.08, 0.10))
+                for k in range(4):
+                    fz = mz0 + 0.2 + k * 0.28
+                    top_poly(m, rect_poly((bx0 + 0.35, fz - 0.03, bx1 - 0.45, fz + 0.03)), top, P.STEEL)
+                    with geo.state(glow, alpha=1.0):
+                        top_poly(glow, rect_poly((bx1 - 0.36, fz - 0.04, bx1 - 0.24, fz + 0.04)), top, P.CYAN if k % 2 == 0 else P.MAGENTA, NIGHT)
             else:
+                # VIP Bar deck: warm framed wood planks + inlaid dark crimson lounge runner + brass corner accents
+                runner = (x1 - 2.15, z0 + 0.75, x1 - 0.55, z1 - 0.75)
                 w = 0.28
-                x = x0
-                while x < x1 - 1e-6:
-                    xx = min(x1, x + w)
-                    top_poly(m, rect_poly((x + 0.012, z0 + 0.24, xx - 0.012, z1 - 0.24)), top, geo.jitter(P.BAR_WOOD, self.rng, 0.1))
+                x = x0 + 0.24
+                while x < x1 - 0.24 - 1e-6:
+                    xx = min(x1 - 0.24, x + w)
+                    for piece in subtract_rect((x + 0.012, z0 + 0.24, xx - 0.012, z1 - 0.24), runner):
+                        top_poly(m, rect_poly(piece), top, geo.jitter(P.BAR_WOOD, self.rng, 0.1))
                     x = xx
+                # Inlaid velvet-crimson bar runner (recessed 6 mm beneath brass trim & coasters, zero z-fighting)
+                rx0, rz0, rx1, rz1 = runner
+                r_inner = (rx0 + 0.09, rz0 + 0.09, rx1 - 0.09, rz1 - 0.09)
+                top_poly(m, rect_poly(r_inner), top - 0.006, (0.28, 0.06, 0.12))
+                geo.ring_quads(m, rect_poly(runner), rect_poly(r_inner), top, P.BRASS, BUILD)
+                # Flush neon drink coasters inlaid along the bar runner
+                for cz in (-1.35, 0.0, 1.35):
+                    cx_c = (rx0 + rx1) * 0.5
+                    co_o = [(cx_c + 0.26 * math.cos(a * math.pi / 8), cz + 0.26 * math.sin(a * math.pi / 8)) for a in range(16)]
+                    co_i = [(cx_c + 0.18 * math.cos(a * math.pi / 8), cz + 0.18 * math.sin(a * math.pi / 8)) for a in range(16)]
+                    with geo.state(glow, alpha=1.0):
+                        geo.ring_quads(glow, co_o, co_i, top, geo.scale(P.HOT_PINK, 0.65), NIGHT)
         trim = rect_poly((x0, z0, x1, z1))
         mid = rect_poly((x0 + 0.1, z0 + 0.1, x1 - 0.1, z1 - 0.1))
         inner = rect_poly((x0 + 0.24, z0 + 0.24, x1 - 0.24, z1 - 0.24))

@@ -28,24 +28,24 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 5ce5734f29dd57dabb411bc406f103d2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Cull: 0
-    - _DetailScale: 0.4
-    - _DetailStrength: 0
+    - _DetailScale: 0.45
+    - _DetailStrength: 0.24
     - _Emission: 0
-    - _Gloss: 18
+    - _Gloss: 26
     - _ReceiveShadowsOff: 0
-    - _Specular: 0.06
+    - _Specular: 0.14
     - _Wind: 0
     - _WindFrequency: 1.7
     - _Wrap: 0.35
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowTint: {r: 0.42, g: 0.48, b: 0.78, a: 1}
+    - _ShadowTint: {r: 0.4, g: 0.46, b: 0.76, a: 1}
     - _WindDirection: {r: 1, g: 0, b: 0.35, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

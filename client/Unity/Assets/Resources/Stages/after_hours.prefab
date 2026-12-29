@@ -47,14 +47,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ff761c46b03de2ddb79618620c4ea1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _background: {r: 0.06, g: 0.045, b: 0.12, a: 1}
-  _ambientSky: {r: 0.42, g: 0.36, b: 0.62, a: 1}
-  _ambientGround: {r: 0.1, g: 0.08, b: 0.14, a: 1}
+  _background: {r: 0.05, g: 0.038, b: 0.105, a: 1}
+  _ambientSky: {r: 0.34, g: 0.29, b: 0.54, a: 1}
+  _ambientGround: {r: 0.08, g: 0.065, b: 0.12, a: 1}
   _ambientIntensity: 1
   _fog: 1
-  _fogColor: {r: 0.22, g: 0.1, b: 0.24, a: 1}
-  _fogStart: 30
-  _fogEnd: 650
+  _fogColor: {r: 0.2, g: 0.09, b: 0.23, a: 1}
+  _fogStart: 28
+  _fogEnd: 620
 --- !u!114 &3254048397828742371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,51 +71,85 @@ MonoBehaviour:
     Grade:
       NeutralTonemap: 1
       BloomThreshold: 0.85
-      BloomIntensity: 1.6
+      BloomIntensity: 1.45
       BloomScatter: 0.7
-      Contrast: 10
-      Saturation: 8
+      Contrast: 12
+      Saturation: 9
       Filter: {r: 1, g: 1, b: 1, a: 1}
       SplitToning: 1
-      SplitShadows: {r: 0.44, g: 0.44, b: 0.6, a: 1}
-      SplitHighlights: {r: 0.58, g: 0.52, b: 0.48, a: 1}
-      SplitBalance: -10
-      Vignette: 0.24
-      VignetteColor: {r: 0.03, g: 0.02, b: 0.06, a: 1}
+      SplitShadows: {r: 0.43, g: 0.43, b: 0.6, a: 1}
+      SplitHighlights: {r: 0.59, g: 0.51, b: 0.49, a: 1}
+      SplitBalance: -8
+      Vignette: 0.26
+      VignetteColor: {r: 0.03, g: 0.015, b: 0.06, a: 1}
     FarBlur:
       Enabled: 1
-      Start: 58
-      End: 150
+      Start: 56
+      End: 145
       Radius: 1.1
     Tints:
     - Objects: City *
-      Color: {r: 0.5, g: 0.47, b: 0.58, a: 1}
+      Color: {r: 0.48, g: 0.45, b: 0.57, a: 1}
     - Objects: City Near
-      Color: {r: 0.68, g: 0.65, b: 0.74, a: 1}
+      Color: {r: 0.66, g: 0.63, b: 0.73, a: 1}
     - Objects: Sky
-      Color: {r: 0.8, g: 0.78, b: 0.86, a: 1}
+      Color: {r: 0.82, g: 0.79, b: 0.88, a: 1}
     - Objects: After Hours Fight Night Billboard
-      Color: {r: 0.68, g: 0.65, b: 0.74, a: 1}
-    Pools: []
-    Shafts: []
+      Color: {r: 0.74, g: 0.71, b: 0.78, a: 1}
+    Pools:
+    - Position: {x: 0, y: 19, z: 0}
+      Direction: {x: 0, y: -1, z: 0}
+      Color: {r: 1, g: 0.72, b: 0.92, a: 1}
+      Intensity: 385
+      Range: 38
+      Angle: 58
+      InnerAngle: 28
+    - Position: {x: 9.5, y: 14, z: 1.5}
+      Direction: {x: -0.55, y: -0.82, z: -0.1}
+      Color: {r: 0.66, g: 0.48, b: 1, a: 1}
+      Intensity: 225
+      Range: 34
+      Angle: 54
+      InnerAngle: 24
+    Shafts:
+    - Top: {x: -6.5, y: 22, z: -3.5}
+      Bottom: {x: -2, y: 0, z: -1}
+      TopRadius: 0.55
+      BottomRadius: 4.2
+      Color: {r: 1, g: 0.42, b: 0.78, a: 0.16}
+    - Top: {x: 6.5, y: 22, z: 3.5}
+      Bottom: {x: 2, y: 0, z: 1}
+      TopRadius: 0.55
+      BottomRadius: 4.2
+      Color: {r: 0.62, g: 0.44, b: 1, a: 0.16}
+    - Top: {x: -12.5, y: 20, z: 4}
+      Bottom: {x: -10, y: 1.5, z: 0}
+      TopRadius: 0.45
+      BottomRadius: 3.4
+      Color: {r: 1, g: 0.55, b: 0.75, a: 0.12}
+    - Top: {x: 12.5, y: 20, z: -4}
+      Bottom: {x: 10, y: 1.5, z: 0}
+      TopRadius: 0.45
+      BottomRadius: 3.4
+      Color: {r: 0.55, g: 0.65, b: 1, a: 0.12}
     Dust:
-      Count: 0
-      Center: {x: 0, y: 7, z: 0}
-      Size: {x: 16, y: 11, z: 16}
-      Color: {r: 1, g: 0.92, b: 0.75, a: 0.7}
-      SizeMin: 0.04
-      SizeMax: 0.09
+      Count: 360
+      Center: {x: 0, y: 6.5, z: 0}
+      Size: {x: 22, y: 10, z: 16}
+      Color: {r: 1, g: 0.78, b: 0.96, a: 0.58}
+      SizeMin: 0.035
+      SizeMax: 0.075
     Fighters:
       KicksFromKeyLight: 0
       KickA: {r: 1, g: 0.36, b: 0.82, a: 1}
       KickADirection: {x: -1, y: 0.25, z: 0.1}
-      KickAStrength: 1.7
+      KickAStrength: 1.65
       KickB: {r: 0.45, g: 0.62, b: 1, a: 1}
       KickBDirection: {x: 1, y: 0.25, z: -0.1}
       KickBStrength: 1.4
       KickPower: 2.6
-      Lift: 0.08
-      LampCap: 1.6
+      Lift: 0.07
+      LampCap: 1.15
       Ink: 1.6
       InkColor: {r: 0.09, g: 0.094, b: 0.078, a: 1}
       ContactShadow: 0.5
@@ -244,7 +278,7 @@ Transform:
   m_GameObject: {fileID: 4886869144715082691}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.5, y: 4, z: 0}
+  m_LocalPosition: {x: 10.5, y: 4.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -261,8 +295,8 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 0.62, g: 0.38, b: 1, a: 1}
-  m_Intensity: 8
-  m_Range: 14
+  m_Intensity: 7.5
+  m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -443,8 +477,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 1
-  m_Color: {r: 0.66, g: 0.7, b: 1, a: 1}
-  m_Intensity: 0.3
+  m_Color: {r: 0.64, g: 0.68, b: 1, a: 1}
+  m_Intensity: 0.26
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -658,7 +692,7 @@ Transform:
   m_GameObject: {fileID: 7756691828545310305}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.5, z: 0}
+  m_LocalPosition: {x: 0, y: 3.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -674,9 +708,9 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 2
-  m_Color: {r: 1, g: 0.45, b: 0.8, a: 1}
-  m_Intensity: 5
-  m_Range: 12
+  m_Color: {r: 1, g: 0.45, b: 0.82, a: 1}
+  m_Intensity: 4.5
+  m_Range: 13
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -755,7 +789,7 @@ Transform:
   m_GameObject: {fileID: 7799047937424890602}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.5, y: 4, z: 0}
+  m_LocalPosition: {x: -10.5, y: 4.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -772,8 +806,8 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 1, g: 0.38, b: 0.68, a: 1}
-  m_Intensity: 8
-  m_Range: 14
+  m_Intensity: 7.5
+  m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10

@@ -20,7 +20,14 @@
    "file": "HamsterHabitatShavings.png",
    "srgb": true,
    "wrap": "repeat",
-   "maxSize": 256,
+   "maxSize": 1024,
+   "aniso": 8
+  },
+  {
+   "file": "HamsterHabitatDetail.png",
+   "srgb": false,
+   "wrap": "repeat",
+   "maxSize": 512,
    "aniso": 8
   },
   {
@@ -43,11 +50,15 @@
     1,
     1
    ],
+   "textures": {
+    "_DetailMap": "HamsterHabitatDetail.png"
+   },
    "floats": {
-    "_DetailStrength": 0,
+    "_DetailScale": 0.45,
+    "_DetailStrength": 0.24,
     "_Wrap": 0.35,
-    "_Specular": 0.06,
-    "_Gloss": 18,
+    "_Specular": 0.14,
+    "_Gloss": 26,
     "_Emission": 0,
     "_Wind": 0,
     "_Cull": 0.0,
@@ -55,9 +66,9 @@
    },
    "colors": {
     "_ShadowTint": [
-     0.42,
-     0.48,
-     0.78
+     0.4,
+     0.46,
+     0.76
     ]
    },
    "keywords": {
@@ -75,11 +86,15 @@
     1,
     1
    ],
+   "textures": {
+    "_DetailMap": "HamsterHabitatDetail.png"
+   },
    "floats": {
-    "_DetailStrength": 0,
-    "_Wrap": 0.25,
+    "_DetailScale": 0.6,
+    "_DetailStrength": 0.18,
+    "_Wrap": 0.28,
     "_Specular": 0.06,
-    "_Gloss": 18,
+    "_Gloss": 16,
     "_Emission": 0,
     "_Wind": 0,
     "_Cull": 0.0,
@@ -87,9 +102,9 @@
    },
    "colors": {
     "_ShadowTint": [
-     0.42,
-     0.48,
-     0.78
+     0.4,
+     0.46,
+     0.76
     ]
    },
    "keywords": {
@@ -107,11 +122,15 @@
     1,
     1
    ],
+   "textures": {
+    "_DetailMap": "HamsterHabitatDetail.png"
+   },
    "floats": {
-    "_DetailStrength": 0,
+    "_DetailScale": 0.45,
+    "_DetailStrength": 0.1,
     "_Wrap": 0.35,
-    "_Specular": 0.06,
-    "_Gloss": 18,
+    "_Specular": 0.04,
+    "_Gloss": 26,
     "_Emission": 0,
     "_Wind": 0,
     "_Cull": 0.0,
@@ -119,9 +138,9 @@
    },
    "colors": {
     "_ShadowTint": [
-     0.42,
-     0.48,
-     0.78
+     0.4,
+     0.46,
+     0.76
     ]
    },
    "keywords": {
@@ -134,16 +153,16 @@
    "shader": "SLOPArena/StageGlass",
    "baseMap": "HamsterHabitatWhite.png",
    "baseColor": [
+    0.9,
+    0.96,
     1,
-    1,
-    1,
-    0.1
+    0.11
    ],
    "floats": {
-    "_Rim": 0.45,
-    "_RimPower": 2.5,
-    "_Specular": 0.7,
-    "_Gloss": 64,
+    "_Rim": 0.56,
+    "_RimPower": 2.3,
+    "_Specular": 0.95,
+    "_Gloss": 72,
     "_Cull": 2.0
    }
   },
@@ -190,7 +209,7 @@
    "floats": {
     "_Base": 0.55,
     "_Ambient": 0.45,
-    "_Shade": 0.5,
+    "_Shade": 0.52,
     "_Glow": 0,
     "_FogAmount": 0.2,
     "_TimeScale": 0,
@@ -278,9 +297,9 @@
     0.78,
     0.52
    ],
-   "intensity": 0.72,
+   "intensity": 0.58,
    "shadows": "soft",
-   "shadowStrength": 0.65
+   "shadowStrength": 0.68
   },
   {
    "name": "Lamp Bulb",
@@ -295,8 +314,8 @@
     0.74,
     0.45
    ],
-   "intensity": 7,
-   "range": 95
+   "intensity": 8.5,
+   "range": 98
   },
   {
    "name": "Moonlight",
@@ -307,53 +326,53 @@
     0
    ],
    "color": [
-    0.55,
-    0.65,
+    0.58,
+    0.68,
     1
    ],
-   "intensity": 0.28
+   "intensity": 0.34
   }
  ],
  "atmosphere": {
   "background": [
-   0.02,
    0.025,
-   0.06
+   0.032,
+   0.075
   ],
   "ambientSky": [
-   0.34,
    0.38,
-   0.62
+   0.43,
+   0.68
   ],
   "ambientGround": [
+   0.08,
    0.07,
-   0.06,
-   0.1
+   0.12
   ],
   "ambientIntensity": 1,
   "fog": true,
   "fogColor": [
-   0.03,
-   0.04,
-   0.1
+   0.035,
+   0.045,
+   0.115
   ],
-  "fogStart": 50,
-  "fogEnd": 260
+  "fogStart": 55,
+  "fogEnd": 280
  },
  "cameras": [
   {
    "name": "thumbnail",
    "position": [
-    10,
-    15,
-    -44
+    7.5,
+    14.0,
+    -45.5
    ],
    "target": [
-    -8,
-    2,
-    12
+    -4.0,
+    2.4,
+    8.0
    ],
-   "fov": 50
+   "fov": 48
   },
   {
    "name": "gap-south",
@@ -458,17 +477,17 @@
   "grade": {
    "tonemap": "neutral",
    "bloomThreshold": 0.9,
-   "bloomIntensity": 0.9,
-   "bloomScatter": 0.65,
+   "bloomIntensity": 0.95,
+   "bloomScatter": 0.66,
    "contrast": 12,
-   "saturation": 6,
+   "saturation": 8,
    "splitShadows": [
-    0.44,
+    0.43,
     0.47,
-    0.62
+    0.63
    ],
    "splitHighlights": [
-    0.6,
+    0.61,
     0.52,
     0.42
    ],
@@ -477,30 +496,157 @@
    "vignetteColor": [
     0.02,
     0.02,
-    0.05
+    0.06
    ]
   },
   "farBlur": {
-   "start": 45,
-   "end": 120,
+   "start": 48,
+   "end": 135,
    "radius": 1.0
   },
   "tints": {
    "Bedroom": [
-    0.7,
-    0.7,
-    0.78
+    0.74,
+    0.75,
+    0.84
    ],
    "Bedroom Clutter": [
-    0.7,
-    0.7,
-    0.78
+    0.74,
+    0.75,
+    0.84
    ],
    "Bedroom Posters": [
-    0.7,
-    0.7,
-    0.78
+    0.8,
+    0.8,
+    0.88
    ]
+  },
+  "pools": [
+   {
+    "position": [
+     -21,
+     18,
+     12
+    ],
+    "direction": [
+     0.14,
+     -0.96,
+     -0.22
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.48
+    ],
+    "intensity": 390,
+    "range": 46,
+    "angle": 64,
+    "innerAngle": 30
+   },
+   {
+    "position": [
+     17,
+     17,
+     6
+    ],
+    "direction": [
+     0.1,
+     -0.96,
+     -0.2
+    ],
+    "color": [
+     1.0,
+     0.82,
+     0.54
+    ],
+    "intensity": 290,
+    "range": 44,
+    "angle": 62,
+    "innerAngle": 28
+   }
+  ],
+  "shafts": [
+   {
+    "top": [
+     -37.2,
+     6.0,
+     43.8
+    ],
+    "bottom": [
+     -21.0,
+     0.0,
+     0.0
+    ],
+    "topRadius": 2.4,
+    "bottomRadius": 9.5,
+    "color": [
+     1.0,
+     0.82,
+     0.52
+    ],
+    "strength": 0.17
+   },
+   {
+    "top": [
+     -37.2,
+     6.0,
+     43.8
+    ],
+    "bottom": [
+     -2.0,
+     2.0,
+     2.0
+    ],
+    "topRadius": 2.2,
+    "bottomRadius": 8.5,
+    "color": [
+     1.0,
+     0.82,
+     0.52
+    ],
+    "strength": 0.12
+   },
+   {
+    "top": [
+     -37.2,
+     6.0,
+     43.8
+    ],
+    "bottom": [
+     18.0,
+     -3.0,
+     0.0
+    ],
+    "topRadius": 2.0,
+    "bottomRadius": 9.0,
+    "color": [
+     1.0,
+     0.82,
+     0.52
+    ],
+    "strength": 0.085
+   }
+  ],
+  "dust": {
+   "count": 380,
+   "center": [
+    -2,
+    6,
+    4
+   ],
+   "size": [
+    52,
+    16,
+    26
+   ],
+   "color": [
+    1.0,
+    0.88,
+    0.65,
+    0.62
+   ],
+   "sizeMin": 0.04,
+   "sizeMax": 0.09
   },
   "fighters": {
    "kickA": {
@@ -531,6 +677,7 @@
    },
    "kickPower": 2.6,
    "lift": 0.07,
+   "lampCap": 1.15,
    "contactShadow": 0.45,
    "contactShadowColor": [
     0.05,

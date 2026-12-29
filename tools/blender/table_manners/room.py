@@ -769,16 +769,30 @@ class KidsRoom:
         bunches = [((42.1, 27.0, 61.9), (45.0, 30.0, 57.0), 4), ((-48.5, 2.0, 16.5), (-54.0, 18.0, 16.0), 3),
                    ((22.0, -9.0, 46.0), (22.0, 6.0, 52.0), 3), ((-60.0, 22.0, -28.0), (-56.0, 30.0, -31.0), 3)]
         rng = self.rng
+        rings, segs = 12, 20
+
+        def balloon_vcol(col, rr, ss):
+            ds = ((ss - 4.0 + segs / 2) % segs) - segs / 2
+            hl = 0.34 * math.exp(-((rr - 8.5) ** 2 / 2.2 + ds ** 2 / 3.5))
+            base = geo.scale(col, 0.86 + 0.16 * rr / rings)
+            return geo.mix(base, (1.0, 1.0, 1.0), hl)
+
         for anchor, centre, n in bunches:
             for k in range(n):
                 off = (rng.uniform(-3.5, 3.5), rng.uniform(-1.5, 3.5), rng.uniform(-3.5, 3.5))
                 c = (centre[0] + off[0], centre[1] + off[1] + k * 1.2, centre[2] + off[2])
                 col = rng.choice(P.BALLOONS)
                 with geo.state(cl, alpha=1.0):
-                    geo.ellipsoid(cl, c, (3.4, 4.0, 3.4), col, CLOTH, rings=7, segments=12,
-                                  color_fn=lambda r, s, col=col: geo.mix(col, (1, 1, 1), 0.45) if (r == 5 and s in (2, 3)) else col)
-                    geo.lathe(cl, (c[0], c[1] - 4.6, c[2]), [(0.0, 0.0), (0.55, 0.45), (0.2, 0.7)], 6, col, CLOTH, cap_top=False)
-                pts = geo.catenary(anchor, (c[0], c[1] - 4.6, c[2]), 1.0, 8)
+                    # Smooth-shaded balloons with per-vertex gradient & soft highlight (zero facets).
+                    geo.ellipsoid(cl, c, (3.4, 4.1, 3.4), col, CLOTH, rings=rings, segments=segs,
+                                  color_fn=lambda r, s, col=col: [
+                                      balloon_vcol(col, r, s),
+                                      balloon_vcol(col, r + 1, s),
+                                      balloon_vcol(col, r + 1, (s + 1) % segs),
+                                      balloon_vcol(col, r, (s + 1) % segs),
+                                  ])
+                    geo.lathe(cl, (c[0], c[1] - 4.7, c[2]), [(0.0, 0.0), (0.55, 0.45), (0.2, 0.7)], 10, col, CLOTH, cap_top=False)
+                pts = geo.catenary(anchor, (c[0], c[1] - 4.7, c[2]), 1.0, 10)
                 for i in range(len(pts) - 1):
                     t = i / (len(pts) - 1)
                     with geo.state(cl, alpha=t * 0.9):
@@ -795,10 +809,10 @@ class KidsRoom:
                 geo.box(m, (x, FLOOR_Y + h / 2, z), (w + 0.1, h + 0.1, 1.0), ribbon, BUILD, yaw=yaw)
                 geo.box(m, (x, FLOOR_Y + h / 2, z), (1.0, h + 0.1, w + 0.1), ribbon, BUILD, yaw=yaw)
                 for sgn in (-1, 1):
-                    geo.ellipsoid(m, (x + sgn * 0.9 * c, FLOOR_Y + h + 0.6, z - sgn * 0.9 * s), (1.0, 0.6, 0.5), ribbon, BUILD, rings=4, segments=8)
-        # a party hat on its side and the second chair
-        geo.lathe(m, (-27.0, FLOOR_Y, 44.0), [(2.6, 0.0), (0.0, 7.0)], 12, P.BALLOONS[4], BUILD, cap_bottom=False)
-        ball(m, (-27.0, FLOOR_Y + 7.3, 44.0), 0.7, P.TOY_WHITE, rings=4, segs=8)
+                    geo.ellipsoid(m, (x + sgn * 0.9 * c, FLOOR_Y + h + 0.6, z - sgn * 0.9 * s), (1.0, 0.6, 0.5), ribbon, BUILD, rings=6, segments=12)
+        # Smooth party hat with pom-pom and two chairs
+        geo.lathe(m, (-27.0, FLOOR_Y, 44.0), [(2.6, 0.0), (0.0, 7.0)], 20, P.BALLOONS[4], BUILD, cap_bottom=False)
+        ball(m, (-27.0, FLOOR_Y + 7.3, 44.0), 0.7, P.TOY_WHITE, rings=7, segs=14)
         self.chair(m, (34.0, FLOOR_Y, 33.0), -2.4, P.TOY_BLUE)
         self.chair(m, (-27.0, FLOOR_Y, -47.0), 0.8, P.TOY_RED)
 
@@ -978,7 +992,7 @@ class KidsRoom:
         b.background("Play Corner", "Train", self.train)
         b.background("Play Corner", "Teepee", self.teepee)
         b.background("Party", "Bunting", self.bunting)
-        b.background("Party", "Balloons", self.balloons)
+        b.background("Party Balloons", "Balloons", self.balloons)
         b.background("Party", "Presents", self.presents)
         b.background("Garden", "Garden", lambda m: self.garden(m, m))
         b.background("Garden Far", "Garden Far", self.garden_far)

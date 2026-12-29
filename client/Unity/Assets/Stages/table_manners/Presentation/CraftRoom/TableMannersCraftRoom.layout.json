@@ -5,7 +5,7 @@
  "sourceSha256": "5116c5715ce19261b9a75935e8f1f6a660e72d45521b4e5e6915a87ff4de82c8",
  "arena": "data/arenas/table_manners.arena",
  "arenaSha256": "005e98dc7638dabb1c117f45dd33dab5ba3693732680db449b5618ef36aac230",
- "blender": "5.2.2 LTS",
+ "blender": "5.3.1",
  "materials": [
   "TM_Build",
   "TM_Cloth",
@@ -20,6 +20,7 @@
   "Garden",
   "Garden Far",
   "Party",
+  "Party Balloons",
   "Play Corner",
   "Play-Dough Cake",
   "Room Floor",
@@ -29,6 +30,6 @@
   "Toy Train",
   "Wall Decals"
  ],
- "geometryDigest": "79e7d16521cf138f9165d1dc5a41ef5c6cafb5743a06900815882bc0db42dc3b",
+ "geometryDigest": "83e8b55328ae25fd272ca685ef50b665bda5ec3ee905f58ad6fdd0dc503ce100",
  "problems": 0
 }

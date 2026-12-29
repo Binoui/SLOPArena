@@ -5,7 +5,7 @@
  "sourceSha256": "70c98a389a9f6c6831637da19cadf7d01aaf98a326c43dfa7dcdd4be97aba3ed",
  "arena": "data/arenas/log_off.arena",
  "arenaSha256": "7df7d4163a0cb860044e5e7905a349835a6215b16b42c4a6d7aab717a26c2024",
- "blender": "5.2.2 LTS",
+ "blender": "5.3.1",
  "materials": [
   "LO_Wood",
   "LO_Stump",
@@ -43,6 +43,6 @@
   "Trees",
   "Undergrowth"
  ],
- "geometryDigest": "ce294b5dc0a029cb3c44714d065afd016da5e71c5fb5cfe9faaed2fc7dac5f1e",
+ "geometryDigest": "c737269e9395118e00ccc9bf769a1d7a50a924c117374a7ae7231ab7b3b023c4",
  "problems": 0
 }

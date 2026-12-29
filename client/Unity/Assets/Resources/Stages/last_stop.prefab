@@ -5415,10 +5415,10 @@ MonoBehaviour:
   _ambientSky: {r: 0.3, g: 0.34, b: 0.56, a: 1}
   _ambientGround: {r: 0.26, g: 0.22, b: 0.34, a: 1}
   _ambientIntensity: 0.82
-  _fog: 0
-  _fogColor: {r: 0.12, g: 0.14, b: 0.28, a: 1}
-  _fogStart: 35
-  _fogEnd: 100
+  _fog: 1
+  _fogColor: {r: 0.26, g: 0.23, b: 0.42, a: 1}
+  _fogStart: 85
+  _fogEnd: 980
 --- !u!114 &4635417961990837610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5434,43 +5434,77 @@ MonoBehaviour:
   _settings:
     Grade:
       NeutralTonemap: 1
-      BloomThreshold: 0.9
-      BloomIntensity: 0.8
-      BloomScatter: 0.66
-      Contrast: 10
-      Saturation: 6
+      BloomThreshold: 0.94
+      BloomIntensity: 0.78
+      BloomScatter: 0.64
+      Contrast: 12
+      Saturation: 8
       Filter: {r: 1, g: 1, b: 1, a: 1}
       SplitToning: 1
-      SplitShadows: {r: 0.42, g: 0.44, b: 0.6, a: 1}
-      SplitHighlights: {r: 0.6, g: 0.52, b: 0.44, a: 1}
+      SplitShadows: {r: 0.41, g: 0.44, b: 0.62, a: 1}
+      SplitHighlights: {r: 0.62, g: 0.52, b: 0.43, a: 1}
       SplitBalance: 0
-      Vignette: 0.22
-      VignetteColor: {r: 0.04, g: 0.03, b: 0.08, a: 1}
+      Vignette: 0.25
+      VignetteColor: {r: 0.04, g: 0.03, b: 0.09, a: 1}
     FarBlur:
       Enabled: 1
-      Start: 50
-      End: 220
-      Radius: 1
+      Start: 48
+      End: 200
+      Radius: 1.05
     Tints:
     - Objects: Mountains
-      Color: {r: 0.74, g: 0.74, b: 0.84, a: 1}
+      Color: {r: 0.74, g: 0.74, b: 0.88, a: 1}
     - Objects: Hamlet
-      Color: {r: 0.74, g: 0.74, b: 0.84, a: 1}
+      Color: {r: 0.76, g: 0.76, b: 0.86, a: 1}
     - Objects: Viaduct
-      Color: {r: 0.78, g: 0.78, b: 0.86, a: 1}
+      Color: {r: 0.78, g: 0.78, b: 0.88, a: 1}
     - Objects: DistantTrain
-      Color: {r: 0.85, g: 0.84, b: 0.88, a: 1}
-    - Objects: Clouds
       Color: {r: 0.86, g: 0.85, b: 0.9, a: 1}
-    Pools: []
-    Shafts: []
+    - Objects: Clouds
+      Color: {r: 0.84, g: 0.84, b: 0.92, a: 1}
+    Pools:
+    - Position: {x: 6.5, y: 15, z: -2.5}
+      Direction: {x: -0.08, y: -0.96, z: -0.26}
+      Color: {r: 1, g: 0.74, b: 0.42, a: 1}
+      Intensity: 145
+      Range: 44
+      Angle: 64
+      InnerAngle: 30
+    - Position: {x: -9, y: 14, z: -3}
+      Direction: {x: 0.18, y: -0.96, z: 0.22}
+      Color: {r: 1, g: 0.68, b: 0.44, a: 1}
+      Intensity: 105
+      Range: 42
+      Angle: 62
+      InnerAngle: 28
+    Shafts:
+    - Top: {x: 17.5, y: 3.6, z: 1.2}
+      Bottom: {x: 11.5, y: 0, z: -3.5}
+      TopRadius: 0.45
+      BottomRadius: 4.2
+      Color: {r: 1, g: 0.82, b: 0.5, a: 0.12}
+    - Top: {x: -18.8, y: 1.8, z: 4.6}
+      Bottom: {x: -29.5, y: 0.2, z: 4.6}
+      TopRadius: 0.35
+      BottomRadius: 3.6
+      Color: {r: 1, g: 0.88, b: 0.62, a: 0.14}
+    - Top: {x: -4, y: 1.8, z: 2.6}
+      Bottom: {x: -4, y: 0, z: -3.5}
+      TopRadius: 0.9
+      BottomRadius: 3.6
+      Color: {r: 1, g: 0.78, b: 0.44, a: 0.095}
+    - Top: {x: 6.5, y: 1.8, z: 2.6}
+      Bottom: {x: 6.5, y: 0, z: -3.5}
+      TopRadius: 0.9
+      BottomRadius: 3.6
+      Color: {r: 1, g: 0.78, b: 0.44, a: 0.095}
     Dust:
-      Count: 0
-      Center: {x: 0, y: 7, z: 0}
-      Size: {x: 16, y: 11, z: 16}
-      Color: {r: 1, g: 0.92, b: 0.75, a: 0.7}
-      SizeMin: 0.04
-      SizeMax: 0.09
+      Count: 420
+      Center: {x: 0, y: 5.5, z: -1.5}
+      Size: {x: 42, y: 14, z: 24}
+      Color: {r: 1, g: 0.96, b: 0.92, a: 0.66}
+      SizeMin: 0.035
+      SizeMax: 0.075
     Fighters:
       KicksFromKeyLight: 0
       KickA: {r: 1, g: 0.58, b: 0.36, a: 1}
@@ -5478,13 +5512,13 @@ MonoBehaviour:
       KickAStrength: 1.5
       KickB: {r: 0.45, g: 0.58, b: 1, a: 1}
       KickBDirection: {x: 0.42, y: 0.62, z: -0.67}
-      KickBStrength: 1.2
+      KickBStrength: 1.25
       KickPower: 2.6
       Lift: 0.06
-      LampCap: 0
+      LampCap: 1.1
       Ink: 1.6
       InkColor: {r: 0.09, g: 0.094, b: 0.078, a: 1}
-      ContactShadow: 0.4
+      ContactShadow: 0.42
       ContactShadowColor: {r: 0.1, g: 0.08, b: 0.16, a: 1}
       ContactShadowSize: 1.5
 --- !u!1 &664242972501462597

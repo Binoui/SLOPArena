@@ -33,7 +33,7 @@ Material:
     - _Base: 0.42
     - _Cull: 2
     - _FogAmount: 1
-    - _Glow: 1.4
+    - _Glow: 1.45
     - _Shade: 0.35
     - _TimeScale: 1
     m_Colors:

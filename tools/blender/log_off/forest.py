@@ -225,16 +225,24 @@ class Forest:
                     cap_top=False)
 
     def moss(self, m):
+        """Low organic mossy tufts and half-buried forest stones (replaces flat half-sphere buttons)."""
         rng = self.rng
         with geo.state(m, alpha=0.8):
-            for _ in range(24):
+            for _ in range(26):
                 r = rng.uniform(22, 170)
-                x, z = polar(r, rng.uniform(0, 360))
-                size = rng.uniform(1.8, 5.0) * (1.0 if r < 45 else 1.5)
-                y = ground_y(x, z)
-                S.blob(m, (x, y - size * 0.05, z), (size, size * 0.5, size * rng.uniform(0.75, 1.1)),
-                       lambda n, p: geo.mix(P.MOSS_DARK, P.MOSS_LIGHT, max(0.0, n[1]) ** 1.5 * 0.9),
-                       rng, rings=6, segments=12, bump=0.05, floor=y - 0.2, mat=WOOD)
+                cx, cz = polar(r, rng.uniform(0, 360))
+                size = rng.uniform(1.8, 4.6) * (1.0 if r < 45 else 1.45)
+                # Build an irregular multi-lobe low cushion instead of one smooth dome
+                lobes = rng.randint(2, 3)
+                for k in range(lobes):
+                    ox = 0.0 if k == 0 else rng.uniform(-size * 0.65, size * 0.65)
+                    oz = 0.0 if k == 0 else rng.uniform(-size * 0.65, size * 0.65)
+                    x, z = cx + ox, cz + oz
+                    ls = size * (1.0 if k == 0 else rng.uniform(0.5, 0.78))
+                    y = ground_y(x, z)
+                    S.blob(m, (x, y - ls * 0.08, z), (ls * rng.uniform(0.9, 1.35), ls * rng.uniform(0.18, 0.30), ls * rng.uniform(0.75, 1.15)),
+                           lambda n, p: geo.mix(P.MOSS_DARK, P.MOSS, max(0.0, n[1]) ** 1.6 * 0.85),
+                           rng, rings=5, segments=10, bump=0.22, floor=y - 0.25, mat=WOOD)
 
     # ------------------------------------------------------------ undergrowth
     def ferns(self, m):
@@ -481,11 +489,13 @@ class Forest:
             rest = rng.uniform(-loop / 2, loop / 2)
             # Travel wraps while the light is off: see the StageNeon blink and travel encodings.
             phase = (0.25 + rest / loop) % 1.0
-            s = rng.uniform(0.22, 0.34)
+            # Delicate firefly specks (smaller, warm amber-gold so they bloom softly instead of reading as white squares)
+            s = rng.uniform(0.09, 0.16)
+            col = geo.mix(P.FIREFLY, P.EMBER, rng.uniform(0.15, 0.55))
             with geo.state(m, alpha=1.0, anim=(rate, phase), travel=(loop * rate, rest), direction=(dx * loop, dz * loop)):
-                tip = [(x, y + s * 1.3, z), (x, y - s * 1.3, z)]
+                tip = [(x, y + s * 1.1, z), (x, y - s * 1.1, z)]
                 ring = [(x + s, y, z), (x, y, z + s), (x - s, y, z), (x, y, z - s)]
                 for i in range(4):
                     a_, b_ = ring[i], ring[(i + 1) % 4]
-                    geo.oriented(m, [tip[0], a_, b_], ((a_[0] + b_[0]) / 2 - x, 0.6, (a_[2] + b_[2]) / 2 - z), P.FIREFLY, GLOW)
-                    geo.oriented(m, [tip[1], b_, a_], ((a_[0] + b_[0]) / 2 - x, -0.6, (a_[2] + b_[2]) / 2 - z), P.FIREFLY, GLOW)
+                    geo.oriented(m, [tip[0], a_, b_], ((a_[0] + b_[0]) / 2 - x, 0.6, (a_[2] + b_[2]) / 2 - z), col, GLOW)
+                    geo.oriented(m, [tip[1], b_, a_], ((a_[0] + b_[0]) / 2 - x, -0.6, (a_[2] + b_[2]) / 2 - z), col, GLOW)

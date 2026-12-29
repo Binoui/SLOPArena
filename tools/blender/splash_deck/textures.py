@@ -351,10 +351,14 @@ def _s_at_x(pts, s, x_target, side):
     raise ValueError("no hull point at x=%.2f" % x_target)
 
 
-HULL_BANDS = [  # (top y, bottom y, colour) from the deck edge down
+HULL_BANDS = [  # (top y, bottom y, colour) from the deck edge down — traditional layered luzzu bands
     (0.0, -0.30, P.GUNWALE), (-0.30, -0.36, P.SHEER_RED), (-0.36, -1.10, P.SHEER_YELLOW),
-    (-1.10, -1.18, P.SHEER_RED), (-1.18, -1.45, P.RUB_RAIL), (-1.45, -1.62, P.HULL_STRIPE),
-    (-1.62, -10.95, P.HULL_BLUE), (-10.95, -11.22, P.BOOT_TOP), (-11.22, HULL_BOTTOM - 1, P.ANTIFOUL),
+    (-1.10, -1.18, P.SHEER_RED), (-1.18, -1.48, P.RUB_RAIL), (-1.48, -1.66, P.HULL_STRIPE),
+    (-1.66, -5.25, P.HULL_BLUE),
+    # Mid-hull nautical accent band & second rub strake break up the tall hull silhouette cleanly
+    (-5.25, -5.42, P.HULL_STRIPE), (-5.42, -5.78, P.HULL_GREEN), (-5.78, -5.94, P.RUB_RAIL),
+    (-5.94, -10.72, P.HULL_BLUE_DARK), (-10.72, -10.95, P.SHEER_RED),
+    (-10.95, -11.24, P.BOOT_TOP), (-11.24, HULL_BOTTOM - 1, P.ANTIFOUL),
 ]
 
 
@@ -396,6 +400,13 @@ def hull(path, spec=LAYOUT.SPEC, seed=23):
     # Gunwale and rub rail wood grain.
     wood = (YY > -0.30) | ((YB < -1.18) & (YB > -1.45))
     col = np.where(wood[..., None], col * (0.85 + 0.25 * fbm(SS * 1.6, YY * 40, seed + 4, 3))[..., None], col)
+
+    # Soft contact shade beneath the rub rails and gentle curvature shading down to the waterline
+    # so the vertical collision hull reads as a rounded, grounded vessel.
+    under_rub = np.exp(-np.maximum(0.0, -1.48 - YB) / 0.35) * (YB < -1.48)
+    under_mid = np.exp(-np.maximum(0.0, -5.94 - YB) / 0.38) * (YB < -5.94)
+    belly_shade = _smooth(-5.5, -10.8, YB) * (YB > -10.95)
+    col *= (1.0 - 0.24 * under_rub - 0.20 * under_mid - 0.16 * belly_shade)[..., None]
 
     # Paint wear: chips near the gunwale and the rub rail, grime above the waterline.
     chips = _smooth(0.68, 0.76, fbm(SS * 3.2, YY * 3.2, seed + 5, 4)) * (_smooth(-3.0, -0.4, YB) * (YY < -0.36))

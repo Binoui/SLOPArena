@@ -73,25 +73,43 @@ PRESENTATION = {
     }},
     "lights": [
         # Late-morning sun from the east-south-east, on the bearing of the sky's sun disc.
+        # Slightly moderated so the StageLook deck spotlight gives warm golden hierarchy without clipping.
         {"name": "Morning Sun", "type": "directional", "sun": {"azimuth": BAY.SUN_AZIMUTH, "elevation": BAY.SUN_ELEVATION},
-         "color": [1, 0.96, 0.88], "intensity": 1.3, "shadows": "soft", "shadowStrength": 0.7},
+         "color": [1, 0.95, 0.85], "intensity": 1.12, "shadows": "soft", "shadowStrength": 0.72},
         # Soft sky bounce over the deck keeps the shaded side of fighters readable.
-        {"name": "Deck Sky Fill", "type": "point", "position": [2.5, 24, -6], "color": [0.82, 0.9, 1], "intensity": 0.55, "range": 60},
+        {"name": "Deck Sky Fill", "type": "point", "position": [2.5, 24, -6], "color": [0.80, 0.90, 1], "intensity": 0.48, "range": 60},
     ],
-    # Clear morning: blue sky light, warm ground bounce, pale sea haze towards the horizon.
-    "atmosphere": {"background": [0.62, 0.78, 0.94], "ambientSky": [0.70, 0.80, 0.95], "ambientGround": [0.56, 0.50, 0.42],
-                   "ambientIntensity": 1, "fog": True, "fogColor": [0.80, 0.87, 0.92], "fogStart": 170, "fogEnd": 1500},
-    # A bright stage changes little (owner pick 2026-11-10): a light grade, the bay a touch paler and softer
-    # than the boat, sun and sky on the fighters' edges.
+    # Clear Mediterranean morning: blue sky light, warm deck bounce, airy coastal mist separating the shore.
+    "atmosphere": {"background": [0.60, 0.78, 0.94], "ambientSky": [0.68, 0.79, 0.95], "ambientGround": [0.54, 0.47, 0.38],
+                   "ambientIntensity": 1, "fog": True, "fogColor": [0.81, 0.88, 0.93], "fogStart": 135, "fogEnd": 1350},
+    # Sunlit Mediterranean morning: golden sun pool on the teak deck, subtle sunbeam shafts and sea-breeze
+    # motes, while the village and hills recede into softer coastal mist.
     "look": {
-        "grade": {"tonemap": "neutral", "bloomThreshold": 1.0, "bloomIntensity": 0.35, "bloomScatter": 0.6, "contrast": 8, "saturation": 6,
-                  "filter": [1.0, 0.985, 0.96], "splitShadows": [0.46, 0.50, 0.56], "splitHighlights": [0.56, 0.52, 0.46],
-                  "splitBalance": 0, "vignette": 0.14, "vignetteColor": [0.04, 0.06, 0.10]},
-        "farBlur": {"start": 70, "end": 260, "radius": 0.8},
-        "tints": {name: SHORE_TINT for name in SHORE},
-        "fighters": {"kickA": {"color": [1.0, 0.93, 0.78], "direction": [0.75, 0.59, -0.3], "strength": 1.2},
-                     "kickB": {"color": [0.62, 0.80, 1.0], "direction": [-0.7, 0.3, 0.4], "strength": 0.9},
-                     "kickPower": 2.6, "lift": 0.04,
-                     "contactShadow": 0.3, "contactShadowColor": [0.10, 0.12, 0.22]},
+        "grade": {"tonemap": "neutral", "bloomThreshold": 1.02, "bloomIntensity": 0.38, "bloomScatter": 0.62, "contrast": 10, "saturation": 8,
+                  "filter": [1.0, 0.985, 0.955], "splitShadows": [0.45, 0.50, 0.57], "splitHighlights": [0.58, 0.53, 0.45],
+                  "splitBalance": 0, "vignette": 0.16, "vignetteColor": [0.04, 0.06, 0.11]},
+        "farBlur": {"start": 66, "end": 230, "radius": 0.9},
+        "tints": {name: [0.86, 0.89, 0.95] for name in SHORE},
+        "pools": [
+            {"position": [8, 22, -4], "direction": [-0.25, -0.94, 0.22], "color": [1.0, 0.94, 0.80],
+             "intensity": 250, "range": 54, "angle": 66, "innerAngle": 34},
+        ],
+        "shafts": [
+            {"top": [24, 24, -10], "bottom": [4, 0.0, 1.0], "topRadius": 2.0, "bottomRadius": 9.0, "color": [1.0, 0.96, 0.84], "strength": 0.085},
+            {"top": [16, 24, -14], "bottom": [-6, 0.0, 0.0], "topRadius": 1.8, "bottomRadius": 8.0, "color": [1.0, 0.96, 0.84], "strength": 0.065},
+        ],
+        "dust": {"count": 220, "center": [2, 5.5, 0], "size": [36, 10, 22], "color": [1.0, 0.98, 0.90, 0.42],
+                 "sizeMin": 0.03, "sizeMax": 0.06},
+        "fighters": {"kickA": {"color": [1.0, 0.92, 0.76], "direction": [0.75, 0.59, -0.3], "strength": 1.25},
+                     "kickB": {"color": [0.60, 0.80, 1.0], "direction": [-0.7, 0.3, 0.4], "strength": 0.95},
+                     "kickPower": 2.6, "lift": 0.04, "lampCap": 1.05,
+                     "contactShadow": 0.34, "contactShadowColor": [0.09, 0.12, 0.22]},
     },
+    "cameras": [
+        {"name": "thumbnail", "position": [24, 11.8, -34], "target": [-4.0, 0.6, 5.0], "fov": 45},
+        {"name": "deck-low", "position": [-4.0, 2.8, -16.5], "target": [3.0, 1.2, 2.0], "fov": 46},
+        {"name": "bow-hero", "position": [29, 7.5, -16], "target": [2.0, -1.5, 2.0], "fov": 46},
+        {"name": "recovery-port", "position": [6, -2.5, 25], "target": [2.0, -6.0, 8.0], "fov": 52},
+        {"name": "village-view", "position": [16, 8.0, -12], "target": [-80, 12, 10], "fov": 46},
+    ],
 }

@@ -78,9 +78,9 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 2
-  m_Color: {r: 1, g: 0.92, b: 0.8, a: 1}
-  m_Intensity: 1.6
-  m_Range: 75
+  m_Color: {r: 1, g: 0.92, b: 0.78, a: 1}
+  m_Intensity: 1.5
+  m_Range: 78
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -175,9 +175,9 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 2
-  m_Color: {r: 1, g: 0.84, b: 0.62, a: 1}
-  m_Intensity: 1.5
-  m_Range: 18
+  m_Color: {r: 1, g: 0.82, b: 0.58, a: 1}
+  m_Intensity: 1.8
+  m_Range: 22
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -273,8 +273,8 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 1, g: 0.94, b: 0.86, a: 1}
-  m_Intensity: 0.6
-  m_Range: 60
+  m_Intensity: 0.45
+  m_Range: 58
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -352,7 +352,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3355489812430207667}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.067225985, y: 0.84983414, z: -0.51063186, w: 0.111882836}
+  m_LocalRotation: {x: 0.061278366, y: 0.87539387, z: -0.4654552, w: 0.11524784}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -369,8 +369,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 1
-  m_Color: {r: 1, g: 0.94, b: 0.84, a: 1}
-  m_Intensity: 0.95
+  m_Color: {r: 1, g: 0.93, b: 0.8, a: 1}
+  m_Intensity: 0.82
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -379,7 +379,7 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 0.55
+    m_Strength: 0.62
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -472,13 +472,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _background: {r: 0.62, g: 0.78, b: 0.96, a: 1}
-  _ambientSky: {r: 0.8, g: 0.86, b: 0.96, a: 1}
-  _ambientGround: {r: 0.62, g: 0.52, b: 0.42, a: 1}
-  _ambientIntensity: 0.9
+  _ambientSky: {r: 0.72, g: 0.8, b: 0.94, a: 1}
+  _ambientGround: {r: 0.54, g: 0.44, b: 0.36, a: 1}
+  _ambientIntensity: 0.88
   _fog: 1
   _fogColor: {r: 0.8, g: 0.88, b: 0.97, a: 1}
-  _fogStart: 400
-  _fogEnd: 3600
+  _fogStart: 360
+  _fogEnd: 3400
 --- !u!114 &1267934008538404086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -493,68 +493,90 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _settings:
     Grade:
-      NeutralTonemap: 0
+      NeutralTonemap: 1
       BloomThreshold: 1
-      BloomIntensity: 0.4
-      BloomScatter: 0.6
-      Contrast: 8
-      Saturation: 6
-      Filter: {r: 1, g: 0.985, b: 0.96, a: 1}
-      SplitToning: 0
-      SplitShadows: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-      SplitHighlights: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+      BloomIntensity: 0.45
+      BloomScatter: 0.62
+      Contrast: 10
+      Saturation: 8
+      Filter: {r: 1, g: 0.985, b: 0.955, a: 1}
+      SplitToning: 1
+      SplitShadows: {r: 0.46, g: 0.48, b: 0.56, a: 1}
+      SplitHighlights: {r: 0.58, g: 0.53, b: 0.45, a: 1}
       SplitBalance: 0
-      Vignette: 0.16
-      VignetteColor: {r: 0.1, g: 0.07, b: 0.06, a: 1}
+      Vignette: 0.19
+      VignetteColor: {r: 0.1, g: 0.06, b: 0.06, a: 1}
     FarBlur:
       Enabled: 1
-      Start: 45
-      End: 160
-      Radius: 0.9
+      Start: 44
+      End: 145
+      Radius: 0.95
     Tints:
     - Objects: Room Walls
-      Color: {r: 0.88, g: 0.89, b: 0.93, a: 1}
+      Color: {r: 0.79, g: 0.81, b: 0.88, a: 1}
     - Objects: Room Floor
-      Color: {r: 0.88, g: 0.89, b: 0.93, a: 1}
+      Color: {r: 0.84, g: 0.83, b: 0.86, a: 1}
     - Objects: Ceiling
-      Color: {r: 0.88, g: 0.89, b: 0.93, a: 1}
+      Color: {r: 0.79, g: 0.81, b: 0.88, a: 1}
     - Objects: Art Corner
-      Color: {r: 0.88, g: 0.89, b: 0.93, a: 1}
+      Color: {r: 0.79, g: 0.81, b: 0.88, a: 1}
     - Objects: Bunk Corner
-      Color: {r: 0.88, g: 0.89, b: 0.93, a: 1}
+      Color: {r: 0.79, g: 0.81, b: 0.88, a: 1}
     - Objects: Play Corner
-      Color: {r: 0.88, g: 0.89, b: 0.93, a: 1}
+      Color: {r: 0.79, g: 0.81, b: 0.88, a: 1}
     - Objects: Wall Decals
-      Color: {r: 0.88, g: 0.89, b: 0.93, a: 1}
+      Color: {r: 0.79, g: 0.81, b: 0.88, a: 1}
     - Objects: Toy Train
-      Color: {r: 0.88, g: 0.89, b: 0.93, a: 1}
+      Color: {r: 0.86, g: 0.86, b: 0.9, a: 1}
     - Objects: Garden
-      Color: {r: 0.9, g: 0.92, b: 0.96, a: 1}
+      Color: {r: 0.86, g: 0.9, b: 0.96, a: 1}
     - Objects: Garden Far
-      Color: {r: 0.9, g: 0.92, b: 0.96, a: 1}
-    Pools: []
-    Shafts: []
+      Color: {r: 0.88, g: 0.91, b: 0.96, a: 1}
+    Pools:
+    - Position: {x: 2, y: 22, z: 16}
+      Direction: {x: -0.08, y: -0.82, z: -0.56}
+      Color: {r: 1, g: 0.92, b: 0.76, a: 1}
+      Intensity: 300
+      Range: 52
+      Angle: 60
+      InnerAngle: 28
+    Shafts:
+    - Top: {x: -11, y: 23, z: 44}
+      Bottom: {x: -5, y: 0, z: 1}
+      TopRadius: 2.8
+      BottomRadius: 8.5
+      Color: {r: 1, g: 0.94, b: 0.78, a: 0.17}
+    - Top: {x: 2, y: 25, z: 44}
+      Bottom: {x: 1, y: 1.5, z: 0}
+      TopRadius: 3
+      BottomRadius: 9
+      Color: {r: 1, g: 0.94, b: 0.78, a: 0.15}
+    - Top: {x: 14, y: 22, z: 44}
+      Bottom: {x: 7, y: 0, z: -2}
+      TopRadius: 2.6
+      BottomRadius: 8
+      Color: {r: 1, g: 0.94, b: 0.78, a: 0.12}
     Dust:
-      Count: 0
-      Center: {x: 0, y: 7, z: 0}
-      Size: {x: 16, y: 11, z: 16}
-      Color: {r: 1, g: 0.92, b: 0.75, a: 0.7}
-      SizeMin: 0.04
-      SizeMax: 0.09
+      Count: 340
+      Center: {x: 0, y: 7.5, z: 4}
+      Size: {x: 30, y: 14, z: 30}
+      Color: {r: 1, g: 0.96, b: 0.84, a: 0.56}
+      SizeMin: 0.035
+      SizeMax: 0.075
     Fighters:
       KicksFromKeyLight: 0
-      KickA: {r: 1, g: 0.92, b: 0.76, a: 1}
+      KickA: {r: 1, g: 0.91, b: 0.74, a: 1}
       KickADirection: {x: -0.12, y: 0.88, z: 0.45}
-      KickAStrength: 1.2
-      KickB: {r: 0.7, g: 0.82, b: 1, a: 1}
+      KickAStrength: 1.25
+      KickB: {r: 0.68, g: 0.8, b: 1, a: 1}
       KickBDirection: {x: 0.3, y: 0.3, z: -0.85}
-      KickBStrength: 0.9
+      KickBStrength: 0.95
       KickPower: 2.6
       Lift: 0.04
-      LampCap: 0
+      LampCap: 1.05
       Ink: 1.6
       InkColor: {r: 0.09, g: 0.094, b: 0.078, a: 1}
-      ContactShadow: 0.35
+      ContactShadow: 0.38
       ContactShadowColor: {r: 0.16, g: 0.1, b: 0.08, a: 1}
       ContactShadowSize: 1.5
 --- !u!1 &6352950156322540413
@@ -599,8 +621,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 2
-  m_Color: {r: 0.88, g: 0.93, b: 1, a: 1}
-  m_Intensity: 0.8
+  m_Color: {r: 0.84, g: 0.9, b: 1, a: 1}
+  m_Intensity: 0.52
   m_Range: 95
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -662,6 +684,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8407304393407023857}
     m_Modifications:
+    - target: {fileID: -9072924598672138104, guid: a52b7b8a25d1afb89bb806ba2bfc06ad, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -9072924598672138104, guid: a52b7b8a25d1afb89bb806ba2bfc06ad, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a52b7b8a25d1afb89bb806ba2bfc06ad, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

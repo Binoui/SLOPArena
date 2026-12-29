@@ -49,8 +49,8 @@ def bin_ribs(m, footprint, top, support):
                    [P.BIN_DARK, P.BIN_DARK, P.BIN_RIB, P.BIN_RIB], MAT)
 
 
-def house(m):
-    """Plank walls, a framed arch door to the gap, a round window and a roof trim."""
+def house(m, glow=None):
+    """Plank walls, shingle roof bands, warm-lit arch door and round window."""
     x0, x1, _, top, z0, z1 = L.SPEC['house']
     faces = [((x0, z0), (x1, z0), (0, -1)), ((x1, z0), (x1, z1), (1, 0)),
              ((x1, z1), (x0, z1), (0, 1)), ((x0, z1), (x0, z0), (-1, 0))]
@@ -63,24 +63,41 @@ def house(m):
             pb = (ax + (bx - ax) * t1 + nx * EPS, az + (bz - az) * t1 + nz * EPS)
             shade = (P.HOUSE, P.HOUSE_PLANK)[i % 2]
             m.poly([(pa[0], 0.0, pa[1]), (pb[0], 0.0, pb[1]), (pb[0], top, pb[1]), (pa[0], top, pa[1])], shade, MAT)
-    # Roof trim: a darker band round the top edge, flush on the roof.
+    # Flush wood plank bands across the roof + lighter perimeter trim.
     y = top + EPS
     inset = 0.5
     for (ax, az, bx, bz) in ((x0, z0, x1, z0 + inset), (x0, z1 - inset, x1, z1),
                              (x0, z0, x0 + inset, z1), (x1 - inset, z0, x1, z1)):
         m.poly([(ax, y, az), (ax, y, bz), (bx, y, bz), (bx, y, az)], P.HOUSE_TRIM, MAT)
-    # Door on the east face, towards the gap: a light frame round a dark arch.
+    # Alternating timber roof slats inside the trim (strictly flush at y = top + EPS)
+    slats = 7
+    for i in range(slats):
+        za = z0 + inset + (z1 - z0 - 2 * inset) * i / slats
+        zb = z0 + inset + (z1 - z0 - 2 * inset) * (i + 1) / slats - 0.04
+        col = P.HOUSE_ROOF if i % 2 == 0 else (0.64, 0.29, 0.10)
+        m.poly([(x0 + inset, y, za), (x0 + inset, y, zb), (x1 - inset, y, zb), (x1 - inset, y, za)], col, MAT)
+    # Door on the east face, towards the gap: warm cozy lantern glow peeking from inside.
     zc = (z0 + z1) / 2
     for w, h, color, off in ((1.85, 3.35, P.HOUSE_TRIM, 2 * EPS), (1.5, 3.0, P.HOUSE_DOOR, 3 * EPS)):
         arc = [(x1 + off, h - w + w * math.sin(a), zc - w * math.cos(a)) for a in [k * math.pi / 12 for k in range(13)]]
         m.poly([(x1 + off, 0.0, zc - w)] + arc + [(x1 + off, 0.0, zc + w)], color, MAT)
-    # Round window on the south face with a cross frame.
+    if glow is not None:
+        w, h, off = 1.24, 2.72, 3.6 * EPS
+        arc = [(x1 + off, h - w + w * math.sin(a), zc - w * math.cos(a)) for a in [k * math.pi / 12 for k in range(13)]]
+        glow.alpha = 0.62
+        glow.poly([(x1 + off, 0.05, zc - w)] + arc + [(x1 + off, 0.05, zc + w)], (0.94, 0.56, 0.20), 'HH_Glow')
+    # Round window on the south face with warm interior glow + cross frame.
     cx, cy = (x0 + x1) / 2 - 1.5, 2.3
     for r, color, off in ((1.35, P.HOUSE_TRIM, 2 * EPS), (1.05, P.HOUSE_DOOR, 3 * EPS)):
         m.poly([(cx + r * math.cos(a), cy + r * math.sin(a), z0 - off)
                 for a in [k * 2 * math.pi / 16 for k in range(16)]], color, MAT)
+    if glow is not None:
+        r, off = 1.00, 3.5 * EPS
+        glow.alpha = 0.68
+        glow.poly([(cx + r * math.cos(a), cy + r * math.sin(a), z0 - off)
+                   for a in [k * 2 * math.pi / 16 for k in range(16)]], (1.0, 0.72, 0.28), 'HH_Glow')
     for a, b in (((cx - 1.05, cy), (cx + 1.05, cy)), ((cx, cy - 1.05), (cx, cy + 1.05))):
-        _ribbon(m, a, b, 0.18, lambda u, v: (u, v, z0 - 4 * EPS), P.HOUSE_TRIM)
+        _ribbon(m, a, b, 0.18, lambda u, v: (u, v, z0 - 4.5 * EPS), P.HOUSE_TRIM)
 
 
 def bowl(m):

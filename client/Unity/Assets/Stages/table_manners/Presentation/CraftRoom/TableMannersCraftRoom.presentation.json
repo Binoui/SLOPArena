@@ -35,9 +35,9 @@
    "shader": "SLOPArena/StageVertexLit",
    "baseMap": "TableMannersAtlas.png",
    "baseColor": [
-    0.5,
-    0.5,
-    0.5,
+    0.54,
+    0.53,
+    0.52,
     1
    ],
    "textures": {
@@ -45,10 +45,10 @@
    },
    "floats": {
     "_DetailScale": 0.6,
-    "_DetailStrength": 0.22,
-    "_Wrap": 0.4,
-    "_Specular": 0.08,
-    "_Gloss": 20,
+    "_DetailStrength": 0.24,
+    "_Wrap": 0.36,
+    "_Specular": 0.025,
+    "_Gloss": 16,
     "_Emission": 0,
     "_Wind": 0,
     "_WindFrequency": 1.1,
@@ -57,9 +57,9 @@
    },
    "colors": {
     "_ShadowTint": [
-     0.78,
-     0.74,
-     0.88
+     0.7,
+     0.66,
+     0.84
     ]
    },
    "vectors": {
@@ -80,9 +80,9 @@
    "shader": "SLOPArena/StageVertexLit",
    "baseMap": "TableMannersAtlas.png",
    "baseColor": [
-    0.5,
-    0.5,
-    0.5,
+    0.54,
+    0.53,
+    0.52,
     1
    ],
    "textures": {
@@ -90,10 +90,10 @@
    },
    "floats": {
     "_DetailScale": 0.6,
-    "_DetailStrength": 0.22,
-    "_Wrap": 0.4,
-    "_Specular": 0.08,
-    "_Gloss": 20,
+    "_DetailStrength": 0.24,
+    "_Wrap": 0.36,
+    "_Specular": 0.025,
+    "_Gloss": 16,
     "_Emission": 0,
     "_Wind": 0.45,
     "_WindFrequency": 1.1,
@@ -102,9 +102,9 @@
    },
    "colors": {
     "_ShadowTint": [
-     0.78,
-     0.74,
-     0.88
+     0.7,
+     0.66,
+     0.84
     ]
    },
    "vectors": {
@@ -201,18 +201,18 @@
    "name": "Window Sun",
    "type": "directional",
    "rotation": [
-    62,
+    56,
     165,
     0
    ],
    "color": [
     1,
-    0.94,
-    0.84
+    0.93,
+    0.8
    ],
-   "intensity": 0.95,
+   "intensity": 0.82,
    "shadows": "soft",
-   "shadowStrength": 0.55
+   "shadowStrength": 0.62
   },
   {
    "name": "Window Glow",
@@ -225,10 +225,10 @@
    "color": [
     1,
     0.92,
-    0.8
+    0.78
    ],
-   "intensity": 1.6,
-   "range": 75,
+   "intensity": 1.5,
+   "range": 78,
    "shadowStrength": 0
   },
   {
@@ -244,8 +244,8 @@
     0.94,
     0.86
    ],
-   "intensity": 0.6,
-   "range": 60,
+   "intensity": 0.45,
+   "range": 58,
    "shadowStrength": 0
   },
   {
@@ -257,11 +257,11 @@
     -40
    ],
    "color": [
-    0.88,
-    0.93,
+    0.84,
+    0.9,
     1
    ],
-   "intensity": 0.8,
+   "intensity": 0.52,
    "range": 95,
    "shadowStrength": 0
   },
@@ -275,11 +275,11 @@
    ],
    "color": [
     1,
-    0.84,
-    0.62
+    0.82,
+    0.58
    ],
-   "intensity": 1.5,
-   "range": 18,
+   "intensity": 1.8,
+   "range": 22,
    "shadowStrength": 0
   }
  ],
@@ -290,119 +290,309 @@
    0.96
   ],
   "ambientSky": [
+   0.72,
    0.8,
-   0.86,
-   0.96
+   0.94
   ],
   "ambientGround": [
-   0.62,
-   0.52,
-   0.42
+   0.54,
+   0.44,
+   0.36
   ],
-  "ambientIntensity": 0.9,
+  "ambientIntensity": 0.88,
   "fog": true,
   "fogColor": [
    0.8,
    0.88,
    0.97
   ],
-  "fogStart": 400,
-  "fogEnd": 3600
+  "fogStart": 360,
+  "fogEnd": 3400
  },
+ "cameras": [
+  {
+   "name": "thumbnail",
+   "position": [
+    -18.5,
+    13.0,
+    -25.5
+   ],
+   "target": [
+    1.0,
+    1.5,
+    6.0
+   ],
+   "fov": 46
+  },
+  {
+   "name": "cake-low",
+   "position": [
+    -9.5,
+    3.2,
+    -13.5
+   ],
+   "target": [
+    0.0,
+    1.3,
+    0.0
+   ],
+   "fov": 46
+  },
+  {
+   "name": "window-sun",
+   "position": [
+    0.0,
+    5.5,
+    -18.5
+   ],
+   "target": [
+    0.0,
+    4.0,
+    32.0
+   ],
+   "fov": 48
+  },
+  {
+   "name": "bunk-corner",
+   "position": [
+    -12.0,
+    6.0,
+    -14.0
+   ],
+   "target": [
+    38.0,
+    4.0,
+    26.0
+   ],
+   "fov": 48
+  },
+  {
+   "name": "recovery-edge",
+   "position": [
+    22.0,
+    -4.5,
+    -16.0
+   ],
+   "target": [
+    10.0,
+    -7.5,
+    -6.0
+   ],
+   "fov": 52
+  }
+ ],
  "look": {
   "grade": {
+   "tonemap": "neutral",
    "bloomThreshold": 1.0,
-   "bloomIntensity": 0.4,
-   "bloomScatter": 0.6,
-   "contrast": 8,
-   "saturation": 6,
+   "bloomIntensity": 0.45,
+   "bloomScatter": 0.62,
+   "contrast": 10,
+   "saturation": 8,
    "filter": [
     1.0,
     0.985,
-    0.96
+    0.955
    ],
-   "vignette": 0.16,
+   "splitShadows": [
+    0.46,
+    0.48,
+    0.56
+   ],
+   "splitHighlights": [
+    0.58,
+    0.53,
+    0.45
+   ],
+   "splitBalance": 0,
+   "vignette": 0.19,
    "vignetteColor": [
     0.1,
-    0.07,
+    0.06,
     0.06
    ]
   },
   "farBlur": {
-   "start": 45,
-   "end": 160,
-   "radius": 0.9
+   "start": 44,
+   "end": 145,
+   "radius": 0.95
   },
   "tints": {
    "Room Walls": [
-    0.88,
-    0.89,
-    0.93
+    0.79,
+    0.81,
+    0.88
    ],
    "Room Floor": [
-    0.88,
-    0.89,
-    0.93
+    0.84,
+    0.83,
+    0.86
    ],
    "Ceiling": [
-    0.88,
-    0.89,
-    0.93
+    0.79,
+    0.81,
+    0.88
    ],
    "Art Corner": [
-    0.88,
-    0.89,
-    0.93
+    0.79,
+    0.81,
+    0.88
    ],
    "Bunk Corner": [
-    0.88,
-    0.89,
-    0.93
+    0.79,
+    0.81,
+    0.88
    ],
    "Play Corner": [
-    0.88,
-    0.89,
-    0.93
+    0.79,
+    0.81,
+    0.88
    ],
    "Wall Decals": [
-    0.88,
-    0.89,
-    0.93
+    0.79,
+    0.81,
+    0.88
    ],
    "Toy Train": [
-    0.88,
-    0.89,
-    0.93
+    0.86,
+    0.86,
+    0.9
    ],
    "Garden": [
+    0.86,
     0.9,
-    0.92,
     0.96
    ],
    "Garden Far": [
-    0.9,
-    0.92,
+    0.88,
+    0.91,
     0.96
    ]
+  },
+  "pools": [
+   {
+    "position": [
+     2,
+     22,
+     16
+    ],
+    "direction": [
+     -0.08,
+     -0.82,
+     -0.56
+    ],
+    "color": [
+     1.0,
+     0.92,
+     0.76
+    ],
+    "intensity": 300,
+    "range": 52,
+    "angle": 60,
+    "innerAngle": 28
+   }
+  ],
+  "shafts": [
+   {
+    "top": [
+     -11,
+     23,
+     44
+    ],
+    "bottom": [
+     -5,
+     0.0,
+     1
+    ],
+    "topRadius": 2.8,
+    "bottomRadius": 8.5,
+    "color": [
+     1.0,
+     0.94,
+     0.78
+    ],
+    "strength": 0.17
+   },
+   {
+    "top": [
+     2,
+     25,
+     44
+    ],
+    "bottom": [
+     1,
+     1.5,
+     0
+    ],
+    "topRadius": 3.0,
+    "bottomRadius": 9.0,
+    "color": [
+     1.0,
+     0.94,
+     0.78
+    ],
+    "strength": 0.15
+   },
+   {
+    "top": [
+     14,
+     22,
+     44
+    ],
+    "bottom": [
+     7,
+     0.0,
+     -2
+    ],
+    "topRadius": 2.6,
+    "bottomRadius": 8.0,
+    "color": [
+     1.0,
+     0.94,
+     0.78
+    ],
+    "strength": 0.12
+   }
+  ],
+  "dust": {
+   "count": 340,
+   "center": [
+    0,
+    7.5,
+    4
+   ],
+   "size": [
+    30,
+    14,
+    30
+   ],
+   "color": [
+    1.0,
+    0.96,
+    0.84,
+    0.56
+   ],
+   "sizeMin": 0.035,
+   "sizeMax": 0.075
   },
   "fighters": {
    "kickA": {
     "color": [
      1.0,
-     0.92,
-     0.76
+     0.91,
+     0.74
     ],
     "direction": [
      -0.12,
      0.88,
      0.45
     ],
-    "strength": 1.2
+    "strength": 1.25
    },
    "kickB": {
     "color": [
-     0.7,
-     0.82,
+     0.68,
+     0.8,
      1.0
     ],
     "direction": [
@@ -410,11 +600,12 @@
      0.3,
      -0.85
     ],
-    "strength": 0.9
+    "strength": 0.95
    },
    "kickPower": 2.6,
    "lift": 0.04,
-   "contactShadow": 0.35,
+   "lampCap": 1.05,
+   "contactShadow": 0.38,
    "contactShadowColor": [
     0.16,
     0.1,

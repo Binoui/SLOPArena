@@ -2,10 +2,10 @@
  "generator": "tools/blender/after_hours/build.py",
  "seed": 20261016,
  "source": "client/Unity/Assets/Stages/after_hours/after_hours.unity",
- "sourceSha256": "65556307885740296b61000d4d6e06b8a2f387591210a30784fa3a3f59938fb5",
+ "sourceSha256": "3ed6e5bfb430d7f776d7e5f9619768be3968cc41ff51c567bb433c3dbfac2b91",
  "arena": "data/arenas/after_hours.arena",
- "arenaSha256": "4c3bd540b9ed3af510976f4a14328c51617daab85a37f03d7c456ecaab5b8c5d",
- "blender": "5.2.2 LTS",
+ "arenaSha256": "a1820040c17f5b3d876f9deba7567c7282179bef5b0dfb913f0718b35a9ec4d9",
+ "blender": "5.3.1",
  "materials": [
   "AH_Build",
   "AH_Night",
@@ -23,5 +23,6 @@
   "Club Tower",
   "Sky"
  ],
+ "geometryDigest": "2c86caf75f56063f90827313c1d7de320e3ee266b4c00d1bd61849d8d617fdfa",
  "problems": 0
 }

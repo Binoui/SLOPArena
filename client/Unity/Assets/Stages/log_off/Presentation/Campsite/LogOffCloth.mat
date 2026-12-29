@@ -37,7 +37,7 @@ Material:
     - _DetailScale: 0.45
     - _DetailStrength: 0.12
     - _Emission: 0
-    - _Gloss: 24
+    - _Gloss: 20
     - _ReceiveShadowsOff: 0
     - _Specular: 0
     - _Wind: 0.35
@@ -45,7 +45,7 @@ Material:
     - _Wrap: 0.5
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowTint: {r: 0.62, g: 0.56, b: 0.78, a: 1}
+    - _ShadowTint: {r: 0.56, g: 0.5, b: 0.76, a: 1}
     - _WindDirection: {r: 1, g: 0, b: 0.35, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

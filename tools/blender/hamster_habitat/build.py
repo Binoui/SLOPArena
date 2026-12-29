@@ -39,7 +39,7 @@ TM_ATLAS = L.REPO / 'client/Unity/Assets/Stages/table_manners/Presentation/Craft
 ANCHORS = {'Camera See-Through Thin Walls': (0.0, 0.0, 0.0)}  # CameraObstruction.SeeThroughMarker
 DEFAULT_OUT = '/tmp/hamster-habitat-generated'
 DEFAULT_REPORT = L.REPO / '.stage-authoring-cache/hamster_habitat/art'
-NO_AO = {'Low Tube Glass', 'High Tube Glass', 'Wheel', 'Bedroom Glow', 'Hamster Glints', 'Bedroom', 'Bedroom Clutter', 'Bins', 'Hamster'}
+NO_AO = {'Low Tube Glass', 'High Tube Glass', 'Wheel', 'Bedroom Glow', 'Hamster Glints', 'House Glow', 'Bedroom', 'Bedroom Clutter', 'Bins', 'Hamster'}
 
 
 class Build:
@@ -51,7 +51,8 @@ class Build:
     def group(self, name, role, mat=MAT):
         if name not in self.groups:
             self.groups[name] = geo.Mesh(name, [mat])
-            self.groups[name].alpha = 0
+            # StageVertexLit uses vertex alpha as the triplanar detail mask; keep 0 for Glow/Glass/Toon.
+            self.groups[name].alpha = 0.7 if mat in (MAT, SHAVINGS, POSTERS) else 0.0
             self.roles[name] = role
         return self.groups[name]
 
@@ -159,8 +160,9 @@ def bin_cage(b, name, footprint, top, support):
 
 def house(b, tris):
     m = b.group('House', 'surface')
+    glow = b.group('House Glow', 'surface', GLOW)
     solid(m, tris, P.HOUSE, P.HOUSE_ROOF)
-    details.house(m)
+    details.house(m, glow)
 
 
 def bowl(b, tris):
@@ -214,23 +216,68 @@ def write_png(path, width, height, pixel):
                            + chunk(b'IDAT', zlib.compress(bytes(rows), 9)) + chunk(b'IEND', b''))
 
 
-def shavings_png(path, size=256):
-    """Tileable wood-shaving chips: overlapping light curls on a warm base, wrapped at the edges."""
+def shavings_png(path, size=1024):
+    """Crisp tileable pine-shaving bedding: layered curled wood chips, dark pockets and grain."""
+    import numpy as np
+    from PIL import Image, ImageDraw
     rng = random.Random(9)
-    base = [[[c * 0.82 for c in P.SHAVINGS] for _ in range(size)] for _ in range(size)]
-    for _ in range(900):
-        cx, cy = rng.uniform(0, size), rng.uniform(0, size)
-        length, width, angle = rng.uniform(8, 20), rng.uniform(2.5, 5), rng.uniform(0, math.pi)
-        shade = rng.uniform(0.85, 1.18)
-        ca, sa = math.cos(angle), math.sin(angle)
-        for u in range(int(-length), int(length) + 1):
-            for v in range(int(-width), int(width) + 1):
-                if (u / length) ** 2 + (v / width) ** 2 > 1:
-                    continue
-                x, y = int(cx + u * ca - v * sa) % size, int(cy + u * sa + v * ca) % size
-                edge = 0.9 if abs(v) > width * 0.6 else 1.0
-                base[y][x] = [min(1.0, c * shade * edge) for c in P.SHAVINGS]
-    write_png(path, size, size, lambda x, y: bytes(int(255 * c) for c in base[y][x]))
+    # Warm textured wood-dust bed underneath the curled chips
+    n_rng = np.random.default_rng(9)
+    noise = n_rng.standard_normal((size, size))
+    f = np.fft.fft2(noise)
+    fy = np.fft.fftfreq(size)[:, None]
+    fx = np.fft.fftfreq(size)[None, :]
+    r = np.sqrt(fx * fx + fy * fy) + 1.0 / size
+    bed = np.real(np.fft.ifft2(f / r ** 0.95))
+    bed = (bed - bed.mean()) / (bed.std() + 1e-9)
+    base_rgb = np.zeros((size, size, 3), dtype=np.float32)
+    for c in range(3):
+        base_rgb[:, :, c] = np.clip(P.SHAVINGS[c] * (0.64 + 0.08 * bed), 0.0, 1.0)
+    img = Image.fromarray((base_rgb * 255).astype(np.uint8), 'RGB')
+    draw = ImageDraw.Draw(img)
+    # Layer 3 passes: deep shaded chips -> mid golden chips -> bright curled top shavings
+    passes = [
+        (1600, (18, 42), (6, 13), (0.62, 0.84)),
+        (1800, (14, 34), (5, 11), (0.84, 1.06)),
+        (1100, (12, 28), (4, 9), (1.04, 1.24)),
+    ]
+    for count, (l0, l1), (w0, w1), (s0, s1) in passes:
+        for _ in range(count):
+            cx, cy = rng.uniform(0, size), rng.uniform(0, size)
+            length, width = rng.uniform(l0, l1), rng.uniform(w0, w1)
+            angle = rng.uniform(0, math.pi)
+            shade = rng.uniform(s0, s1)
+            warm = rng.uniform(0.95, 1.06)
+            col = tuple(int(min(255, max(0, P.SHAVINGS[i] * shade * (warm if i == 0 else 1.0 if i == 1 else 2.0 - warm) * 255))) for i in range(3))
+            rim = tuple(int(c * 0.78) for c in col)
+            ca, sa = math.cos(angle), math.sin(angle)
+            # Slightly curved shaving polygon wrapped across all 9 tile neighbors near edges
+            curve = rng.uniform(-width * 0.45, width * 0.45)
+            local = [(-length, -width * 0.4), (0, -width * 0.55 + curve), (length, -width * 0.35),
+                     (length * 0.9, width * 0.4), (0, width * 0.55 + curve), (-length * 0.9, width * 0.35)]
+            offsets = [(ox, oy) for ox in (-size, 0, size) for oy in (-size, 0, size)
+                       if -length - 4 <= cx + ox <= size + length + 4 and -length - 4 <= cy + oy <= size + length + 4]
+            for ox, oy in offsets:
+                pts = [(cx + ox + u * ca - v * sa, cy + oy + u * sa + v * ca) for u, v in local]
+                draw.polygon(pts, fill=col, outline=rim)
+    img.save(path)
+
+
+def detail_png(path, size=512, seed=19):
+    """Tileable soft wood/plastic/plaster grit centred on 0.5 for StageVertexLit's detail map."""
+    import numpy as np
+    from PIL import Image
+    rng = np.random.default_rng(seed)
+    noise = rng.standard_normal((size, size))
+    f = np.fft.fft2(noise)
+    fy = np.fft.fftfreq(size)[:, None]
+    fx = np.fft.fftfreq(size)[None, :]
+    r = np.sqrt(fx * fx + fy * fy) + 1.0 / size
+    field = np.real(np.fft.ifft2(f / r ** 1.05))
+    field = (field - field.mean()) / (field.std() + 1e-9)
+    speck = rng.standard_normal((size, size)) * 0.28
+    v = np.clip(0.5 + 0.13 * field + 0.04 * speck, 0, 1)
+    Image.fromarray((v * 255).astype(np.uint8), 'L').save(path)
 
 
 def white_png(path, size=8):
@@ -266,9 +313,10 @@ def main():
     t = time.time()
     white_png(str(Path(a.out) / 'HamsterHabitatWhite.png'))
     shavings_png(str(Path(a.out) / 'HamsterHabitatShavings.png'))
+    detail_png(str(Path(a.out) / 'HamsterHabitatDetail.png'))
     (Path(a.out) / 'HamsterHabitatPosters.png').write_bytes(TM_ATLAS.read_bytes())
     kit.reset_scene(MATERIALS)
-    objects = kit.build_objects(b.groups)
+    objects = kit.build_objects(b.groups, smooth=('Hamster', 'Hamster Glints'), channels=True)
     if not a.no_bake:
         summary['aoBakeSeconds'] = kit.bake_ao(objects, a.samples, ao_distance=3.0, floor=.5, gamma=1.0, skip=NO_AO)
     digest, object_digests = kit.digest(objects)

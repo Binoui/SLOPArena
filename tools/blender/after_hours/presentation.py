@@ -34,44 +34,65 @@ PRESENTATION = {
     "materials": [
         {"slot": "AH_Build", "asset": "AfterHoursBuild", "shader": LIT, "baseMap": "AfterHoursAtlas.png", "baseColor": [1, 1, 1, 1],
          "textures": {"_DetailMap": "AfterHoursDetail.png"},
-         "floats": {"_DetailScale": 0.5, "_DetailStrength": 0.25, "_Wrap": 0.35, "_Specular": 0.2, "_Gloss": 30,
+         "floats": {"_DetailScale": 0.5, "_DetailStrength": 0.28, "_Wrap": 0.32, "_Specular": 0.36, "_Gloss": 46,
                     "_Emission": 0, "_Wind": 0, "_Cull": CULL_BACK, "_ReceiveShadowsOff": 1},
-         "colors": {"_ShadowTint": [0.55, 0.5, 0.75]},
+         "colors": {"_ShadowTint": [0.46, 0.40, 0.68]},
          "keywords": {"_RECEIVE_SHADOWS_OFF": True}},
         # Glow stays near 1.4 so neon keeps its hue under the match's bloom.
-        {"slot": "AH_Night", **night("AfterHoursNight", 1.4, 1)},
-        {"slot": "AH_Far", **night("AfterHoursFar", 1.6, 0.45)},
+        {"slot": "AH_Night", **night("AfterHoursNight", 1.45, 1)},
+        {"slot": "AH_Far", **night("AfterHoursFar", 1.65, 0.45)},
         {"slot": "AH_Sky", "asset": "AfterHoursSky", "shader": NEON, "baseMap": "AfterHoursAtlas.png", "baseColor": [1, 1, 1, 1],
          "floats": {"_Base": 1, "_Ambient": 0, "_Shade": 0, "_Glow": 1, "_FogAmount": 0, "_TimeScale": 1, "_Cull": CULL_OFF}},
     ],
     "shadows": {"cast": False, "receive": False},
     "lights": [
-        {"name": "Moonlight", "type": "directional", "rotation": [52, 155, 0], "color": [0.66, 0.70, 1], "intensity": 0.3},
-        # The club's own lights are strong enough to pool on the roof and bloom (owner pick 2026-11-10);
+        {"name": "Moonlight", "type": "directional", "rotation": [52, 155, 0], "color": [0.64, 0.68, 1], "intensity": 0.26},
+        # The club's own lights pool on the risers while the look's center spot carries the dance floor;
         # the look's lampCap keeps them from bleaching a fighter.
-        {"name": "DJ Violet", "type": "point", "position": [10.5, 4, 0], "color": [0.62, 0.38, 1], "intensity": 8, "range": 14},
-        {"name": "Bar Pink", "type": "point", "position": [-10.5, 4, 0], "color": [1, 0.38, 0.68], "intensity": 8, "range": 14},
-        {"name": "Dance Floor Glow", "type": "point", "position": [0, 3.5, 0], "color": [1, 0.45, 0.8], "intensity": 5, "range": 12},
+        {"name": "DJ Violet", "type": "point", "position": [10.5, 4.2, 0], "color": [0.62, 0.38, 1], "intensity": 7.5, "range": 15},
+        {"name": "Bar Pink", "type": "point", "position": [-10.5, 4.2, 0], "color": [1, 0.38, 0.68], "intensity": 7.5, "range": 15},
+        {"name": "Dance Floor Glow", "type": "point", "position": [0, 3.8, 0], "color": [1, 0.45, 0.82], "intensity": 4.5, "range": 13},
         {"name": "Neon Row Spill", "type": "point", "position": [0, 10, 30], "color": [1, 0.72, 0.48], "intensity": 3, "range": 45},
         {"name": "River Spill", "type": "point", "position": [0, 10, -30], "color": [0.45, 0.78, 1], "intensity": 2, "range": 45},
     ],
-    # Neon night: violet ambient, magenta haze that swallows the far skyline.
-    "atmosphere": {"background": [0.06, 0.045, 0.12], "ambientSky": [0.42, 0.36, 0.62], "ambientGround": [0.10, 0.08, 0.14],
-                   "ambientIntensity": 1, "fog": True, "fogColor": [0.22, 0.10, 0.24], "fogStart": 30, "fogEnd": 650},
-    # Neon that glows, a skyline that stays behind the fight (owner pick 2026-11-10).
+    # Neon night: deeper violet ambient so spotlight pools sculpt the roof like Slop Pit.
+    "atmosphere": {"background": [0.05, 0.038, 0.105], "ambientSky": [0.34, 0.29, 0.54], "ambientGround": [0.08, 0.065, 0.12],
+                   "ambientIntensity": 1, "fog": True, "fogColor": [0.20, 0.09, 0.23], "fogStart": 28, "fogEnd": 620},
+    # Club spotlights, overhead shafts and drifting haze over the dance floor; skyline stays behind the fight.
     "look": {
-        "grade": {"tonemap": "neutral", "bloomThreshold": 0.85, "bloomIntensity": 1.6, "bloomScatter": 0.70, "contrast": 10, "saturation": 8,
-                  "splitShadows": [0.44, 0.44, 0.60], "splitHighlights": [0.58, 0.52, 0.48], "splitBalance": -10,
-                  "vignette": 0.24, "vignetteColor": [0.03, 0.02, 0.06]},
-        "farBlur": {"start": 58, "end": 150, "radius": 1.1},
-        "tints": {"City *": [0.50, 0.47, 0.58], "City Near": [0.68, 0.65, 0.74], "Sky": [0.8, 0.78, 0.86],
-                  "After Hours Fight Night Billboard": [0.68, 0.65, 0.74]},
-        # Bar pink from one side, river blue from the other.
-        "fighters": {"kickA": {"color": [1.0, 0.36, 0.82], "direction": [-1, 0.25, 0.1], "strength": 1.7},
+        "grade": {"tonemap": "neutral", "bloomThreshold": 0.85, "bloomIntensity": 1.45, "bloomScatter": 0.70, "contrast": 12, "saturation": 9,
+                  "splitShadows": [0.43, 0.43, 0.60], "splitHighlights": [0.59, 0.51, 0.49], "splitBalance": -8,
+                  "vignette": 0.26, "vignetteColor": [0.03, 0.015, 0.06]},
+        "farBlur": {"start": 56, "end": 145, "radius": 1.1},
+        "tints": {"City *": [0.48, 0.45, 0.57], "City Near": [0.66, 0.63, 0.73], "Sky": [0.82, 0.79, 0.88],
+                  "After Hours Fight Night Billboard": [0.74, 0.71, 0.78]},
+        "pools": [
+            {"position": [0, 19, 0], "direction": [0, -1, 0], "color": [1.0, 0.72, 0.92],
+             "intensity": 385, "range": 38, "angle": 58, "innerAngle": 28},
+            {"position": [9.5, 14, 1.5], "direction": [-0.55, -0.82, -0.10], "color": [0.66, 0.48, 1.0],
+             "intensity": 225, "range": 34, "angle": 54, "innerAngle": 24},
+        ],
+        "shafts": [
+            {"top": [-6.5, 22, -3.5], "bottom": [-2.0, 0.0, -1.0], "topRadius": 0.55, "bottomRadius": 4.2, "color": [1.0, 0.42, 0.78], "strength": 0.16},
+            {"top": [6.5, 22, 3.5], "bottom": [2.0, 0.0, 1.0], "topRadius": 0.55, "bottomRadius": 4.2, "color": [0.62, 0.44, 1.0], "strength": 0.16},
+            {"top": [-12.5, 20, 4.0], "bottom": [-10.0, 1.5, 0.0], "topRadius": 0.45, "bottomRadius": 3.4, "color": [1.0, 0.55, 0.75], "strength": 0.12},
+            {"top": [12.5, 20, -4.0], "bottom": [10.0, 1.5, 0.0], "topRadius": 0.45, "bottomRadius": 3.4, "color": [0.55, 0.65, 1.0], "strength": 0.12},
+        ],
+        "dust": {"count": 360, "center": [0, 6.5, 0], "size": [22, 10, 16], "color": [1.0, 0.78, 0.96, 0.58],
+                 "sizeMin": 0.035, "sizeMax": 0.075},
+        # Bar pink from one side, river blue/violet from the other; lampCap prevents bleaching under pools.
+        "fighters": {"kickA": {"color": [1.0, 0.36, 0.82], "direction": [-1, 0.25, 0.1], "strength": 1.65},
                      "kickB": {"color": [0.45, 0.62, 1.0], "direction": [1, 0.25, -0.1], "strength": 1.4},
-                     "kickPower": 2.6, "lift": 0.08, "lampCap": 1.6,
+                     "kickPower": 2.6, "lift": 0.07, "lampCap": 1.15,
                      "contactShadow": 0.5, "contactShadowColor": [0.03, 0.02, 0.07]},
     },
+    "cameras": [
+        {"name": "thumbnail", "position": [-20, 13.5, -24], "target": [1.5, 0.5, 3.5], "fov": 42},
+        {"name": "dance-low", "position": [-7.5, 2.6, -11.5], "target": [0.5, 1.2, 2.0], "fov": 46},
+        {"name": "dj-riser", "position": [1.5, 4.2, -9.5], "target": [10.5, 1.6, 0.0], "fov": 46},
+        {"name": "bar-riser", "position": [-1.5, 4.2, -9.5], "target": [-10.5, 1.6, 0.0], "fov": 46},
+        {"name": "recovery-south", "position": [22, -3.5, -22], "target": [10, -6.0, -9], "fov": 52},
+    ],
     "posters": [{
         # The arena_tonight cell in textures.py: a 256 px screen at (1024,256) in the 2048 atlas,
         # with its authored two-texel UV inset. Only those two triangles get the poster face.

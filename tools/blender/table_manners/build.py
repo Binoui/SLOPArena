@@ -49,7 +49,7 @@ NO_AO = {"Sky", "Garden Far", "Toy Train"}
 # Flush layers stacked millimetres above another surface. They are hidden while the rest
 # bakes (so the surface below is not occluded) and keep their unshaded colours.
 DECALS = {"Table Decals", "Wall Decals"}
-SMOOTH = {"Play-Dough Cake"}
+SMOOTH = {"Play-Dough Cake", "Party Balloons"}
 SEED = 20261016
 TRIANGLE_BUDGET = 300_000  # planning target, reported only (performance is measured in Unity)
 

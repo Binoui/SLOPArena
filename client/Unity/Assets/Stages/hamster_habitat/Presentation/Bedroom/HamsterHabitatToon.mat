@@ -34,7 +34,7 @@ Material:
     - _Cull: 0
     - _FogAmount: 0.2
     - _Glow: 0
-    - _Shade: 0.5
+    - _Shade: 0.52
     - _TimeScale: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}

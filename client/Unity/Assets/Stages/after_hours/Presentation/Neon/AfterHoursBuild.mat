@@ -36,17 +36,17 @@ Material:
     m_Floats:
     - _Cull: 2
     - _DetailScale: 0.5
-    - _DetailStrength: 0.25
+    - _DetailStrength: 0.28
     - _Emission: 0
-    - _Gloss: 30
+    - _Gloss: 46
     - _ReceiveShadowsOff: 1
-    - _Specular: 0.2
+    - _Specular: 0.36
     - _Wind: 0
     - _WindFrequency: 1.7
-    - _Wrap: 0.35
+    - _Wrap: 0.32
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowTint: {r: 0.55, g: 0.5, b: 0.75, a: 1}
+    - _ShadowTint: {r: 0.46, g: 0.4, b: 0.68, a: 1}
     - _WindDirection: {r: 1, g: 0, b: 0.35, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

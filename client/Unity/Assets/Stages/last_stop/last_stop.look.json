@@ -1,60 +1,207 @@
 {
  "grade": {
   "tonemap": "neutral",
-  "bloomThreshold": 0.9,
-  "bloomIntensity": 0.8,
-  "bloomScatter": 0.66,
-  "contrast": 10,
-  "saturation": 6,
+  "bloomThreshold": 0.94,
+  "bloomIntensity": 0.78,
+  "bloomScatter": 0.64,
+  "contrast": 12,
+  "saturation": 8,
   "splitShadows": [
-   0.42,
+   0.41,
    0.44,
-   0.6
+   0.62
   ],
   "splitHighlights": [
-   0.6,
+   0.62,
    0.52,
-   0.44
+   0.43
   ],
   "splitBalance": 0,
-  "vignette": 0.22,
+  "vignette": 0.25,
   "vignetteColor": [
    0.04,
    0.03,
-   0.08
+   0.09
   ]
  },
  "farBlur": {
-  "start": 50,
-  "end": 220,
-  "radius": 1.0
+  "start": 48,
+  "end": 200,
+  "radius": 1.05
  },
  "tints": {
   "Mountains": [
    0.74,
    0.74,
-   0.84
+   0.88
   ],
   "Hamlet": [
-   0.74,
-   0.74,
-   0.84
+   0.76,
+   0.76,
+   0.86
   ],
   "Viaduct": [
    0.78,
    0.78,
-   0.86
-  ],
-  "DistantTrain": [
-   0.85,
-   0.84,
    0.88
   ],
-  "Clouds": [
+  "DistantTrain": [
    0.86,
    0.85,
    0.9
+  ],
+  "Clouds": [
+   0.84,
+   0.84,
+   0.92
   ]
+ },
+ "pools": [
+  {
+   "position": [
+    6.5,
+    15.0,
+    -2.5
+   ],
+   "direction": [
+    -0.08,
+    -0.96,
+    -0.26
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.42
+   ],
+   "intensity": 145,
+   "range": 44,
+   "angle": 64,
+   "innerAngle": 30
+  },
+  {
+   "position": [
+    -9.0,
+    14.0,
+    -3.0
+   ],
+   "direction": [
+    0.18,
+    -0.96,
+    0.22
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.44
+   ],
+   "intensity": 105,
+   "range": 42,
+   "angle": 62,
+   "innerAngle": 28
+  }
+ ],
+ "shafts": [
+  {
+   "top": [
+    17.5,
+    3.6,
+    1.2
+   ],
+   "bottom": [
+    11.5,
+    0.0,
+    -3.5
+   ],
+   "topRadius": 0.45,
+   "bottomRadius": 4.2,
+   "color": [
+    1.0,
+    0.82,
+    0.5
+   ],
+   "strength": 0.12
+  },
+  {
+   "top": [
+    -18.8,
+    1.8,
+    4.6
+   ],
+   "bottom": [
+    -29.5,
+    0.2,
+    4.6
+   ],
+   "topRadius": 0.35,
+   "bottomRadius": 3.6,
+   "color": [
+    1.0,
+    0.88,
+    0.62
+   ],
+   "strength": 0.14
+  },
+  {
+   "top": [
+    -4.0,
+    1.8,
+    2.6
+   ],
+   "bottom": [
+    -4.0,
+    0.0,
+    -3.5
+   ],
+   "topRadius": 0.9,
+   "bottomRadius": 3.6,
+   "color": [
+    1.0,
+    0.78,
+    0.44
+   ],
+   "strength": 0.095
+  },
+  {
+   "top": [
+    6.5,
+    1.8,
+    2.6
+   ],
+   "bottom": [
+    6.5,
+    0.0,
+    -3.5
+   ],
+   "topRadius": 0.9,
+   "bottomRadius": 3.6,
+   "color": [
+    1.0,
+    0.78,
+    0.44
+   ],
+   "strength": 0.095
+  }
+ ],
+ "dust": {
+  "count": 420,
+  "center": [
+   0.0,
+   5.5,
+   -1.5
+  ],
+  "size": [
+   42.0,
+   14.0,
+   24.0
+  ],
+  "color": [
+   1.0,
+   0.96,
+   0.92,
+   0.66
+  ],
+  "sizeMin": 0.035,
+  "sizeMax": 0.075
  },
  "fighters": {
   "kickA": {
@@ -81,11 +228,12 @@
     0.62,
     -0.67
    ],
-   "strength": 1.2
+   "strength": 1.25
   },
   "kickPower": 2.6,
   "lift": 0.06,
-  "contactShadow": 0.4,
+  "lampCap": 1.1,
+  "contactShadow": 0.42,
   "contactShadowColor": [
    0.1,
    0.08,

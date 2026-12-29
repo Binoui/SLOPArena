@@ -96,18 +96,21 @@ class Coast:
         ang = np.degrees(np.arctan2(Z, X + 10.0)) % 360.0
         west = np.clip(1.0 - np.abs(ang - 180.0) / 50.0, 0.0, 1.0)
         south = np.clip(1.0 - np.abs(ang - 262.0) / 55.0, 0.0, 1.0)
-        # Base ground: dark garrigue scrub with dry ochre patches; ochre earth on the olive terraces.
+        # Base ground: sunlit Mediterranean olive-ochre scrub with dry limestone terraces.
         col = np.ones(shape) * np.array(P.SCRUB)
-        col = geo_mix(col, np.array(P.MAQUIS), smooth(0.45, 0.75, n1) * 0.7)
-        col = geo_mix(col, np.array(P.SCRUB_DRY), smooth(0.5, 0.8, fbm(X / 80.0, Z / 80.0, 453, 3)) * 0.65)
-        col = geo_mix(col, np.array(P.EARTH), south * smooth(0.3, 0.6, n1) * 0.55)
+        col = geo_mix(col, np.array(P.MAQUIS), smooth(0.42, 0.72, n1) * 0.68)
+        col = geo_mix(col, np.array(P.SCRUB_DRY), smooth(0.44, 0.76, fbm(X / 68.0, Z / 68.0, 453, 3)) * 0.72)
+        col = geo_mix(col, np.array(P.EARTH), south * smooth(0.28, 0.58, n1) * 0.62)
+        # Subtle dry-stone contour bands on mid-slopes so hills don't read as smooth plastic.
+        terrace = np.abs(((hh * 0.16) % 1.0) - 0.5)
+        terrace_band = (1.0 - smooth(0.06, 0.16, terrace)) * smooth(6.0, 14.0, hh) * smooth(58.0, 32.0, hh) * smooth(0.25, 0.65, slope)
+        col = geo_mix(col, np.array(P.LIMESTONE) * 0.92, terrace_band * 0.34)
         # Paved lanes and terraces through the village.
         village = ((X < BAY.QUAY_X) & (X > -330.0) & (Z > -95.0) & (Z < 142.0)).astype(np.float64)
         col = geo_mix(col, np.array(P.STONE_QUAY_DARK) * (0.9 + 0.2 * n1)[..., None], village * 0.8)
-        # Grey-ochre rock only where the ground is genuinely steep (low-frequency variation:
-        # vertices are metres apart, so fine streaks would alias into smears).
-        rock = smooth(0.85, 1.4, slope + 0.2 * (n1 - 0.5)) * (1 - village * 0.7)
-        rock_col = geo_mix(np.ones(shape) * np.array(P.ROCK), np.array(P.LIMESTONE_DARK), smooth(0.35, 0.65, n1))
+        # Warm sun-baked limestone cliffs on steeper slopes.
+        rock = smooth(0.68, 1.25, slope + 0.22 * (n1 - 0.5)) * (1 - village * 0.7)
+        rock_col = geo_mix(np.ones(shape) * np.array(P.LIMESTONE), np.array(P.LIMESTONE_DARK), smooth(0.32, 0.68, n1))
         col = geo_mix(col, rock_col, rock * 0.85)
         # Shore: dark wet rock, a pale surf line, sand in the cove.
         near = smooth(3.5, 0.6, hh)
@@ -148,42 +151,50 @@ class Coast:
                     self.boulder(m, (cx, cy, cz), (r * rng.uniform(0.9, 1.4), r * rng.uniform(0.5, 0.8), r), rng)
 
     def outcrops(self, m):
-        """Rock outcrops half-buried in the steep coastal slopes, so cliffs read as rock."""
+        """Warm limestone crags deeply embedded into the steep coastal slopes (zero downhill hover)."""
         rng = random.Random(self.b.seed + 403)
 
         def accept(x, z, d, hh, r):
             if BAY.QUAY_X > x > -330 and -95 < z < 142:
                 return False
-            return 2.0 < hh < 60.0 and self._slope(x, z) > 0.75 and r.random() < 0.55
+            return 2.5 < hh < 56.0 and self._slope(x, z) > 0.78 and r.random() < 0.45
 
         for i, region in enumerate((((-140.0, 150.0), (340.0, 300.0)), ((-180.0, -330.0), (260.0, -120.0)),
                                     ((150.0, -320.0), (400.0, -70.0)))):
-            for x, z in self._scatter(region, 9.0, accept, self.b.seed + 404 + i):
-                y = BAY.height(x, z)
-                r = rng.uniform(2.0, 4.5)
-                self.boulder(m, (x, y - r * 0.35, z), (r * rng.uniform(1.0, 1.6), r * rng.uniform(0.5, 0.8), r), rng,
-                             color=geo.mix(P.ROCK, P.LIMESTONE_DARK, rng.random()))
+            for x, z in self._scatter(region, 11.0, accept, self.b.seed + 404 + i):
+                r = rng.uniform(2.2, 4.4)
+                rx, rz = r * rng.uniform(1.0, 1.5), r * rng.uniform(0.9, 1.2)
+                # Sample downhill ground around the footprint so the outcrop's underside stays buried
+                # inside the slope and never hovers or casts a floating potato shadow.
+                samples = [BAY.height(x + dx, z + dz) for dx in (-rx, 0.0, rx) for dz in (-rz, 0.0, rz)]
+                y_center = min(samples) + r * 0.15
+                ry = max(r * 0.75, (max(samples) - min(samples)) * 0.65 + r * 0.45)
+                col = geo.mix(geo.mix(P.ROCK_DARK, P.SCRUB_DRY, 0.34),
+                              geo.mix(P.LIMESTONE_DARK, P.EARTH, 0.30), rng.uniform(0.2, 0.8))
+                self.boulder(m, (x, y_center, z), (rx, ry, rz), rng, color=col)
 
     @staticmethod
     def boulder(m, center, radii, rng, mat=LAND, color=None):
-        rings, segs = 4, 8
+        rings, segs = 5, 10
         seed = rng.randint(0, 10_000)
-        base = color or geo.mix(P.ROCK, P.LIMESTONE, rng.random() * 0.6)
+        base = color or geo.mix(P.LIMESTONE, P.ROCK, rng.random() * 0.55)
         rows = []
         for r in range(rings + 1):
             phi = math.pi * r / rings - math.pi / 2
             row = []
             for s in range(segs):
                 th = 2 * math.pi * s / segs
-                k = 0.78 + 0.4 * float(fbm(np.float64(math.cos(th) * 1.7 + seed), np.float64(math.sin(phi) * 1.7), seed, 2))
-                p = (center[0] + radii[0] * k * math.cos(phi) * math.cos(th),
+                k = 0.80 + 0.36 * float(fbm(np.float64(math.cos(th) * 1.7 + seed), np.float64(math.sin(phi) * 1.7), seed, 2))
+                # Slightly wider base so rocks sit planted into slopes instead of pinching underneath.
+                skirt = 1.15 if phi < -0.15 else 1.0
+                p = (center[0] + radii[0] * k * skirt * math.cos(phi) * math.cos(th),
                      center[1] + radii[1] * k * math.sin(phi),
-                     center[2] + radii[2] * k * math.cos(phi) * math.sin(th))
+                     center[2] + radii[2] * k * skirt * math.cos(phi) * math.sin(th))
                 row.append(m.add(p))
             rows.append(row)
         with geo.detail(m, 0.6):
             for r in range(rings):
-                shade = 0.7 + 0.3 * r / rings
+                shade = 0.80 + 0.24 * r / rings
                 for s in range(segs):
                     s2 = (s + 1) % segs
                     m.face([rows[r][s], rows[r + 1][s], rows[r + 1][s2], rows[r][s2]], geo.scale(base, shade), mat)
@@ -298,21 +309,32 @@ class Coast:
                               color_fn=lambda r, si, c=c: geo.mix(P.OLIVE_DARK, c, r / 3.0))
 
     def _pine(self, m, x, z, s, rng):
-        """Stone pine: a short leaning trunk under a broad, flat two-lobed crown."""
-        y = self._ground(x, z) - 0.3
-        lean = (rng.uniform(-1.2, 1.2), rng.uniform(-1.2, 1.2))
-        h = rng.uniform(5.2, 7.6) * s
+        """Mediterranean stone pine: leaning trunk, forked upper limbs, multi-clustered umbrella crown."""
+        y = self._ground(x, z) - 0.5
+        lean = (rng.uniform(-1.3, 1.3), rng.uniform(-1.3, 1.3))
+        h = rng.uniform(5.4, 8.2) * s
+        fork = (x + lean[0] * 0.7, y + h * 0.72, z + lean[1] * 0.7)
         top = (x + lean[0], y + h, z + lean[1])
+        a0 = rng.uniform(0, 2 * math.pi)
+        limb_a = (top[0] + 2.3 * s * math.cos(a0), top[1] + 0.1 * s, top[2] + 2.3 * s * math.sin(a0))
+        limb_b = (top[0] + 1.9 * s * math.cos(a0 + 2.3), top[1] - 0.3 * s, top[2] + 1.9 * s * math.sin(a0 + 2.3))
         with geo.state(m, alpha=0.0):
-            geo.cylinder_between(m, (x, y, z), top, 0.4 * s, 6, P.PINE_TRUNK, FOLIAGE, radius_b=0.25 * s, caps=False)
+            geo.cylinder_between(m, (x, y, z), fork, 0.44 * s, 6, P.PINE_TRUNK, FOLIAGE, radius_b=0.30 * s, caps=False)
+            geo.cylinder_between(m, fork, top, 0.28 * s, 5, P.PINE_TRUNK, FOLIAGE, radius_b=0.18 * s, caps=False)
+            geo.cylinder_between(m, fork, limb_a, 0.20 * s, 5, P.PINE_TRUNK, FOLIAGE, radius_b=0.12 * s, caps=False)
+            geo.cylinder_between(m, fork, limb_b, 0.18 * s, 5, P.PINE_TRUNK, FOLIAGE, radius_b=0.11 * s, caps=False)
         with geo.state(m, alpha=0.3):
             c = geo.jitter(P.PINE, rng, 0.08)
-            shade = lambda r, si, c=c: geo.mix(geo.scale(c, 0.6), P.PINE_LIGHT, r / 4.0)
-            geo.ellipsoid(m, (top[0], top[1] + 0.9 * s, top[2]), (5.2 * s, 1.9 * s, 4.8 * s), c, FOLIAGE,
-                          rings=4, segments=9, color_fn=shade)
-            a = rng.uniform(0, 2 * math.pi)
-            geo.ellipsoid(m, (top[0] + 2.6 * s * math.cos(a), top[1] + 0.3 * s, top[2] + 2.6 * s * math.sin(a)),
-                          (3.4 * s, 1.4 * s, 3.2 * s), c, FOLIAGE, rings=3, segments=7, color_fn=shade)
+            shade = lambda r, si, c=c: geo.mix(geo.scale(c, 0.62), geo.mix(P.PINE_LIGHT, P.OLIVE, 0.25), r / 4.0)
+            # Four overlapping irregular canopy puffs break up the flat mushroom silhouette
+            geo.ellipsoid(m, (top[0], top[1] + 1.15 * s, top[2]), (4.2 * s, 1.75 * s, 3.8 * s), c, FOLIAGE,
+                          rings=4, segments=10, color_fn=shade)
+            geo.ellipsoid(m, (limb_a[0], limb_a[1] + 0.85 * s, limb_a[2]), (3.1 * s, 1.45 * s, 2.9 * s), c, FOLIAGE,
+                          rings=4, segments=8, color_fn=shade)
+            geo.ellipsoid(m, (limb_b[0], limb_b[1] + 0.80 * s, limb_b[2]), (2.7 * s, 1.35 * s, 2.6 * s), c, FOLIAGE,
+                          rings=3, segments=8, color_fn=shade)
+            geo.ellipsoid(m, (top[0] + 1.2 * s * math.cos(a0 + 4.4), top[1] + 1.55 * s, top[2] + 1.2 * s * math.sin(a0 + 4.4)),
+                          (2.6 * s, 1.35 * s, 2.4 * s), c, FOLIAGE, rings=3, segments=8, color_fn=shade)
 
     def _cypress(self, m, x, z, s, rng):
         y = self._ground(x, z) - 0.4

@@ -30,11 +30,11 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 2
-    - _Gloss: 64
-    - _Rim: 0.45
-    - _RimPower: 2.5
-    - _Specular: 0.7
+    - _Gloss: 72
+    - _Rim: 0.56
+    - _RimPower: 2.3
+    - _Specular: 0.95
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 0.1}
+    - _BaseColor: {r: 0.9, g: 0.96, b: 1, a: 0.11}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
